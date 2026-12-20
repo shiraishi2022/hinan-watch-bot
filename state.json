@@ -14,6 +14,10 @@
    "t": 1797549345000,
    "d": "followup"
   },
+  "jma:131e5y5": {
+   "t": 1797707711000,
+   "d": "followup"
+  },
   "jma:144r4fo": {
    "t": 1797596858000,
    "d": "followup"
@@ -130,6 +134,10 @@
    "t": 1797535385000,
    "d": "followup"
   },
+  "jma:1hncjyy": {
+   "t": 1797709935000,
+   "d": "before-start"
+  },
   "jma:1kgudln": {
    "t": 1797667047000,
    "d": "followup"
@@ -157,6 +165,10 @@
   "jma:1ouog8l": {
    "t": 1797568066000,
    "d": "before-start"
+  },
+  "jma:1pykm3r": {
+   "t": 1797710330000,
+   "d": "followup"
   },
   "jma:1qerhuh": {
    "t": 1797602244000,
@@ -256,6 +268,10 @@
    "t": 1797712876000,
    "d": "followup"
   },
+  "jma:7zypko": {
+   "t": 1797731913000,
+   "d": "followup"
+  },
   "jma:81hz5p": {
    "t": 1797191898000,
    "d": "followup"
@@ -271,6 +287,10 @@
   "jma:a6l6a6": {
    "t": 1797513025000,
    "d": "before-start"
+  },
+  "jma:caos25": {
+   "t": 1797736776000,
+   "d": "followup"
   },
   "jma:ctvmpk": {
    "t": 1797537481000,
@@ -310,6 +330,10 @@
   },
   "jma:i4rryr": {
    "t": 1797711701000,
+   "d": "followup"
+  },
+  "jma:lgq5g8": {
+   "t": 1797712876000,
    "d": "followup"
   },
   "jma:moqija": {
@@ -373,6 +397,14 @@
    "t": 1797580661000,
    "d": "followup"
   },
+  "jma:u28gj6": {
+   "t": 1797710711000,
+   "d": "before-start"
+  },
+  "jma:vpq4s4": {
+   "t": 1797711701000,
+   "d": "followup"
+  },
   "jma:wh0fbf": {
    "t": 1797480919000,
    "d": "before-start"
@@ -416,7 +448,7 @@
     "wave"
    ],
    "postedAt": 1797731913000,
-   "lastAt": 1797731913000
+   "lastAt": 1797710330000
   },
   "warn|長野県": {
    "level": 3,
@@ -438,5 +470,5 @@
  },
  "eqStamp": 1797716073000,
  "quakeUntil": 1797740100709,
- "lastRunAt": 1797739463506
+ "lastRunAt": 1797741235606
 }
