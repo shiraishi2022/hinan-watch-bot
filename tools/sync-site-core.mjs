@@ -77,7 +77,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const cur = await readFile(OUT, 'utf8').catch(() => '');
     const have = (cur.match(/SITE_CORE_DIGEST = '([0-9a-f]+)'/) || [])[1] || '(なし)';
     if (have === digest) { console.log('サイト本体と同じ判定です（指紋 ' + digest + '）'); }
-    else { console.log('サイト本体の判定が変わっています。サイト: ' + digest + ' ／ このプログラム: ' + have); process.exit(1); }
+    else {
+      console.log('サイト本体（' + where + '）と、このプログラムの危険度の判定が違います。サイト: ' + digest + ' ／ このプログラム: ' + have);
+      console.log('・このプログラムの方を先に直した場合（サイトのアップロード待ち）：直したサイトをアップロードすれば、この表示は消えます。取り込み直すと古い判定に戻るので、取り込み直さないでください。');
+      console.log('・サイトの判定を変えてアップロードした場合：node tools/sync-site-core.mjs で取り込み直してください。');
+      process.exit(1);
+    }
   } else {
     await writeFile(OUT, out);
     console.log('src/site-core.mjs を作りました（指紋 ' + digest + '）');
