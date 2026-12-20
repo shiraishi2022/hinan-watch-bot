@@ -73,3 +73,12 @@ test('いま出ている警報のあとに新しく出たものは、ふだん�
   t.w.now = ms(D + '13:05'); const r = await run(t.io, t.env);
   assert.equal(r.posted.length, 1); assert.match(r.posted[0].title, /【気象警報】石川県　高波/);
 });
+
+test('説明文のサイトの案内は https:// から書く（画像の中は短いまま）', async () => {
+  const t = await world({ extra: REAL });
+  await run(t.io, t.env);
+  await writeFile(path.join(t.env.DATA_DIR, 'request.json'), JSON.stringify({ current: 'post' }));
+  t.w.now = ms(D + '13:05'); await run(t.io, t.env);
+  assert.match(t.w.posted[0].caption, /「ひなんウォッチ」https:\/\/saigai\.hinan\.org（プロフィールのリンクから開けます）/);
+  assert.equal(t.w.rendered[0].card.url, 'saigai.hinan.org');
+});

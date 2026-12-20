@@ -109,7 +109,7 @@ export function compose(post, extra) {
   let body = lines.join('\n\n');
   const head = title.trim() + '\n危険度 ' + level + '／5（' + levelName(level) + '）\n' + card.when + (card.issuer ? '　' + card.issuer : '');
   const foot = '最新の情報は、気象庁やお住まいの自治体の発表で確かめてください。この投稿のあとに、内容が変わったり解除されたりすることがあります。\n\n'
-    + '地図と一覧は「' + SITE_NAME + '」' + SITE_URL + '（プロフィールのリンクから開けます）\n'
+    + '地図と一覧は「' + SITE_NAME + '」https://' + SITE_URL + '（プロフィールのリンクから開けます）\n'
     + '出典：気象庁の発表をもとに ' + SITE_NAME + ' が作成。自動で投稿しています。\n' + NOTE + '\n\n'
     + (en ? 'EN: ' + en + ' — level ' + level + ' of 5 (' + levelNameEn(level) + ') on Hinan Watch\'s own scale. Automated post based on Japan Meteorological Agency information.\n\n' : '') + hash + '\n' + id;
   const room = 2150 - [...head].length - [...foot].length - 4;
