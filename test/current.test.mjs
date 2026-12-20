@@ -82,3 +82,14 @@ test('説明文のサイトの案内は https:// から書く（画像の中は�
   assert.match(t.w.posted[0].caption, /「ひなんウォッチ」https:\/\/saigai\.hinan\.org（プロフィールのリンクから開けます）/);
   assert.equal(t.w.rendered[0].card.url, 'saigai.hinan.org');
 });
+
+test('投稿番号は「投稿番号：」の見出しを付けて注意書きの最後に置き、説明文の最後はハッシュタグにする', async () => {
+  const t = await world({ extra: REAL });
+  await run(t.io, t.env);
+  await writeFile(path.join(t.env.DATA_DIR, 'request.json'), JSON.stringify({ current: 'post' }));
+  t.w.now = ms(D + '13:05'); const r = await run(t.io, t.env);
+  const cap = t.w.posted[0].caption, id = r.posted[0].post;
+  assert.match(cap, new RegExp('公式の「警戒レベル」そのものではありません。\\n投稿番号：' + id + '\\n\\nEN: '));
+  assert.match(cap, /#ひなんウォッチ$/);
+  assert.equal(cap.split(id).length, 2);   // 番号は1か所だけ
+});
