@@ -1,0 +1,64 @@
+# ひなんウォッチ 自動投稿
+# 5分ごとに気象庁の発表を確かめ、国内の危険度3以上の新しい情報を Instagram に投稿する。
+# （GitHub の定期実行は、混み合うと数分〜数十分遅れたり、とばされたりすることがある）
+name: 自動投稿
+
+on:
+  schedule:
+    - cron: '3-59/5 * * * *'   # 毎時 3,8,13,…分（世界標準時）。利用が集中する0分ちょうどを避けている
+  workflow_dispatch: {}        # 手動でも動かせる（Actions の画面の「Run workflow」）
+
+permissions:
+  contents: write              # 状態・記録（data ブランチ）と、投稿用の画像（cards ブランチ）を書くため
+
+concurrency:
+  group: hinan-watch-post      # 前の回が終わるまで次の回は待つ（二重投稿の防止）
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 状態と記録（data ブランチ）を取り出す
+        run: bash tools/data-branch.sh open
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 部品を入れる
+        run: npm ci --no-audit --no-fund
+
+      - name: Chrome がなければ入れる（画像を作るのに使う）
+        run: command -v google-chrome >/dev/null 2>&1 || npx playwright-core install --with-deps chromium
+
+      - name: 確かめて、投稿する
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}          # Instagram の鍵（秘密）
+          POST_ENABLED: ${{ vars.POST_ENABLED }}                    # true のときだけ実際に投稿する
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}    # 投稿先のアカウント名（空なら hinan.watch）
+          IG_API: ${{ vars.IG_API }}                                # 鍵の種類（空なら自動で見分ける）
+          MIN_LEVEL: ${{ vars.MIN_LEVEL }}
+          EXCLUDE_CATS: ${{ vars.EXCLUDE_CATS }}
+          MAX_PER_DAY: ${{ vars.MAX_PER_DAY }}
+          MAX_PER_RUN: ${{ vars.MAX_PER_RUN }}
+          MAX_AGE_MIN: ${{ vars.MAX_AGE_MIN }}
+          IMAGE_URL_TEMPLATE: ${{ vars.IMAGE_URL_TEMPLATE }}
+        run: node src/main.mjs
+
+      - name: 状態と記録を保存する
+        if: always()
+        run: bash tools/data-branch.sh save
+
+      - name: 作った画像を残す（3日間）
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cards-${{ github.run_id }}
+          path: out/cards
+          if-no-files-found: ignore
+          retention-days: 3

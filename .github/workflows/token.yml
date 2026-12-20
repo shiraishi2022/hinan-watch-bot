@@ -1,0 +1,52 @@
+# Instagram の鍵の点検と、期限の延長（週に1回）。あわせて、サイト本体と判定がそろっているかも確かめる。
+name: 鍵の点検
+
+on:
+  schedule:
+    - cron: '17 18 * * 0'      # 毎週月曜 3時17分（日本時間）
+  workflow_dispatch:
+    inputs:
+      reset:
+        description: 鍵を手で入れ直した直後なら、チェックを入れる（期限を数え直します）
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hinan-watch-token
+  cancel-in-progress: false
+
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - name: 状態と記録（data ブランチ）を取り出す
+        run: bash tools/data-branch.sh open
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 鍵を確かめ、期限を延ばす
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
+          IG_API: ${{ vars.IG_API }}
+          SECRETS_PAT: ${{ secrets.SECRETS_PAT }}                   # あれば、新しい鍵を自動で入れ直す（なくても動く）
+          RESET: ${{ inputs.reset }}
+        run: node src/token.mjs
+      - name: 状態と記録を保存する
+        if: always()
+        run: bash tools/data-branch.sh save
+      - name: サイト本体と判定がそろっているか
+        if: always()
+        continue-on-error: true
+        run: |
+          if ! node tools/sync-site-core.mjs --check https://saigai.hinan.org/ | tee -a "$GITHUB_STEP_SUMMARY"; then
+            echo "サイトの判定を変えたあとは、tools/sync-site-core.mjs で取り込み直してください。" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

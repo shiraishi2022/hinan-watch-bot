@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ひなんウォッチ 投稿用の画像</title>
+<link rel="stylesheet" href="/font/index.css">
+<style>
+/* 投稿用の画像（1080×1350、縦長 4:5）。
+   上が「布」（危険度の色）で、火消しの半纏の背紋のように種別の一字を白く抜く。中が紙（本文と発表時刻）、下が藍。
+   正方形に切り抜かれても（上下135pxずつ欠けても）、種別・地域・危険度・発表時刻は残る位置に置いている。
+   文字はすべて textContent で入れる。 */
+:root{ --c:#d3312a; --ai:#162646; --ink:#172033; --sub:#5b6678; --line:#d8dee7; --paper:#fff; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#fff}
+body{font-family:"Noto Sans JP Variable","Noto Sans JP","Noto Sans CJK JP",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-break:strict;overflow-wrap:anywhere}
+#card{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--paper)}
+
+.cloth{position:absolute;left:0;top:0;width:1080px;height:664px;background:var(--c);color:#fff}
+.strip{position:absolute;left:64px;right:64px;top:42px;height:56px;display:flex;align-items:center;gap:12px}
+.strip svg{width:50px;height:43px;color:#fff;flex:none}
+.strip b{font-size:31px;font-weight:900;letter-spacing:.04em}
+.strip span{margin-left:auto;font-size:25px;font-weight:600;letter-spacing:.03em;opacity:.92}
+.headrow{position:absolute;left:64px;right:64px;top:146px;height:134px;display:flex;align-items:center;gap:28px}
+.crest{flex:none;width:134px;height:134px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 6px #fff, inset 0 0 0 12px var(--c), inset 0 0 0 15px rgba(255,255,255,.55)}
+.crest svg{width:56%;height:56%;fill:#fff;display:block}
+.kindbox{min-width:0;flex:1}
+.kind{font-size:60px;font-weight:900;line-height:1.16;letter-spacing:.01em;font-feature-settings:"palt";white-space:nowrap}
+.kinden{margin-top:7px;font-size:25px;font-weight:500;line-height:1.25;opacity:.88;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flag{flex:none;align-self:flex-start;margin-top:4px;border:3px solid #fff;border-radius:8px;padding:5px 15px 7px;font-size:27px;font-weight:800;line-height:1.2}
+
+.herobox{position:absolute;left:64px;right:64px;top:290px;height:244px;display:flex;flex-direction:column;justify-content:center}
+.hero{font-weight:900;line-height:1.14;letter-spacing:-.005em;font-feature-settings:"palt";white-space:nowrap}
+.hero.wrap{white-space:normal;word-break:auto-phrase}
+.hero small{font-size:.4em;font-weight:800;margin-left:.3em;letter-spacing:.02em}
+.heroen{margin-top:8px;font-size:31px;font-weight:500;line-height:1.25;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 危険度：5つの目盛りのうち、いくつ塗られているか */
+.gauge{position:absolute;left:64px;right:64px;top:546px;height:92px;display:flex;align-items:center;gap:20px;border-top:3px solid rgba(255,255,255,.5);padding-top:12px}
+.gauge .lab{font-size:30px;font-weight:700;letter-spacing:.06em}
+.bars{display:flex;gap:9px}
+.bars i{display:block;width:74px;height:26px;border-radius:4px;background:rgba(255,255,255,.28)}
+.bars i.on{background:#fff}
+.gauge .num{font-size:66px;font-weight:900;line-height:1;margin-left:6px;font-feature-settings:"palt"}
+.gauge .num small{font-size:32px;font-weight:700;opacity:.88;margin-left:4px}
+.gauge .name{font-size:42px;font-weight:900;letter-spacing:.04em;margin-left:auto}
+
+.paper{position:absolute;left:0;top:664px;width:1080px;height:552px;padding:38px 64px 0;display:flex;flex-direction:column}
+.chips{font-size:54px;font-weight:900;line-height:1.24;font-feature-settings:"palt";margin-bottom:14px;flex:none;word-break:auto-phrase}
+.chips.long{font-size:44px}
+.text{font-size:37px;font-weight:500;line-height:1.58;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;flex:none;word-break:auto-phrase}
+.text.mid{font-size:42px;line-height:1.52}.text.big{font-size:48px;line-height:1.48;font-weight:600}
+.facts{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:30px;row-gap:12px;align-items:baseline;margin-bottom:16px}
+.facts dt{font-size:30px;font-weight:700;color:var(--sub);white-space:nowrap}
+.facts dd{font-size:42px;font-weight:800;line-height:1.3;font-feature-settings:"palt";word-break:auto-phrase}
+.facts.small dd{font-size:34px}
+.rows{flex:none;display:grid;grid-template-columns:1fr;column-gap:40px;row-gap:4px}
+.rows.two{grid-template-columns:1fr 1fr}
+.rows div{display:flex;align-items:baseline;gap:20px;min-width:0;border-bottom:2px solid var(--line);padding:6px 0 8px}
+.rows b{font-size:42px;font-weight:900;font-feature-settings:"palt";white-space:nowrap;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rows span{font-size:31px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rows.two b{font-size:35px}.rows.two span{font-size:25px}
+.rows .more{border-bottom:0;font-size:28px;font-weight:700;color:var(--sub);grid-column:1/-1;padding-top:10px}
+.whenrow{position:absolute;left:64px;right:64px;bottom:22px;border-top:4px solid var(--ink);padding-top:14px;display:flex;align-items:baseline;gap:26px}
+.when{font-size:41px;font-weight:900;font-feature-settings:"palt";white-space:nowrap;flex:none}
+.issuer{font-size:27px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* 見本の印：架空の発表で作った画像には必ず重ねる（本物の発表と取り違えられないように） */
+.sample{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-24deg);font-size:150px;font-weight:900;white-space:nowrap;color:#fff;-webkit-text-stroke:14px #172033;paint-order:stroke fill;letter-spacing:.04em;z-index:5;pointer-events:none}
+.foot{position:absolute;left:0;top:1216px;width:1080px;height:134px;background:var(--ai);color:#fff;padding:19px 64px 0}
+.where{font-size:29px;font-weight:800;letter-spacing:.02em}
+.where span{font-weight:500;opacity:.9;margin-right:14px;font-size:26px}
+.note{margin-top:7px;font-size:20.5px;font-weight:400;line-height:1.42;color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+<div id="card">
+  <div class="cloth">
+    <div class="strip"><span id="bell" style="display:contents"></span><b id="site"></b><span>気象庁の発表をもとに自動投稿</span></div>
+    <div class="headrow">
+      <div class="crest" id="crest"></div>
+      <div class="kindbox"><div class="kind" id="kind"></div><div class="kinden" id="kinden"></div></div>
+      <div class="flag" id="flag" hidden>更新</div>
+    </div>
+    <div class="herobox"><div class="hero" id="hero"></div><div class="heroen" id="heroen"></div></div>
+    <div class="gauge"><span class="lab">危険度</span><span class="bars" id="bars"></span><span class="num" id="num"></span><span class="name" id="lvname"></span></div>
+  </div>
+  <div class="paper" id="paper">
+    <div class="chips" id="chips" hidden></div>
+    <dl class="facts" id="facts" hidden></dl>
+    <div class="rows" id="rows" hidden></div>
+    <div class="text" id="text" hidden></div>
+    <div class="whenrow" id="whenrow"><span class="when" id="when"></span><span class="issuer" id="issuer"></span></div>
+  </div>
+  <div class="sample" id="sample" hidden>見本（架空）</div>
+  <div class="foot">
+    <div class="where"><span>地図と一覧は</span><b id="url"></b></div>
+    <div class="note" id="note"></div>
+  </div>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+// 図形はこのプログラムに同梱した決まったものだけ（外から来た文字は入れない）
+function svg(sym) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', sym.viewBox); s.setAttribute('aria-hidden', 'true'); s.innerHTML = sym.body; return s; }
+function put(id, v) { const el = $(id); el.textContent = v || ''; el.hidden = !v; return el; }
+const len = s => [...String(s || '')].length;
+const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+async function render(m) {
+  document.documentElement.style.setProperty('--c', m.color);
+  $('crest').replaceChildren(svg(m.glyph));
+  $('bell').replaceChildren(svg(m.bell));
+  const kind = put('kind', m.kind); kind.style.fontSize = '';
+  put('kinden', m.kindEn);
+  $('flag').hidden = !m.update;
+  const hero = $('hero'); hero.textContent = m.hero || ''; hero.className = 'hero'; hero.style.fontSize = '';
+  if (m.heroSub) { const s = document.createElement('small'); s.textContent = m.heroSub; hero.appendChild(s); }
+  put('heroen', m.heroEn);
+  $('bars').replaceChildren(...[1, 2, 3, 4, 5].map(n => { const i = document.createElement('i'); if (n <= m.level) i.className = 'on'; return i; }));
+  const num = $('num'), of = document.createElement('small'); num.textContent = String(m.level); of.textContent = '/5'; num.appendChild(of);
+  $('lvname').textContent = m.levelName;
+  put('chips', m.chips).classList.toggle('long', len(m.chips) > 17);
+  const facts = $('facts'); facts.replaceChildren(); facts.hidden = !(m.facts && m.facts.length);
+  for (const f of m.facts || []) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = f[0]; dd.textContent = f[1]; facts.append(dt, dd); }
+  facts.classList.toggle('small', (m.facts || []).some(f => len(f[1]) > 20));
+  const rows = $('rows'); rows.replaceChildren(); rows.hidden = !(m.rows && m.rows.length);
+  const total = (m.rows || []).length;
+  rows.classList.toggle('two', total > 4);
+  for (const r of m.rows || []) { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = r.k; s.textContent = r.v || ''; d.append(b, s); rows.appendChild(d); }
+  const text = put('text', m.text); text.className = 'text' + (m.facts || m.chips ? '' : len(m.text) <= 44 ? ' big' : len(m.text) <= 84 ? ' mid' : ''); text.style.webkitLineClamp = '';
+  put('when', m.when); put('issuer', m.issuer);
+  $('sample').hidden = !m.sample;
+  put('site', m.site); put('url', m.url); put('note', m.note + '最新の情報は、気象庁や自治体の発表で確かめてください。');
+
+  await document.fonts.ready; await frame();
+  // 種類の名前が長いときは、1行に収まるまで小さくする
+  let ks = 60; while (ks > 34 && kind.scrollWidth > kind.parentElement.clientWidth) { ks -= 2; kind.style.fontSize = ks + 'px'; }
+  // 見出しの大きな文字：1行に収まる最大の大きさにし、それでも入らなければ折り返す
+  const box = hero.parentElement, maxW = box.clientWidth, room = box.clientHeight - ($('heroen').hidden ? 0 : 48);
+  let size = $('heroen').hidden ? 176 : 164; hero.style.fontSize = size + 'px';
+  while (size > 100 && hero.scrollWidth > maxW) { size -= 4; hero.style.fontSize = size + 'px'; }
+  if (hero.scrollWidth > maxW) { hero.classList.add('wrap'); size = 104; hero.style.fontSize = size + 'px'; while (size > 52 && hero.getBoundingClientRect().height > room) { size -= 4; hero.style.fontSize = size + 'px'; } }
+  // 紙の部分：発表時刻の行より上に収める
+  const limit = $('whenrow').getBoundingClientRect().top - 20;
+  let shown = total;
+  if (total) {   // まとめ：入りきらない行は「ほか◯件」にする
+    const more = document.createElement('div'); more.className = 'more';
+    while (shown > 1 && rows.getBoundingClientRect().bottom > limit) {
+      shown -= 1; while (rows.children.length > shown) rows.lastElementChild.remove();
+      more.textContent = 'ほか ' + (total - shown) + ' 件（説明文に全部あります）'; rows.appendChild(more);
+    }
+  }
+  if (!facts.hidden) {   // 項目の一覧：入りきらなければ文字を小さくし、それでもだめなら本文をやめて行数を切る
+    const dds = [...facts.querySelectorAll('dd')], over = () => facts.getBoundingClientRect().bottom > limit;
+    let fs = parseFloat(getComputedStyle(dds[0]).fontSize);
+    while (fs > 25 && over()) { fs -= 1; for (const d of dds) d.style.fontSize = fs + 'px'; }
+    for (let n = 6; n >= 1 && over(); n--) for (const d of dds) { d.style.display = '-webkit-box'; d.style.webkitBoxOrient = 'vertical'; d.style.overflow = 'hidden'; d.style.webkitLineClamp = String(n); }
+    facts.dataset.clipped = dds.some(d => d.scrollHeight > d.clientHeight + 2) ? '1' : '';
+  }
+  if (!text.hidden) {   // 本文：残りの高さに入る行数だけ見せる
+    const lh = parseFloat(getComputedStyle(text).lineHeight), n = Math.floor((limit - text.getBoundingClientRect().top) / lh);
+    if (n < 1) text.hidden = true; else text.style.webkitLineClamp = String(n);
+  }
+  await frame();
+  // はみ出しの自己点検
+  const over = ['chips', 'facts', 'rows', 'text'].map($).filter(el => !el.hidden && el.getBoundingClientRect().bottom > limit + 21).map(el => el.id);
+  if (hero.getBoundingClientRect().bottom > $('bars').getBoundingClientRect().top - 20 || hero.scrollWidth > maxW + 1) over.push('hero');
+  // 文字の形（同梱のフォント）が、画像に出ている文字のぶん全部読み込めているか
+  const fontOk = document.fonts.check('500 30px "Noto Sans JP Variable"', $('card').innerText) && [...document.fonts].some(f => f.status === 'loaded') && ![...document.fonts].some(f => f.status === 'error');
+  return { over, fontOk, heroSize: size, rowsShown: shown, rowsTotal: total, textClipped: !text.hidden && text.scrollHeight > text.clientHeight + 2, factsClipped: facts.dataset.clipped === '1' };
+}
+window.render = render;
+</script>
+</body>
+</html>

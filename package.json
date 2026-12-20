@@ -1,0 +1,21 @@
+{
+  "name": "hinan-watch-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ひなんウォッチ（saigai.hinan.org）の国内の重要な災害情報を Instagram に自動投稿するプログラム",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "samples": "node test/samples.mjs out/samples",
+    "sync": "node tools/sync-site-core.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "5.3.2",
+    "@xmldom/xmldom": "0.9.12",
+    "playwright-core": "1.66.1"
+  }
+}

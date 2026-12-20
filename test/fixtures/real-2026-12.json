@@ -1,0 +1,10 @@
+{
+ "note": "気象庁が実際に発表した情報（2026年12月18〜20日）を、サイト本体と同じ読み取り方で読んだ結果。出典：気象庁 防災情報XML・地震情報。テストと画像の見本に使う。",
+ "items": [
+  {"id":"jma:4go1gd","type":"atom","cat":"warn","sev":3,"region":"jp","head":"上川・留萌地方気象警報・注意報","text":"留萌地方では、暴風雪に警戒してください。上川・留萌地方では、高波に警戒してください。","kind":"気象特別警報・警報・注意報","fx":{"snow":3,"wind":3,"wave":3},"pref":0,"place":"旭川地方気象台","time":1797619767000,"raw":"https://www.data.jma.go.jp/developer/xml/data/20261218184928_0_VPWW53_012000.xml"},
+  {"id":"jma:dnj4iq","type":"atom","cat":"warn","sev":3,"region":"jp","head":"宮古島地方気象警報・注意報","text":"宮古島地方では、高波に警戒してください。","kind":"気象特別警報・警報・注意報","fx":{"wave":3},"pref":46,"place":"宮古島地方気象台","time":1797707667000,"raw":"https://www.data.jma.go.jp/developer/xml/data/20261219191428_0_VPWW53_473000.xml"},
+  {"id":"jma:131e5y5","type":"atom","cat":"warn","sev":3,"region":"jp","head":"八重山地方気象警報・注意報","text":"八重山地方では、高波に警戒してください。","kind":"気象特別警報・警報・注意報","fx":{"wave":3},"pref":46,"place":"石垣島地方気象台","time":1797707711000,"raw":"https://www.data.jma.go.jp/developer/xml/data/20261219191512_0_VPWW53_474000.xml"},
+  {"id":"jmaq:20261218215508","rev":"震源・震度情報|20261218221006|5+|7.2","type":"quake","cat":"eq","sev":4,"region":"jp","anm":"北海道東方沖","en_anm":"Off the east Coast of Hokkaido","mag":"7.2","maxi":"5+","far":false,"ttl":"震源・震度情報","depth":40,"epi":true,"prefSev":{"0":4,"1":2,"2":2,"3":2,"4":1,"5":2,"6":1,"7":1,"8":1,"9":1,"10":1,"11":1,"12":1,"13":1,"14":1,"16":1,"18":1,"19":1,"21":1},"prefs":[0,1,2,3,5,4,6,7,8,9,10,11,14,18,12,13,16,19,21],"kind":"","place":"","time":1797598500000,"lat":43.7,"lon":147},
+  {"id":"jmaq:x9p9u0","type":"kind","cat":"eq","sev":3,"region":"jp","kind":"北海道・三陸沖後発地震注意情報","place":"","time":1797606900000,"url":"https://www.jma.go.jp/bosai/map.html#contents=earthquake_map","source":"jma"}
+ ]
+}
