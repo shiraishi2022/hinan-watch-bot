@@ -100,3 +100,4 @@
 {"at":"2026-12-20T18:18:45.658+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1pi32kv","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2026-12-20T18:16:06.000+09:00"}
 {"at":"2026-12-20T18:38:40.013+09:00","mode":"live","event":"skip","why":"followup","item":"jma:hd7ykw","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-20T18:32:56.000+09:00"}
 {"at":"2026-12-20T19:49:06.784+09:00","mode":"live","event":"posted","post":"hw-aee26be0fc","title":"【気象警報】長崎県　暴風","level":3,"type":"single","items":["jma:1fo79hp"],"areas":["warn|長崎県"],"issued":"2026-12-20T19:46:35.000+09:00","why":"onset","media":"18083202806436493","permalink":"https://www.instagram.com/p/DhKucjljQ0v/","delayMin":3}
+{"at":"2026-12-20T20:33:46.213+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1mfqshx","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-20T20:28:29.000+09:00"}
