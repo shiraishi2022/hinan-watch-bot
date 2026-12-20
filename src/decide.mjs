@@ -36,6 +36,11 @@ export function phenomena(it) {
 }
 
 // 見出しから地域の名前を取り出す（例：「石川県気象警報・注意報」→ 石川県）
+const R06 = /^気象(特別)?警報・注意報（.+）$/;
+
+// 同じ電文の別の形式（気象特別警報・警報・注意報／気象警報・注意報（Ｈ２７）など）を見分けるための短い印
+export function twinKey(it) { if (!it.dupKey) return null; let h = 0x811c9dc5; for (const ch of it.dupKey) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36) + '|' + it.time; }
+
 export function areaOf(it) {
   const h = norm(it.head);
   if (it.cat === 'warn') return h.replace(/気象(特別警報・)?警報・注意報$|気象特別警報報知$/, '') || h;
@@ -52,6 +57,7 @@ export function policy(it) {
   if (it.type === 'quake') return { key: 'quake|' + it.id, mode: 'once' };
   if (it.type === 'kind') return { key: 'kind|' + it.kind, mode: 'event', quietMin: 60 };
   if (it.type !== 'atom') return null;
+  if (it.cat === 'warn' && R06.test(it.kind || '')) return null;   // 現象ごとの新しい形式（Ｒ０６）の警報・注意報は、同じ内容の総合の電文と重なるので使わない（単独で来ると「注意報」1つで地域全体の解除と見誤るため）
   const area = areaOf(it);
   switch (it.cat) {
     case 'warn': return { key: 'warn|' + area, mode: 'state', group: 'warn' };
@@ -99,13 +105,14 @@ export function decide(items, prev, opts) {
   const now = opts.now, cfg = { ...DEFAULTS, ...(opts.cfg || {}) };
   const state = JSON.parse(JSON.stringify(prev));
   const notes = [], deferred = [], tent = new Map();   // tent: この回で投稿しようとしている地域ごとの候補
-  const mark = (it, why, extra) => { state.seen[it.id] = { t: it.time, d: why, ...(extra || {}) }; notes.push({ id: it.id, why, level: it.sev, kind: it.kind || it.ttl || '', area: it.type === 'atom' ? areaOf(it) : (it.anm || ''), time: it.time }); };
+  const twins = new Map(); for (const v of Object.values(state.seen)) if (v.k) twins.set(v.k, v);   // 前の回までに見た電文（別の形式で来たものも同じとみなす）
+  const mark = (it, why, extra) => { state.seen[it.id] = { t: it.time, d: why, ...(twinKey(it) ? { k: twinKey(it) } : {}), ...(extra || {}) }; notes.push({ id: it.id, why, level: it.sev, kind: it.kind || it.ttl || '', area: it.type === 'atom' ? areaOf(it) : (it.anm || ''), time: it.time }); };
   const list = dedupe(items.filter(it => it && it.region === 'jp' && Number.isFinite(it.time) && it.time <= now + 5 * MIN)).sort((a, b) => a.time - b.time || (a.id < b.id ? -1 : 1));
 
   for (const it of list) {
     const pol = policy(it); if (!pol) continue;
     if (cfg.excludeCats.includes(it.cat)) continue;
-    const sev = it.sev | 0, rec = state.seen[it.id], t = tent.get(pol.key);
+    const sev = it.sev | 0, rec = state.seen[it.id] || (twinKey(it) && twins.get(twinKey(it))), t = tent.get(pol.key);
     const ep = t ? t.ep : state.ep[pol.key];
 
     if (pol.mode === 'once') {   // 地震：1つの地震につき1回。あとから震度が上がったときだけもう一度
@@ -120,6 +127,7 @@ export function decide(items, prev, opts) {
     }
 
     if (rec) continue;   // 判断済み
+    if (!t && ep && it.time < ep.lastAt) { state.seen[it.id] = { t: it.time, d: 'older', ...(twinKey(it) ? { k: twinKey(it) } : {}) }; continue; }   // その地域の最新の状況より古い発表（あとから見えた別の形式など）は、状況を巻き戻さない
 
     if (pol.mode === 'state') {
       if (sev < cfg.minLevel) {   // 解除・引き下げ
@@ -214,6 +222,7 @@ const time = p => Math.max(...p.cands.map(c => c.item.time));
 // 投稿できた候補を状態に反映する
 export function commit(state, cand, now, extra) {
   for (const id of cand.ids) state.seen[id] = { t: cand.item.time, d: 'posted', ...(cand.mode === 'once' ? { lv: cand.level } : {}), ...(extra || {}) };
+  const tk = twinKey(cand.item); if (tk && state.seen[cand.item.id]) state.seen[cand.item.id].k = tk;
   if (cand.mode !== 'once') state.ep[cand.key] = cand.ep;
   return state;
 }
