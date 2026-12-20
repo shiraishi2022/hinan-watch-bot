@@ -163,6 +163,34 @@ export function decide(items, prev, opts) {
   return { state, cands, deferred, notes };
 }
 
+/**
+ * いま出ている（解除されていない）警報などを、改めて投稿の候補にする。利用者が手動で頼んだときだけ使う。
+ * 「出ている間ずっと続く」種類（警報・土砂災害警戒情報・洪水予報・噴火警報・津波）について、地域ごとに最新の発表を見て、
+ * 危険度が minLevel 以上のままなら候補にする。古すぎる発表（maxAgeHours より前）、投稿済みの発表、訓練は除く。
+ * @param opts { now, cfg, skip: この回ですでに候補になっている地域, maxAgeHours }
+ */
+export function current(items, state, opts) {
+  const now = opts.now, cfg = { ...DEFAULTS, ...(opts.cfg || {}) }, maxAge = (opts.maxAgeHours || 12) * HOUR, skip = new Set(opts.skip || []);
+  const latest = new Map(), cands = [], notes = [];
+  for (const it of dedupe(items.filter(it => it && it.region === 'jp' && Number.isFinite(it.time) && it.time <= now + 5 * MIN))) {
+    const pol = policy(it); if (!pol || pol.mode !== 'state' || cfg.excludeCats.includes(it.cat)) continue;
+    const cur = latest.get(pol.key);
+    if (!cur || it.time > cur.it.time || (it.time === cur.it.time && it.id > cur.it.id)) latest.set(pol.key, { pol, it });
+  }
+  for (const [key, { pol, it }] of latest) {
+    const sev = it.sev | 0, ep = state.ep[key], rec = state.seen[it.id];
+    if (skip.has(key) || sev < cfg.minLevel) continue;                       // この回の候補にある／解除・引き下げ済み
+    if (rec && rec.d === 'posted') { notes.push({ key, why: 'already' }); continue; }
+    if (looksLikeDrill(it)) { notes.push({ key, why: 'drill' }); continue; }
+    if (now - it.time > maxAge) { notes.push({ key, why: 'too-old' }); continue; }
+    const sig = pol.group === 'warn' ? Object.keys(it.fx || {}).filter(k => it.fx[k] >= cfg.minLevel).sort() : [];
+    cands.push({ key, group: pol.group || null, mode: 'state', item: it, ids: [it.id], level: sev,
+      ep: { level: sev, max: Math.max(sev, ep ? ep.max : 0), sig: [...new Set([...(ep ? ep.sig : []), ...sig])].sort(), postedAt: it.time, lastAt: Math.max(it.time, ep ? ep.lastAt : 0) }, why: 'current' });
+  }
+  cands.sort((a, b) => b.level - a.level || a.item.time - b.item.time);
+  return { cands, notes };
+}
+
 function reason(ep, sev, fresh) { return !ep ? 'onset' : sev > ep.level ? 'raised' : fresh.length ? 'added' : 'again'; }
 
 // 候補を投稿の単位にまとめる。同じ種類・同じ危険度の候補が2件以上あれば、1つの投稿（まとめ）にする

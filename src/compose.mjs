@@ -81,12 +81,13 @@ export function compose(post, extra) {
     const t0 = Math.min(...ds.map(d => d.time)), t1 = Math.max(...ds.map(d => d.time));
     const span = jst(t0).date + (t0 === t1 ? jst(t0).time : jst(t0).time + '〜' + (jst(t0).date === jst(t1).date ? '' : jst(t1).date) + jst(t1).time);
     const rows = ds.map((d, i) => ({ k: d.area, v: d.chips || (post.group === 'river' ? d.kind : ''), why: post.cands[i].why }));
-    card = { ...common, layout: 'digest', glyph: glyph(first.cat), kind, kindEn: GROUP_EN[post.group](level), hero: ds.length + unit, heroSub: 'に新しく発表', rows, when: span + ' 発表', issuer: first.source };
-    title = '【' + kind + '】' + ds.length + unit + 'に新しく発表';
+    const inEffect = post.cands.some(c => c.why === 'current');   // 頼まれて「いま出ているもの」を出すときは「発表中」と書く（新しく出たわけではないため）
+    card = { ...common, layout: 'digest', glyph: glyph(first.cat), kind, kindEn: GROUP_EN[post.group](level), hero: ds.length + unit, heroSub: inEffect ? 'に発表中' : 'に新しく発表', rows, when: span + ' 発表', issuer: first.source };
+    title = '【' + kind + '】' + ds.length + unit + (inEffect ? 'に発表中' : 'に新しく発表');
     lines = ds.map(d => '・' + d.area + (d.chips ? '（' + d.chips + '）' : post.group === 'river' ? '（' + d.kind + '）' : '') + ' ' + jst(d.time).time + '\n　' + cut(d.text, 90));
     tags = [kind, ...ds.slice(0, 4).map(d => d.tags[1]).filter(Boolean)];
-    en = GROUP_EN[post.group](level) + ' newly issued for ' + ds.length + (ds.length === 1 ? ' area' : ' areas');
-    alt = kind + '。' + ds.map(d => d.area + (d.chips ? '（' + d.chips + '）' : '')).join('、') + 'に新しく発表。危険度' + level + '（' + levelName(level) + '）。' + span + ' 発表、' + first.source + '。';
+    en = GROUP_EN[post.group](level) + (inEffect ? ' in effect for ' : ' newly issued for ') + ds.length + (ds.length === 1 ? ' area' : ' areas');
+    alt = kind + '。' + ds.map(d => d.area + (d.chips ? '（' + d.chips + '）' : '')).join('、') + (inEffect ? 'に発表中' : 'に新しく発表') + '。危険度' + level + '（' + levelName(level) + '）。' + span + ' 発表、' + first.source + '。';
   } else {
     const c = post.cands[0], d = describe(c.item, c.level);
     card = { ...common, layout: 'single', glyph: glyph(d.cat), kind: d.kind, kindEn: d.kindEn, hero: d.hero, heroEn: d.heroEn, chips: d.chips || '', text: d.text, facts: d.facts || null, when: when(d.time) + ' ' + d.timeWord, issuer: [d.source, d.issuer].filter((v, i, a) => v && a.indexOf(v) === i).join('　'), update: c.why === 'update' || c.why === 'raised' };

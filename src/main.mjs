@@ -8,10 +8,12 @@
 //   IG_API                鍵の種類（facebook / instagram）。省略すると鍵の先頭の文字で見分ける
 //   MIN_LEVEL / EXCLUDE_CATS / MAX_PER_DAY / MAX_PER_RUN / MAX_AGE_MIN   投稿の絞り方（省略すると既定値）
 //   DATA_DIR / OUT_DIR    状態・記録の置き場所（既定 data）、画像の書き出し先（既定 out）
+//   POST_CURRENT          'true' なら、いま出ている警報なども改めて投稿する（1回だけ）。
+//                         GitHub では data ブランチに request.json（{"current":"post"}）を置くと、次の実行で1回だけ行い、そのファイルを消す
 import path from 'node:path';
-import { writeFile, appendFile, mkdir } from 'node:fs/promises';
+import { writeFile, appendFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { decide, plan, commit, reject, DEFAULTS } from './decide.mjs';
+import { decide, current, plan, commit, reject, DEFAULTS } from './decide.mjs';
 import { compose, when } from './compose.mjs';
 import { loadFeeds, loadQuakes, verify, parseTsunami } from './jma.mjs';
 import { client, postImage, IgError } from './instagram.mjs';
@@ -32,6 +34,7 @@ function readCfg(env) {
 }
 const core = st => { const { lastRunAt, ...rest } = st; return JSON.stringify(rest); };
 const titleOf = j => j.caption.split('\n')[0];
+const areaOfKey = k => k === 'tsunami' ? '津波' : k.split('|').pop();
 
 export async function run(io, env) {
   const now = io.now(), cfg = readCfg(env);
@@ -65,6 +68,16 @@ export async function run(io, env) {
     await log({ event: 'skip', why: n.why, item: n.id, level: n.level, kind: n.kind, area: n.area, issued: n.time });
   }
   if (d.deferred.length) state.quakeUntil = Math.max(state.quakeUntil || 0, now + 20 * MIN);
+
+  // 2b. 頼まれたときだけ：いま出ている警報なども改めて候補にする（1回だけ）
+  const reqFile = path.join(dataDir, 'request.json'), req = await readJson(reqFile);
+  if ((req && req.current === 'post') || env.POST_CURRENT === 'true') {
+    const cur = current(items, state, { now, cfg, skip: d.cands.map(c => c.key) });
+    d.cands.push(...cur.cands);
+    rep.current = { found: cur.cands.length, areas: cur.cands.map(c => areaOfKey(c.key)), skipped: cur.notes };
+    await rm(reqFile, { force: true });
+    await log({ event: 'request', what: 'current', found: cur.cands.length, areas: rep.current.areas });
+  }
 
   // 3. 電文の本体で確かめる（訓練・試験でないこと、取り消されていないこと）
   const ok = [], extra = new Map();
@@ -174,6 +187,7 @@ export function summary(rep, now) {
   L.push('## ひなんウォッチ 自動投稿　' + when(now));
   L.push(rep.mode === 'live' ? '**本番**（Instagram に投稿します）' : '**試運転**（投稿はしません。画像と説明文を作るだけです）');
   if (rep.first) L.push('', 'はじめての実行です。いま出ている情報は「すでに出ているもの」として記録し、このあと新しく出たものから対象にします。');
+  if (rep.current) L.push('', '頼まれたとおり、いま出ている警報なども投稿の対象にしました（' + (rep.current.found ? rep.current.found + '件：' + rep.current.areas.join('・') : '対象はありませんでした') + '）。');
   if (rep.fatal) L.push('', '### 止まりました', rep.fatal);
   const sec = (title, arr, f) => { if (arr.length) L.push('', '### ' + title, ...arr.map(f)); };
   sec('投稿しました', rep.posted, p => '- 危険度' + p.level + '　' + p.title + (p.permalink ? '　' + p.permalink : ''));
