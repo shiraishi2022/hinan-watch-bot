@@ -1,0 +1,423 @@
+{
+ "version": 1,
+ "since": 1797729894743,
+ "seen": {
+  "jma:105gac7": {
+   "t": 1797615685000,
+   "d": "followup"
+  },
+  "jma:10v1l5m": {
+   "t": 1797537490000,
+   "d": "followup"
+  },
+  "jma:11nth4g": {
+   "t": 1797585072000,
+   "d": "followup"
+  },
+  "jma:12tb3lg": {
+   "t": 1797549345000,
+   "d": "followup"
+  },
+  "jma:131e5y5": {
+   "t": 1797707711000,
+   "d": "before-start"
+  },
+  "jma:144r4fo": {
+   "t": 1797596858000,
+   "d": "followup"
+  },
+  "jma:14dodx3": {
+   "t": 1797559067000,
+   "d": "followup"
+  },
+  "jma:14y5sem": {
+   "t": 1797597067000,
+   "d": "followup"
+  },
+  "jma:15rrrh0": {
+   "t": 1797490344000,
+   "d": "followup"
+  },
+  "jma:16cm2i7": {
+   "t": 1797213482000,
+   "d": "followup"
+  },
+  "jma:16vw0sa": {
+   "t": 1797667047000,
+   "d": "followup"
+  },
+  "jma:17hxjll": {
+   "t": 1797580661000,
+   "d": "followup"
+  },
+  "jma:18s4mwl": {
+   "t": 1797645464000,
+   "d": "followup"
+  },
+  "jma:19h4cvw": {
+   "t": 1797580652000,
+   "d": "followup"
+  },
+  "jma:1agdcvg": {
+   "t": 1797555981000,
+   "d": "before-start"
+  },
+  "jma:1b9q3f8": {
+   "t": 1797568066000,
+   "d": "before-start"
+  },
+  "jma:1bou3h8": {
+   "t": 1797494256000,
+   "d": "followup"
+  },
+  "jma:1bs4hlh": {
+   "t": 1797571751000,
+   "d": "followup"
+  },
+  "jma:1cdm9ae": {
+   "t": 1797710330000,
+   "d": "followup"
+  },
+  "jma:1cgoofo": {
+   "t": 1797580649000,
+   "d": "followup"
+  },
+  "jma:1croej0": {
+   "t": 1797170623000,
+   "d": "before-start"
+  },
+  "jma:1ctt514": {
+   "t": 1797602244000,
+   "d": "followup"
+  },
+  "jma:1ebuklv": {
+   "t": 1797715872000,
+   "d": "followup"
+  },
+  "jma:1hezcdz": {
+   "t": 1797535385000,
+   "d": "followup"
+  },
+  "jma:1hncjyy": {
+   "t": 1797709935000,
+   "d": "followup"
+  },
+  "jma:1ifyrju": {
+   "t": 1797667051000,
+   "d": "followup"
+  },
+  "jma:1isz5m8": {
+   "t": 1797545033000,
+   "d": "followup"
+  },
+  "jma:1j61nkt": {
+   "t": 1797537485000,
+   "d": "followup"
+  },
+  "jma:1jdkmr6": {
+   "t": 1797184522000,
+   "d": "followup"
+  },
+  "jma:1k5c31p": {
+   "t": 1797481334000,
+   "d": "before-start"
+  },
+  "jma:1kvcnz0": {
+   "t": 1797515848000,
+   "d": "followup"
+  },
+  "jma:1kwucev": {
+   "t": 1797559074000,
+   "d": "followup"
+  },
+  "jma:1lakv9r": {
+   "t": 1797602240000,
+   "d": "followup"
+  },
+  "jma:1n0pbxx": {
+   "t": 1797577720000,
+   "d": "followup"
+  },
+  "jma:1nn0ik9": {
+   "t": 1797537231000,
+   "d": "followup"
+  },
+  "jma:1nw9ye4": {
+   "t": 1797667048000,
+   "d": "followup"
+  },
+  "jma:1nyyzi2": {
+   "t": 1797580648000,
+   "d": "followup"
+  },
+  "jma:1o1l3lj": {
+   "t": 1797559065000,
+   "d": "followup"
+  },
+  "jma:1o6r2i9": {
+   "t": 1797573024000,
+   "d": "followup"
+  },
+  "jma:1oa4iz7": {
+   "t": 1797559069000,
+   "d": "followup"
+  },
+  "jma:1oyy3b3": {
+   "t": 1797580657000,
+   "d": "followup"
+  },
+  "jma:1qakccb": {
+   "t": 1797623863000,
+   "d": "followup"
+  },
+  "jma:1rxpagl": {
+   "t": 1797515851000,
+   "d": "followup"
+  },
+  "jma:1sbmhyn": {
+   "t": 1797544224000,
+   "d": "before-start"
+  },
+  "jma:1tbykb2": {
+   "t": 1797519800000,
+   "d": "before-start"
+  },
+  "jma:1uyn5os": {
+   "t": 1797544223000,
+   "d": "before-start"
+  },
+  "jma:1vgvsh7": {
+   "t": 1797506129000,
+   "d": "before-start"
+  },
+  "jma:1y7bm7s": {
+   "t": 1797515854000,
+   "d": "followup"
+  },
+  "jma:275syj": {
+   "t": 1797602248000,
+   "d": "followup"
+  },
+  "jma:4f3k2m": {
+   "t": 1797537492000,
+   "d": "followup"
+  },
+  "jma:4s0kc8": {
+   "t": 1797712287000,
+   "d": "followup"
+  },
+  "jma:5ijhsm": {
+   "t": 1797235092000,
+   "d": "followup"
+  },
+  "jma:5ossxm": {
+   "t": 1797688644000,
+   "d": "followup"
+  },
+  "jma:6qx9uh": {
+   "t": 1797537483000,
+   "d": "followup"
+  },
+  "jma:6si2y7": {
+   "t": 1797549096000,
+   "d": "before-start"
+  },
+  "jma:7cqbsp": {
+   "t": 1797530204000,
+   "d": "before-start"
+  },
+  "jma:7vrsmv": {
+   "t": 1797712876000,
+   "d": "followup"
+  },
+  "jma:81hz5p": {
+   "t": 1797191898000,
+   "d": "followup"
+  },
+  "jma:89u7z1": {
+   "t": 1797623864000,
+   "d": "followup"
+  },
+  "jma:9j2qph": {
+   "t": 1797711086000,
+   "d": "followup"
+  },
+  "jma:9sddxo": {
+   "t": 1797640161000,
+   "d": "followup"
+  },
+  "jma:a00c0y": {
+   "t": 1797710273000,
+   "d": "followup"
+  },
+  "jma:azrj7z": {
+   "t": 1797571993000,
+   "d": "before-start"
+  },
+  "jma:b9oibw": {
+   "t": 1797571919000,
+   "d": "before-start"
+  },
+  "jma:chsi0h": {
+   "t": 1797577937000,
+   "d": "followup"
+  },
+  "jma:cn1hdx": {
+   "t": 1797537478000,
+   "d": "followup"
+  },
+  "jma:fk9buj": {
+   "t": 1797559075000,
+   "d": "followup"
+  },
+  "jma:ftruoj": {
+   "t": 1797515859000,
+   "d": "followup"
+  },
+  "jma:gut3pu": {
+   "t": 1797602241000,
+   "d": "followup"
+  },
+  "jma:i1me9q": {
+   "t": 1797619767000,
+   "d": "before-start"
+  },
+  "jma:i4rryr": {
+   "t": 1797711701000,
+   "d": "followup"
+  },
+  "jma:iyy3mz": {
+   "t": 1797545050000,
+   "d": "followup"
+  },
+  "jma:kwlf82": {
+   "t": 1797715300000,
+   "d": "followup"
+  },
+  "jma:moqija": {
+   "t": 1797661545000,
+   "d": "followup"
+  },
+  "jma:nrjj3j": {
+   "t": 1797513025000,
+   "d": "before-start"
+  },
+  "jma:ogk8fq": {
+   "t": 1797559062000,
+   "d": "followup"
+  },
+  "jma:op7aw5": {
+   "t": 1797211300000,
+   "d": "followup"
+  },
+  "jma:p1bupl": {
+   "t": 1797600946000,
+   "d": "followup"
+  },
+  "jma:qetzix": {
+   "t": 1797537481000,
+   "d": "followup"
+  },
+  "jma:qic2c4": {
+   "t": 1797559061000,
+   "d": "followup"
+  },
+  "jma:r19ghe": {
+   "t": 1797559070000,
+   "d": "followup"
+  },
+  "jma:r8hhc3": {
+   "t": 1797707667000,
+   "d": "before-start"
+  },
+  "jma:rrqpar": {
+   "t": 1797645463000,
+   "d": "followup"
+  },
+  "jma:s7lyjg": {
+   "t": 1797645467000,
+   "d": "followup"
+  },
+  "jma:s93yzw": {
+   "t": 1797675491000,
+   "d": "followup"
+  },
+  "jma:ssvx1b": {
+   "t": 1797530395000,
+   "d": "followup"
+  },
+  "jma:u28gj6": {
+   "t": 1797710711000,
+   "d": "before-start"
+  },
+  "jma:wh0fbf": {
+   "t": 1797480919000,
+   "d": "before-start"
+  },
+  "jma:xzrv47": {
+   "t": 1797710330000,
+   "d": "followup"
+  },
+  "jma:y7rcws": {
+   "t": 1797623867000,
+   "d": "followup"
+  },
+  "jma:ycf61j": {
+   "t": 1797494259000,
+   "d": "followup"
+  },
+  "jma:yxbhq1": {
+   "t": 1797713740000,
+   "d": "followup"
+  },
+  "jma:zi5fpt": {
+   "t": 1797490343000,
+   "d": "followup"
+  },
+  "jmaq:20261218215508": {
+   "t": 1797598500000,
+   "d": "before-start",
+   "lv": 4
+  },
+  "jmaq:x9p9u0": {
+   "t": 1797606900000,
+   "d": "before-start"
+  }
+ },
+ "ep": {
+  "kind|北海道・三陸沖後発地震注意情報": {
+   "level": 3,
+   "max": 3,
+   "sig": [],
+   "postedAt": 1797606900000,
+   "lastAt": 1797606900000
+  },
+  "warn|八重山地方": {
+   "level": 3,
+   "max": 3,
+   "sig": [
+    "wave"
+   ],
+   "postedAt": 1797707711000,
+   "lastAt": 1797710330000
+  },
+  "warn|宮古島地方": {
+   "level": 3,
+   "max": 3,
+   "sig": [
+    "wave"
+   ],
+   "postedAt": 1797707667000,
+   "lastAt": 1797710330000
+  }
+ },
+ "posts": [],
+ "longAt": {
+  "eqvol": 1797729894743,
+  "extra": 1797729894743,
+  "other": 1797729894743
+ },
+ "eqStamp": 1797716073000,
+ "quakeUntil": 1797731094743,
+ "lastRunAt": 1797729894743
+}
