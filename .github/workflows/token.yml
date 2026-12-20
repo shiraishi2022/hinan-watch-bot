@@ -3,7 +3,7 @@ name: 鍵の点検
 
 on:
   schedule:
-    - cron: '17 18 * * 0'      # 毎週月曜 3時17分（日本時間）
+    - cron: '19 18 * * 0'      # 毎週月曜 3時19分（日本時間）
   workflow_dispatch:
     inputs:
       reset:
