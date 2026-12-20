@@ -96,3 +96,5 @@
 {"at":"2026-12-20T17:03:41.785+09:00","mode":"live","event":"skip","why":"followup","item":"jma:c1x7h","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T16:58:27.000+09:00"}
 {"at":"2026-12-20T17:23:41.213+09:00","mode":"live","event":"skip","why":"followup","item":"jma:m1fvlc","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-20T17:18:34.000+09:00"}
 {"at":"2026-12-20T17:58:40.681+09:00","mode":"live","event":"skip","why":"followup","item":"jma:aznqrz","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-20T17:56:32.000+09:00"}
+{"at":"2026-12-20T18:18:45.657+09:00","mode":"live","event":"skip","why":"followup","item":"jma:vcn2vd","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-20T18:15:48.000+09:00"}
+{"at":"2026-12-20T18:18:45.658+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1pi32kv","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2026-12-20T18:16:06.000+09:00"}
