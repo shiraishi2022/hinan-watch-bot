@@ -73,3 +73,5 @@
 {"at":"2026-12-20T10:24:56.522+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:yxbhq1","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T05:55:40.000+09:00"}
 {"at":"2026-12-20T10:24:56.522+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:kwlf82","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T06:21:40.000+09:00"}
 {"at":"2026-12-20T10:24:56.522+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:1ebuklv","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T06:31:12.000+09:00"}
+{"at":"2026-12-20T13:04:23.850+09:00","mode":"live","event":"request","what":"current","found":3,"areas":["八重山地方","宮古島地方","長野県"]}
+{"at":"2026-12-20T13:04:47.497+09:00","mode":"live","event":"posted","post":"hw-c233f89a81","title":"【気象警報】3地域に発表中","level":3,"type":"digest","items":["jma:pvn4vi","jma:1tg4eqf","jma:1yxbtfa"],"areas":["warn|長野県","warn|八重山地方","warn|宮古島地方"],"issued":"2026-12-20T12:19:36.000+09:00","why":"current","media":"18093090533299621","permalink":"https://www.instagram.com/p/DhKALJuDcDx/","delayMin":45}
