@@ -360,6 +360,10 @@
    "t": 1797640161000,
    "d": "followup"
   },
+  "jma:nkyoub": {
+   "t": 1797710273000,
+   "d": "before-start"
+  },
   "jma:ogk8fq": {
    "t": 1797559062000,
    "d": "followup"
@@ -482,5 +486,5 @@
  },
  "eqStamp": 1797716073000,
  "quakeUntil": 1797740100709,
- "lastRunAt": 1797742723007
+ "lastRunAt": 1797743321822
 }
