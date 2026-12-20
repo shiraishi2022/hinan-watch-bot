@@ -87,3 +87,10 @@
 {"at":"2026-12-20T16:03:44.541+09:00","mode":"live","event":"skip","why":"followup","item":"jma:5kelxo","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2026-12-20T15:56:21.000+09:00"}
 {"at":"2026-12-20T16:14:06.699+09:00","mode":"live","event":"posted","post":"hw-81b64d066f","title":"【気象警報】栃木県　大雪","level":3,"type":"single","items":["jma:1gvyk7q"],"areas":["warn|栃木県"],"issued":"2026-12-20T16:07:37.000+09:00","why":"onset","media":"18159240334531482","permalink":"https://www.instagram.com/p/DhKV13CGEhB/","delayMin":6}
 {"at":"2026-12-20T16:23:48.769+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1yzjrjl","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-20T16:19:53.000+09:00"}
+{"at":"2026-12-20T17:03:41.783+09:00","mode":"live","event":"skip","why":"followup","item":"jma:13b07ed","level":3,"kind":"気象特別警報・警報・注意報","area":"栃木県","issued":"2026-12-20T16:07:37.000+09:00"}
+{"at":"2026-12-20T17:03:41.784+09:00","mode":"live","event":"skip","why":"followup","item":"jma:22ejap","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-20T16:57:43.000+09:00"}
+{"at":"2026-12-20T17:03:41.784+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1fkbugq","level":3,"kind":"気象特別警報・警報・注意報","area":"栃木県","issued":"2026-12-20T16:57:45.000+09:00"}
+{"at":"2026-12-20T17:03:41.785+09:00","mode":"live","event":"skip","why":"followup","item":"jma:17c20j2","level":3,"kind":"気象警報・注意報","area":"東京都","issued":"2026-12-20T16:58:00.000+09:00"}
+{"at":"2026-12-20T17:03:41.785+09:00","mode":"live","event":"skip","why":"followup","item":"jma:njbfbz","level":3,"kind":"気象警報・注意報","area":"八重山地方","issued":"2026-12-20T16:58:25.000+09:00"}
+{"at":"2026-12-20T17:03:41.785+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11x5ti6","level":3,"kind":"気象特別警報・警報・注意報","area":"宮古島地方","issued":"2026-12-20T16:58:26.000+09:00"}
+{"at":"2026-12-20T17:03:41.785+09:00","mode":"live","event":"skip","why":"followup","item":"jma:c1x7h","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T16:58:27.000+09:00"}
