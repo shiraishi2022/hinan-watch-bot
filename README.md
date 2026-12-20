@@ -113,7 +113,7 @@ Chrome が必要です（`CHROME_PATH` で場所を指定できます）。
 
 GitHub の定期実行は、遅れたり、とばされたり、新しいリポジトリでは始まらなかったりすることがあります。そこで、Cloudflare の Worker「hinan-watch-cron」（`cron/worker.js`）が5分ごと（毎時 3,8,13,…分・世界標準時）に、手動実行と同じ方法で「自動投稿」を動かします。週1回（月曜 3時19分ごろ・日本時間）は「鍵の点検」も動かします。
 
-- Worker のシークレット `GITHUB_TOKEN`：GitHub のきめ細かい個人用アクセストークン（対象は hinan-watch-bot だけ、権限は Actions の読み取りと書き込みだけ）。期限は 2027年12月20日。切れる前に作り直して入れ直します。
+- Worker のシークレット `GITHUB_TOKEN`：GitHub のきめ細かい個人用アクセストークン（対象は hinan-watch-bot だけ、権限は Actions の読み取りと書き込みだけ）。期限なし（2026年12月20日に「No expiration」で作り直し）。漏れたおそれがあるときは、GitHub の設定（Fine-grained tokens）で取り消して作り直し、Cloudflare の `GITHUB_TOKEN` に入れ直します。
 - 動いているかは、Cloudflare の Worker の画面（Cron Events・ログ）と、GitHub の Actions の実行一覧で確かめられます。
 - `node test/cron.check.mjs` で、Worker の動き（5分ごと・週1回・鍵がないとき）を確かめられます。
 
