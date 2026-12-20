@@ -6,7 +6,12 @@ name: 自動投稿
 on:
   schedule:
     - cron: '3-59/5 * * * *'   # 毎時 3,8,13,…分（世界標準時）。利用が集中する0分ちょうどを避けている
-  workflow_dispatch: {}        # 手動でも動かせる（Actions の画面の「Run workflow」）
+  workflow_dispatch:           # 手動でも動かせる（Actions の画面の「Run workflow」）
+    inputs:
+      selftest:
+        description: 動作確認だけをする（見本の画像を作って置き場を確かめる。投稿はしない）
+        type: boolean
+        default: false
 
 permissions:
   contents: write              # 状態・記録（data ブランチ）と、投稿用の画像（cards ブランチ）を書くため
@@ -36,7 +41,12 @@ jobs:
       - name: Chrome がなければ入れる（画像を作るのに使う）
         run: command -v google-chrome >/dev/null 2>&1 || npx playwright-core install --with-deps chromium
 
+      - name: 動作確認（手動で選んだときだけ）
+        if: ${{ inputs.selftest }}
+        run: node src/selftest.mjs
+
       - name: 確かめて、投稿する
+        if: ${{ !inputs.selftest }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}          # Instagram の鍵（秘密）
           POST_ENABLED: ${{ vars.POST_ENABLED }}                    # true のときだけ実際に投稿する

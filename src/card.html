@@ -130,7 +130,7 @@ async function render(m) {
   for (const r of m.rows || []) { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = r.k; s.textContent = r.v || ''; d.append(b, s); rows.appendChild(d); }
   const text = put('text', m.text); text.className = 'text' + (m.facts || m.chips ? '' : len(m.text) <= 44 ? ' big' : len(m.text) <= 84 ? ' mid' : ''); text.style.webkitLineClamp = '';
   put('when', m.when); put('issuer', m.issuer);
-  $('sample').hidden = !m.sample;
+  const smp = $('sample'); smp.hidden = !m.sample; smp.textContent = typeof m.sample === 'string' ? m.sample : '見本（架空）'; smp.style.fontSize = Math.min(150, Math.floor(900 / Math.max(1, len(smp.textContent)))) + 'px';
   put('site', m.site); put('url', m.url); put('note', m.note + '最新の情報は、気象庁や自治体の発表で確かめてください。');
 
   await document.fonts.ready; await frame();

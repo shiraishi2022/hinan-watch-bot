@@ -60,7 +60,7 @@ export async function run(io, env) {
   const d = decide(items, state, { now, cfg });
   state = d.state;
   for (const n of d.notes) {
-    if (n.why === 'before-start') continue;
+    if (n.why === 'before-start' || n.time < state.since) continue;   // 動かし始める前の発表についての判断は、記録に残さない
     rep.skipped.push(n);
     await log({ event: 'skip', why: n.why, item: n.id, level: n.level, kind: n.kind, area: n.area, issued: n.time });
   }

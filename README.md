@@ -70,6 +70,7 @@ Settings → Secrets and variables → Actions で設定します。
 
 - すぐ止める：`POST_ENABLED` を消す（試運転に戻る）。または Actions の画面で「自動投稿」を Disable workflow。
 - 手動で1回動かす：Actions →「自動投稿」→ Run workflow。
+- 動作確認だけをする：同じ画面で「動作確認だけをする」にチェックを入れて Run workflow。見本の画像を作り、画像の置き場まで確かめます（投稿はしません）。
 
 ## 知っておくこと
 
