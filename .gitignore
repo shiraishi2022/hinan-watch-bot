@@ -2,3 +2,4 @@ node_modules/
 out/
 data/
 *.log
+archive-new/

@@ -8,6 +8,8 @@
 //   IG_API                鍵の種類（facebook / instagram）。省略すると鍵の先頭の文字で見分ける
 //   MIN_LEVEL / EXCLUDE_CATS / MAX_PER_DAY / MAX_PER_RUN / MAX_AGE_MIN   投稿の絞り方（省略すると既定値）
 //   DATA_DIR / OUT_DIR    状態・記録の置き場所（既定 data）、画像の書き出し先（既定 out）
+//   RECORD                'true' なら、検証用の記録（発表の控え・実行ごとの記録・1時間ごとの状態）も残す（src/record.mjs）
+//   ARCHIVE_DIR           検証用の記録の置き場所（既定 archive-new）。tools/archive-branch.sh が archive-年-月 ブランチに足す
 //   POST_CURRENT          'true' なら、いま出ている警報なども改めて投稿する（1回だけ）。
 //                         GitHub では data ブランチに request.json（{"current":"post"}）を置くと、次の実行で1回だけ行い、そのファイルを消す
 import path from 'node:path';
@@ -18,6 +20,7 @@ import { compose, when } from './compose.mjs';
 import { loadFeeds, loadQuakes, verify, parseTsunami } from './jma.mjs';
 import { client, postImage, IgError } from './instagram.mjs';
 import { loadState, saveState, appendLog, readJson } from './state.mjs';
+import { record, writeRun, jst } from './record.mjs';
 
 const MIN = 60000, HOUR = 3600000;
 const WHY = { followup: '続報（内容が変わらないため）', 'too-old': '発表から時間がたちすぎたため', drill: '訓練・試験の電文のため', cancelled: '取り消されたため', 'lifted-before-post': '投稿の前に解除されたため', 'no-detail': '電文の本体を確かめられないため', 'before-start': '動かし始める前の発表のため', already: 'すでに投稿済みのため' };
@@ -36,7 +39,36 @@ const core = st => { const { lastRunAt, ...rest } = st; return JSON.stringify(re
 const titleOf = j => j.caption.split('\n')[0];
 const areaOfKey = k => k === 'tsunami' ? '津波' : k.split('|').pop();
 
+/**
+ * 1回分の実行。投稿の処理（runOnce）のあとに、RECORD=true なら検証用の記録を残す。
+ * 記録に失敗しても投稿の結果は変えない（注意として残すだけ）。
+ */
 export async function run(io, env) {
+  const t0 = io.now(), ctx = {}, rec = env.RECORD === 'true', dataDir = env.DATA_DIR || 'data', adir = env.ARCHIVE_DIR || 'archive-new';
+  let rep;
+  try { rep = await runOnce(io, env, ctx); }
+  catch (e) {
+    if (rec) await writeRun(adir, t0, { at: jst(t0), run: env.GITHUB_RUN_ID || null, trigger: env.GITHUB_EVENT_NAME || null, fatal: true, error: String((e && e.message) || e).slice(0, 300) }).catch(() => {});
+    throw e;
+  }
+  if (!rec) return rep;
+  try { if (ctx.feeds) rep.record = await record(io, dataDir, adir, ctx.feeds, t0); }
+  catch (e) { rep.warnings.push('検証用の記録を残せませんでした（' + ((e && e.message) || e) + '）'); }
+  const r = rep.record || {};
+  try {
+    await writeRun(adir, t0, {
+      at: jst(t0), run: env.GITHUB_RUN_ID || null, trigger: env.GITHUB_EVENT_NAME || null, mode: rep.mode, sec: Math.round((io.now() - t0) / 1000),
+      read: rep.read, entries: ctx.feeds ? ctx.feeds.items.length : 0, feedErrors: ctx.feeds ? ctx.feeds.errors.length : 0,
+      posted: rep.posted.length, would: rep.would.length, skipped: rep.skipped.length, held: rep.held.length,
+      errors: rep.errors.length, fatal: !!rep.fatal, warnings: rep.warnings.length,
+      archived: r.archived == null ? null : r.archived, bodies: r.bodies || null, snapshots: r.snapshots || [], long: r.long || [], problems: r.problems || [],
+      ...(rep.errors.length || rep.fatal ? { error: [rep.fatal].concat(rep.errors).filter(Boolean).join(' / ').slice(0, 300) } : {})
+    });
+  } catch (e) { rep.warnings.push('実行の記録を残せませんでした（' + ((e && e.message) || e) + '）'); }
+  return rep;
+}
+
+async function runOnce(io, env, ctx) {
   const now = io.now(), cfg = readCfg(env);
   const live = env.POST_ENABLED === 'true' && !!env.IG_ACCESS_TOKEN, mode = live ? 'live' : 'dry';
   const dataDir = env.DATA_DIR || 'data', outDir = env.OUT_DIR || 'out';
@@ -48,7 +80,7 @@ export async function run(io, env) {
   const before = core(state), log = e => appendLog(dataDir, io.now(), { mode, ...e });
 
   // 1. 読む
-  const feeds = await loadFeeds(io, state, first);
+  const feeds = ctx.feeds = await loadFeeds(io, state, first);
   rep.read = feeds.used; rep.errors.push(...feeds.errors.map(e => '気象庁のフィードが読めませんでした（' + e + '）'));
   if (first && !feeds.used.length) { rep.warnings.push('はじめての実行で気象庁が読めなかったため、次の実行であらためて始めます。'); return rep; }   // いま出ている情報を把握できないまま始めない
   let items = feeds.items;
@@ -199,6 +231,7 @@ export function summary(rep, now) {
   sec('うまくいかなかったこと', rep.errors, w => '- ' + w);
   if (!rep.posted.length && !rep.would.length && !rep.fatal) L.push('', '新しく投稿するものはありませんでした。');
   L.push('', '読んだもの：' + (rep.read.join('、') || 'なし'));
+  if (rep.record) { const r = rep.record, b = r.bodies || {}; L.push('', '検証用の記録：発表の控え ' + r.archived + '件、電文本体 ' + (b.saved || 0) + '件（次に回したもの ' + (b.pending || 0) + '件）' + (r.snapshots.length ? '、状態 ' + r.snapshots.map(a => a.slice(5, 13).replace('T', ' ') + '時').join('・') : '') + (r.problems.length ? '（' + r.problems.join('、') + '）' : '')); }
   return L.join('\n') + '\n';
 }
 
