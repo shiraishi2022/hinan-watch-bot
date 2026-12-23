@@ -331,10 +331,6 @@
    "t": 1797549096000,
    "d": "before-start"
   },
-  "jma:1wyizkj": {
-   "t": 1797184522000,
-   "d": "followup"
-  },
   "jma:1ygb0sd": {
    "t": 1797515848000,
    "d": "followup"
@@ -698,5 +694,5 @@
  },
  "eqStamp": 1798038813000,
  "quakeUntil": 1798040320265,
- "lastRunAt": 1798046632399
+ "lastRunAt": 1798048720796
 }
