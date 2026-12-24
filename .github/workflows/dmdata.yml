@@ -1,0 +1,42 @@
+# 検証用：DMDATA.JP から過去の気象警報などの電文を取り、archive-dmdata ブランチに控える。
+# 手動でだけ動く。自動投稿とは別の処理で、投稿には関わらない。
+name: 過去の電文を取る（検証用）
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: まず「trial」（3日分の試し）。うまくいったら「all」（下の期間すべて）
+        type: choice
+        options: [trial, all]
+        default: trial
+      from:
+        description: 開始日（all のときだけ）【例】2025-12-01
+        default: '2025-12-01'
+      to:
+        description: 終了日（all のときだけ）【例】2026-12-24
+        default: '2026-12-24'
+
+permissions:
+  contents: write              # archive-dmdata ブランチに控えるため
+
+concurrency:
+  group: hinan-watch-dmdata
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: 取って、控える
+        env:
+          DMDATA_API_KEY: ${{ secrets.DMDATA_API_KEY }}   # DMDATA.JP の鍵（権限は archive.list と archive.data）
+          DM_MODE: ${{ inputs.mode }}
+          DM_FROM: ${{ inputs.from }}
+          DM_TO: ${{ inputs.to }}
+        run: bash tools/dmdata/run.sh

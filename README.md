@@ -148,6 +148,14 @@ node tools/sync-site-core.mjs <index.html のパス または https://saigai.hin
 - `tools/archive-branch.sh` は、ブランチの中身を落とさずに（フォルダの並びだけを読んで）ファイルを足します。記録が増えても、毎回の実行は重くなりません。足せなかったときは `record.json` を元に戻し、次の実行で控え直します。
 - 止めるとき：Settings → Secrets and variables → Actions の Variables で `RECORD` を `false` にします。手元では `RECORD=true node src/main.mjs` で、`archive-new/` に記録を書きます。
 
+### 過去の電文（DMDATA.JP）
+
+`archive-dmdata` ブランチに、過去の気象警報・注意報（VPWW54〜61）、特別警報報知（VPNO50）、土砂災害警戒情報（VXWW）、指定河川洪水予報（VXKO）の電文を、気象庁の XML のまま1日1ファイル（`telegrams/年-月/年-月-日.tar.xz`）で控える。Actions の「過去の電文を取る（検証用）」を手動で動かしたときだけ取る。自動投稿には使わない。
+
+1. DMDATA.JP で「気象警報・注意報関連」を契約し、権限を `archive.list` と `archive.data` にした鍵を作る
+2. Settings → Secrets and variables → Actions に、`DMDATA_API_KEY` の名前で登録する
+3. まず `trial`（3日分）で動かし、うまくいったら `all` で動かす（25日分ごとに保存するので、止まっても続きから始まる）
+
 ## 出典など
 
 - 災害情報：気象庁 防災情報XML、地震情報。投稿は気象庁の発表をもとに、ひなんウォッチが加工して作成したものです。
