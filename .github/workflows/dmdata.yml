@@ -6,15 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: まず「trial」（3日分の試し）。うまくいったら「all」（下の期間すべて）
+        description: まず「trial」（3日分の試し）。うまくいったら「all」（下の期間すべて）。「outlook」は時系列予想 VPWP50（2026-05-28 から）
         type: choice
-        options: [trial, all]
+        options: [trial, all, outlook]
         default: trial
       from:
-        description: 開始日（all のときだけ）【例】2020-11-18（いちばん古い日）
+        description: 開始日（all と outlook のとき）【例】2020-11-18（いちばん古い日）
         default: '2020-11-18'
       to:
-        description: 終了日（all のときだけ）【例】2026-12-24
+        description: 終了日（all と outlook のとき）【例】2026-12-24
         default: '2026-12-24'
 
 permissions:

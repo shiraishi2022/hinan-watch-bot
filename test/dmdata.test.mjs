@@ -1,10 +1,10 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile } from 'node:fs/promises'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import path from 'node:path';
-import { fetchDays, daysBetween, KEEP } from '../tools/dmdata/fetch.mjs';
+import { fetchDays, daysBetween, repack, KEEP, SETS } from '../tools/dmdata/fetch.mjs';
 
 async function tarball() {
   const d = await mkdtemp(path.join(tmpdir(), 't-')), s = path.join(d, 's'); await mkdir(s);
-  for (const n of ['telegrams.json', 'VPWW54_JPTI_20260813080112514_0c1f04f.xml', 'VPWW54_JPTI_20260813080112514_0c1f04f.json', 'VXWW50_JPTI_20260813080212514_1c1f04f.xml', 'VPFD51_JPTI_20260813080212514_2c1f04f.xml']) await writeFile(path.join(s, n), '<' + n + '>');
+  for (const n of ['telegrams.json', 'VPWW54_JPTI_20260813080112514_0c1f04f.xml', 'VPWW54_JPTI_20260813080112514_0c1f04f.json', 'VXWW50_JPTI_20260813080212514_1c1f04f.xml', 'VPFD51_JPTI_20260813080212514_2c1f04f.xml', 'VPWP50_JPTI_20260813080212514_3c1f04f.xml']) await writeFile(path.join(s, n), '<' + n + '>');
   execFileSync('tar', ['-czf', path.join(d, 'a.tgz'), '-C', s, '.']); return readFile(path.join(d, 'a.tgz'));
 }
 const res = (status, body, headers = {}) => new Response(body, { status, headers });
@@ -35,4 +35,10 @@ test('DMDATA：鍵がない・権限がない・日付がおかしいときは�
   await assert.rejects(fetchDays({ days: ['2026-08-13'], have: new Set(), key: 'SECRET', outDir: 'x', io: said }), e => /403 Insufficient scope for archive\.list \*\*\*/.test(e.message) && !e.message.includes('SECRET'));
   for (const [a, b] of [['2026-02-30', '2026-03-01'], ['x', '2026-03-01'], ['2026-03-02', '2026-03-01']]) assert.throws(() => daysBetween(a, b));
   assert.ok(!KEEP.test('../VPWW54_JPTI_1_a.xml'));
+});
+
+test('DMDATA：時系列予想（VPWP50）は別のフォルダに、それだけを控える', async () => {
+  const out = await mkdtemp(path.join(tmpdir(), 'o-')), r = await repack(await tarball(), '2026-08-13', out, SETS.outlook);
+  assert.deepEqual(r.types, { VPWP50: 1 }); assert.ok(!KEEP.test('VPWP50_JPTI_20260813080212514_3c1f04f.xml'));
+  assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'outlook/2026-08/2026-08-13.tar.xz')]).toString().trim().split('\n'), ['VPWP50_JPTI_20260813080212514_3c1f04f.xml']);
 });

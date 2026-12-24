@@ -156,6 +156,8 @@ node tools/sync-site-core.mjs <index.html のパス または https://saigai.hin
 2. Settings → Secrets and variables → Actions に、`DMDATA_API_KEY` の名前で登録する
 3. まず `trial`（3日分）で動かし、うまくいったら `all` で動かす（新しい日から順に60日分ごとに保存するので、止まっても続きから始まる）
 
+`outlook` を選ぶと、市町村ごとに3時間刻みで危険度を予想した「気象警報・注意報時系列情報」（VPWP50、2026-05-28 から）を、同じブランチの `outlook/年-月/年-月-日.tar.xz` に控える。
+
 ## 出典など
 
 - 災害情報：気象庁 防災情報XML、地震情報。投稿は気象庁の発表をもとに、ひなんウォッチが加工して作成したものです。

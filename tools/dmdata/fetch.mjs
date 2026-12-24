@@ -13,6 +13,11 @@ import { pathToFileURL } from 'node:url';
 const run = promisify(execFile);
 const API = 'https://api.dmdata.jp', DATA = 'https://data.api.dmdata.jp', CLASS = 'telegram.weather';
 export const KEEP = /^(VPWW54|VPWW5[5-9]|VPWW6[01]|VPNO50|VXWW\d\d|VXKO\d\d)_[A-Z]{4}_\d+_[0-9a-f]+\.xml$/;
+/** 控える電文の組。outlook は、市町村ごとに3時間刻みで危険度を予想した「気象警報・注意報時系列情報」（VPWP50、2026-05-28 から）。別のフォルダに分ける。 */
+export const SETS = {
+  telegrams: { dir: 'telegrams', keep: KEEP, xz: '-6e' },
+  outlook: { dir: 'outlook', keep: /^VPWP50_[A-Z]{4}_\d+_[0-9a-f]+\.xml$/, xz: '-6 -T0' }   // 1通が大きいので、圧縮は並列にして早く終わらせる
+};
 export const TRIAL = ['2026-06-15', '2026-08-13', '2026-12-18'];   // 試し：欠けていた6月、千葉の特別警報、手元の記録と比べられる日
 const DAY = /^\d{4}-\d\d-\d\d$/;
 const shift = (day, n) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
@@ -59,7 +64,7 @@ export async function listArchives(from, to, key, io) {
 }
 
 /** 1日分の tar.gz を開き、要る電文だけを tar.xz に詰め直す（似た電文が多いので、まとめて圧縮すると小さくなる）。 */
-export async function repack(buf, day, outDir) {
+export async function repack(buf, day, outDir, set = SETS.telegrams) {
   const tmp = await mkdtemp(path.join(tmpdir(), 'dm-'));
   try {
     const src = path.join(tmp, 'in.tar.gz'), x = path.join(tmp, 'x'); await mkdir(x); await writeFile(src, buf);
@@ -67,14 +72,14 @@ export async function repack(buf, day, outDir) {
     const names = [], dirs = new Map(); let total = 0;
     for (const e of await readdir(x, { withFileTypes: true, recursive: true })) {
       if (!e.isFile()) continue; total++;
-      if (KEEP.test(e.name) && !dirs.has(e.name)) { dirs.set(e.name, e.parentPath ?? e.path); names.push(e.name); }
+      if (set.keep.test(e.name) && !dirs.has(e.name)) { dirs.set(e.name, e.parentPath ?? e.path); names.push(e.name); }
     }
     names.sort((a, b) => a < b ? -1 : 1);
     const y = path.join(tmp, 'y'); await mkdir(y); const types = {}; let raw = 0;
     for (const n of names) { const b = await readFile(path.join(dirs.get(n), n)); raw += b.length; await writeFile(path.join(y, n), b); const t = n.slice(0, 6); types[t] = (types[t] || 0) + 1; }
-    const dir = path.join(outDir, 'telegrams', day.slice(0, 7)), out = path.join(dir, day + '.tar.xz'), list = path.join(tmp, 'list');
+    const dir = path.join(outDir, set.dir, day.slice(0, 7)), out = path.join(dir, day + '.tar.xz'), list = path.join(tmp, 'list');
     await mkdir(dir, { recursive: true }); await writeFile(list, names.map(n => n + '\n').join(''));
-    await run('tar', ['--sort=name', '--mtime=@0', '--owner=0', '--group=0', '--numeric-owner', '-cJf', out, '-C', y, '-T', list], { env: { ...process.env, XZ_OPT: '-6e' }, maxBuffer: 1 << 26 });
+    await run('tar', ['--sort=name', '--mtime=@0', '--owner=0', '--group=0', '--numeric-owner', '-cJf', out, '-C', y, '-T', list], { env: { ...process.env, XZ_OPT: set.xz }, maxBuffer: 1 << 26 });
     const packed = (await readFile(out)).length;
     const info = { day, files: total, kept: names.length, types, rawBytes: raw, packedBytes: packed };
     await writeFile(path.join(dir, day + '.json'), JSON.stringify(info) + '\n');
@@ -83,7 +88,7 @@ export async function repack(buf, day, outDir) {
 }
 
 /** まだ控えていない日を、新しい日から順に、最大 max 日ぶん取る（途中で止まっても、新しい分から使える）。残りの日数を返す。 */
-export async function fetchDays({ days, have, key, outDir, max = 60, gapMs = 6500, io = { fetchFn: fetch, sleep: wait }, log = console.log }) {
+export async function fetchDays({ days, have, key, outDir, max = 60, gapMs = 6500, set = SETS.telegrams, io = { fetchFn: fetch, sleep: wait }, log = console.log }) {
   if (!key) throw new Error('鍵 DMDATA_API_KEY が登録されていません');
   const todo = days.filter(d => !have.has(d)); if (!todo.length) return { got: 0, left: 0, missing: [] };
   const map = await listArchives(shift(todo[0], -1), shift(todo.at(-1), 1), key, io)   /* 端の日が含まれない場合に備えて、前後1日ずつ広く聞く */, missing = todo.filter(d => !map.has(d)), ready = todo.filter(d => map.has(d)).reverse();
@@ -91,7 +96,7 @@ export async function fetchDays({ days, have, key, outDir, max = 60, gapMs = 650
   for (const d of ready.slice(0, max)) {
     const t0 = Date.now();
     const res = await request(DATA + '/v1/archive/' + map.get(d).id, key, io);
-    const r = await repack(Buffer.from(await res.arrayBuffer()), d, outDir); got++;
+    const r = await repack(Buffer.from(await res.arrayBuffer()), d, outDir, set); got++;
     log(`${d}：全${r.files}件のうち${r.kept}件を控えた（${(r.packedBytes / 1e6).toFixed(2)} MB） ${Object.entries(r.types).map(([k, v]) => k + '=' + v).join(' ')}`);
     await io.sleep(Math.max(0, gapMs - (Date.now() - t0)));   // 取り始めから取り始めまでを6.5秒以上あける（5分に50件より少ない）
   }
@@ -100,9 +105,9 @@ export async function fetchDays({ days, have, key, outDir, max = 60, gapMs = 650
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const e = process.env, days = e.DM_MODE === 'all' ? daysBetween(e.DM_FROM, e.DM_TO) : TRIAL;
+    const e = process.env, set = SETS[e.DM_SET || 'telegrams'], days = e.DM_MODE !== 'trial' ? daysBetween(e.DM_FROM, e.DM_TO) : TRIAL;
     const have = new Set((await readFile(e.DM_HAVE, 'utf8').catch(() => '')).split('\n').filter(Boolean));
-    const r = await fetchDays({ days, have, key: (e.DMDATA_API_KEY || '').trim(), outDir: 'dmdata-new' });
+    const r = await fetchDays({ days, have, key: (e.DMDATA_API_KEY || '').trim(), outDir: 'dmdata-new', set });
     if (r.missing.length) console.log('::notice::DMDATA.JP の一覧にない日：' + r.missing.join(' '));
     console.log(`今回 ${r.got} 日、残り ${r.left} 日`); await writeFile(e.DM_LEFT, String(r.left));
   } catch (err) { console.log('::error::' + err.message); process.exit(1); }
