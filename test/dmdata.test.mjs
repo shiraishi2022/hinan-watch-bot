@@ -30,6 +30,8 @@ test('DMDATA：鍵がない・権限がない・日付がおかしいときは�
   const io = { fetchFn: async () => res(403, ''), sleep: async () => {} };
   await assert.rejects(fetchDays({ days: ['2026-08-13'], have: new Set(), key: '', outDir: 'x', io }), /登録されていません/);
   await assert.rejects(fetchDays({ days: ['2026-08-13'], have: new Set(), key: 'k', outDir: 'x', io }), /archive\.list/);
+  const said = { fetchFn: async () => res(403, JSON.stringify({ status: 'error', error: { message: 'Insufficient scope for archive.list SECRET.', code: 403 } })), sleep: async () => {} };
+  await assert.rejects(fetchDays({ days: ['2026-08-13'], have: new Set(), key: 'SECRET', outDir: 'x', io: said }), e => /403 Insufficient scope for archive\.list \*\*\*/.test(e.message) && !e.message.includes('SECRET'));
   for (const [a, b] of [['2026-02-30', '2026-03-01'], ['x', '2026-03-01'], ['2026-03-02', '2026-03-01']]) assert.throws(() => daysBetween(a, b));
   assert.ok(!KEEP.test('../VPWW54_JPTI_1_a.xml'));
 });

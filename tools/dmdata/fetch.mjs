@@ -39,7 +39,8 @@ async function request(url, key, { fetchFn, sleep }) {
     if (res.ok) return res;
     if ((res.status === 429 || res.status >= 500) && i < 5) { await sleep(20000 * 2 ** i); continue; }
     const hint = { 401: '鍵が正しくないか、登録されていません', 403: '鍵の権限（archive.list と archive.data）か、契約を確かめてください', 429: '取得の上限に達しました' }[res.status] || '';
-    const err = new Error('DMDATA.JP の返事：' + res.status + (hint ? '（' + hint + '）' : '')); err.status = res.status; throw err;
+    let why = ''; try { why = String(JSON.parse(await res.text()).error.message).split(key).join('***').replace(/[^\x20-\x7e]/g, ' ').slice(0, 200); } catch { /* 説明がなければ番号だけ */ }
+    const err = new Error('DMDATA.JP の返事：' + res.status + (why ? ' ' + why : '') + (hint ? '（' + hint + '）' : '')); err.status = res.status; throw err;
   }
 }
 
