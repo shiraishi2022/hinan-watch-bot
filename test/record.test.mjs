@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { run, summary } from '../src/main.mjs';
-import { atom, entry, warn, detail, fakeIo, ms } from './helpers.mjs';
+import { atom, entry, warn, detail, quake, fakeIo, ms } from './helpers.mjs';
 
 const D = '2026-12-20T';
 async function world(feeds, more) {
@@ -150,4 +150,28 @@ test('記録を始めたとき（すでに動いている投稿の処理に足�
   assert.deepEqual(t.w.calls.filter(c => /_l\.xml$/.test(c.url)).map(c => c.url.split('/').pop()).sort(), ['eqvol_l.xml', 'extra_l.xml', 'other_l.xml']);
   const rows = await t.feedRows();
   assert.deepEqual(rows.filter(x => x.feed.startsWith('extra')).map(x => x.updated.slice(0, 16)).sort(), ['2026-12-15T06:00', '2026-12-20T09:00']);
+});
+
+test('地震一覧：最初は過去の分もすべて、次からは新しいものと中身の変わったものだけを、そのまま控える', async () => {
+  const q = (eid, maxi, ttl) => quake(eid, ttl || '震源・震度情報', '2026-12-18T21:55', { anm: '北海道東方沖', mag: '7.2', maxi });
+  const a = q('20261218215500', '5+'), b = q('20261101000000', '1');
+  const t = await world({}, { quakes: [a, b] });
+  const saved = async () => { const out = []; for (const d of await t.ls('quakes')) for (const f of await t.ls('quakes/' + d)) out.push(gunzipSync(await readFile(path.join(t.arch, 'quakes', d, f))).toString('utf8').trim().split('\n').map(l => JSON.parse(l))); return out; };
+  await run(t.io, t.env);
+  assert.deepEqual(await saved(), [[b, a]], '過去の分も、古い順に、書かれているとおり残す');
+  t.w.now = ms(D + '09:10'); await run(t.io, t.env);
+  assert.equal((await saved()).length, 1, '変わりがなければ足さない');
+  const c = q('20261220091100', '2'), a2 = { ...a, mag: '7.1' };
+  t.w.quakes = [c, a2, b]; t.w.now = ms(D + '09:15'); await run(t.io, t.env);
+  assert.deepEqual((await saved())[1], [a2, c]);
+  assert.deepEqual((await t.runs()).map(r => r.quakes), [2, 0, 2]);
+});
+
+test('地震一覧が読めなくても、ほかの記録と投稿の処理は続け、次の実行でまとめて控える', async () => {
+  const t = await world({}, { quakes: { broken: true } });
+  const r = await run(t.io, t.env);
+  assert.equal(r.fatal, ''); assert.deepEqual(await t.ls('quakes'), []); assert.equal((await t.runs())[0].quakes, null);
+  assert.ok((await t.runs())[0].problems.some(x => /地震一覧/.test(x))); assert.equal((await t.ls('snapshots/2026-12-20')).length, 1);
+  t.w.quakes = [quake('20261218215500', '震源・震度情報', '2026-12-18T21:55', { maxi: '5+' })]; t.w.now = ms(D + '09:10');
+  await run(t.io, t.env); assert.equal((await t.runs())[1].quakes, 1);
 });

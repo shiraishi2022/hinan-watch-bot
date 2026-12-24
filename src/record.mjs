@@ -1,6 +1,7 @@
-// 検証用の記録。投稿の判断とは別に、あとから精度や通知漏れを確かめられるよう、次の4つを残す。
+// 検証用の記録。投稿の判断とは別に、あとから精度や通知漏れを確かめられるよう、次のものを残す。
 //   1. 気象庁の発表の控え   feed/日付/時分秒.jsonl.gz   … 読んだフィードに載っていた発表のうち、まだ控えていないもの全件（1件1行）
 //                          xml/日付/電文名.gz          … 危険度3以上の発表の電文本体（gzip）
+//   1c. 気象庁の地震一覧     quakes/日付/時分秒.jsonl.gz … 地震一覧（list.json）に載っていた情報のうち、まだ控えていないもの全件（1件1行、書かれているとおり）
 //   2. 実行ごとの記録        runs/日付/時分秒.json       … 5分ごとの実行1回につき1つ（読めたもの・件数・失敗）
 //   3. 1時間ごとの状態       snapshots/日付/時.json      … 毎正時に「その時刻に出ていたもの」を、サイトと同じ決め方で求めたもの
 // これらは置き場所（ARCHIVE_DIR、既定 archive-new）に新しいファイルとして書き、tools/archive-branch.sh が
@@ -10,10 +11,11 @@
 import path from 'node:path';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { DOMParser } from '@xmldom/xmldom';
 import { Core, SITE_CORE_DIGEST } from './site-core.mjs';
 import { stateKey, snapshot, parseWarnXml, latestTelegrams, inPrefFill, SITE_RULES_DIGEST } from './site-rules.mjs';
-import { get, FEED, FEEDS, DETAIL } from './jma.mjs';
+import { get, FEED, FEEDS, DETAIL, QUAKE_LIST } from './jma.mjs';
 
 const MIN = 60000, HOUR = 3600000, DAY = 24 * HOUR;
 export const LIMITS = { bodiesPerRun: 40, bodyTries: 6, bodyKeepDays: 3, backfillHours: 6, budgetMs: 150000, slackMs: 30 * MIN };
@@ -114,6 +116,27 @@ async function archiveBodies(io, meta, added, read, deadline, res) {
   for (const [k, v] of Object.entries(meta.bodies)) if (io.now() - v > (LIMITS.bodyKeepDays + 1) * DAY) delete meta.bodies[k];
 }
 
+/**
+ * 1c. 気象庁の地震一覧（震源・規模・最大震度・市区町村ごとの震度）。いま載っているもののうち、まだ控えていないものを、書かれているとおりに残す。
+ *     はじめての実行では、一覧に残っている過去の分もすべて控える。同じ情報でも中身が変わったら、もう一度控える。
+ *     読めなかったときは注意を残すだけで、次の実行でまとめて控える。
+ */
+async function archiveQuakes(io, meta, adir, t0, res) {
+  let list;
+  try { list = await get(io, QUAKE_LIST, 'json'); if (!Array.isArray(list)) throw new Error('形式が違います'); }
+  catch (e) { res.problems.push('気象庁の地震一覧が読めませんでした（次の実行で控えます）'); return; }
+  if (!list.length) return;
+  const known = new Set(meta.quakes || []), keys = new Set(), rows = [];
+  for (const e of list) {
+    const line = JSON.stringify(e), k = createHash('sha256').update(line).digest('base64url').slice(0, 10);
+    if (keys.has(k)) continue; keys.add(k);
+    if (!known.has(k)) rows.push(line);
+  }
+  if (rows.length) await put(adir, 'quakes/' + dayOf(t0) + '/' + stamp(t0) + '.jsonl.gz', gzipSync(rows.reverse().join('\n') + '\n'));   // 一覧は新しい順なので、古い順に直す
+  meta.quakes = [...keys];   // 一覧から消えたものは、覚えておかなくてよい
+  res.quakes = rows.length;
+}
+
 // サイトが発表を取り込むときと同じく、同じ発表が別の形式で重なって届いたもの（3分以内）は最初の1件だけにする
 function ingest(lists) {
   const items = new Map(), dup = new Map();
@@ -169,7 +192,7 @@ export async function makeSnapshot(io, read, lists, at, info) {
  * @param feeds  loadFeeds の結果（texts：読んだフィードの原文）
  */
 export async function record(io, dataDir, adir, feeds, t0) {
-  const deadline = io.now() + LIMITS.budgetMs, res = { archived: 0, bodies: { saved: 0, failed: 0, pending: 0, dropped: 0 }, snapshots: [], long: [], problems: [] };
+  const deadline = io.now() + LIMITS.budgetMs, res = { archived: 0, quakes: null, bodies: { saved: 0, failed: 0, pending: 0, dropped: 0 }, snapshots: [], long: [], problems: [] };
   const mf = path.join(dataDir, 'record.json');
   let meta = {}; try { meta = JSON.parse(await readFile(mf, 'utf8')); } catch (e) { /* はじめて */ }
   await mkdir(adir, { recursive: true }); await writeFile(path.join(adir, '.month'), jst(t0).slice(0, 7));
@@ -183,6 +206,7 @@ export async function record(io, dataDir, adir, feeds, t0) {
   }
   const added = await archiveFeeds(io, meta, texts, adir, t0, res); res.archived = added.length;
   await archiveBodies(io, meta, added, read, deadline, res);
+  await archiveQuakes(io, meta, adir, t0, res);
   if (due) {
     const order = ['eqvol', 'extra', 'other', 'eqvol_l', 'extra_l', 'other_l'];
     const lists = texts.slice().sort((a, b) => order.indexOf(a.feed) - order.indexOf(b.feed)).map(x => Core.parseAtom(x.xml));

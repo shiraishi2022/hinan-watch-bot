@@ -61,7 +61,7 @@ export async function run(io, env) {
       read: rep.read, entries: ctx.feeds ? ctx.feeds.items.length : 0, feedErrors: ctx.feeds ? ctx.feeds.errors.length : 0,
       posted: rep.posted.length, would: rep.would.length, skipped: rep.skipped.length, held: rep.held.length,
       errors: rep.errors.length, fatal: !!rep.fatal, warnings: rep.warnings.length,
-      archived: r.archived == null ? null : r.archived, bodies: r.bodies || null, snapshots: r.snapshots || [], long: r.long || [], problems: r.problems || [],
+      archived: r.archived == null ? null : r.archived, quakes: r.quakes == null ? null : r.quakes, bodies: r.bodies || null, snapshots: r.snapshots || [], long: r.long || [], problems: r.problems || [],
       ...(rep.errors.length || rep.fatal ? { error: [rep.fatal].concat(rep.errors).filter(Boolean).join(' / ').slice(0, 300) } : {})
     });
   } catch (e) { rep.warnings.push('実行の記録を残せませんでした（' + ((e && e.message) || e) + '）'); }
