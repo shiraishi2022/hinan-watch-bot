@@ -154,7 +154,7 @@ node tools/sync-site-core.mjs <index.html のパス または https://saigai.hin
 
 1. DMDATA.JP で「気象警報・注意報関連」を契約し、権限を `archive.list` と `archive.data` にした鍵を作る
 2. Settings → Secrets and variables → Actions に、`DMDATA_API_KEY` の名前で登録する
-3. まず `trial`（3日分）で動かし、うまくいったら `all` で動かす（25日分ごとに保存するので、止まっても続きから始まる）
+3. まず `trial`（3日分）で動かし、うまくいったら `all` で動かす（新しい日から順に60日分ごとに保存するので、止まっても続きから始まる）
 
 ## 出典など
 

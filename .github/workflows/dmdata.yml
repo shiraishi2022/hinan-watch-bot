@@ -11,8 +11,8 @@ on:
         options: [trial, all]
         default: trial
       from:
-        description: 開始日（all のときだけ）【例】2025-12-01
-        default: '2025-12-01'
+        description: 開始日（all のときだけ）【例】2020-11-18（いちばん古い日）
+        default: '2020-11-18'
       to:
         description: 終了日（all のときだけ）【例】2026-12-24
         default: '2026-12-24'
@@ -27,7 +27,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 355            # 6年分は4〜6時間かかる。時間切れになっても、もう一度動かせば続きから始まる
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -23,8 +23,8 @@ test('DMDATA：控えていない日だけを取り、要る XML だけを残し
   assert.equal(new URL(calls[0][0]).searchParams.get('datetime'), '2026-08-12~2026-08-16');   // 端の日を落とさないよう、前後1日ずつ広く聞く
   assert.ok(calls.every(([u, auth]) => auth === /^https:\/\/(data\.)?api\.dmdata\.jp\//.test(u))); assert.ok(calls.some(([u]) => u.includes('example')));
   assert.ok(calls.every(([u]) => !u.includes('SECRET')) && !logs.join().includes('SECRET')); assert.ok(sleeps.includes(20000));
-  assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'telegrams/2026-08/2026-08-13.tar.xz')]).toString().trim().split('\n'), ['VPWW54_JPTI_20260813080112514_0c1f04f.xml', 'VXWW50_JPTI_20260813080212514_1c1f04f.xml']);
-  assert.equal(JSON.parse(await readFile(path.join(out, 'telegrams/2026-08/2026-08-13.json'))).kept, 2);
+  assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'telegrams/2026-08/2026-08-14.tar.xz')]).toString().trim().split('\n'), ['VPWW54_JPTI_20260813080112514_0c1f04f.xml', 'VXWW50_JPTI_20260813080212514_1c1f04f.xml']);
+  assert.equal(JSON.parse(await readFile(path.join(out, 'telegrams/2026-08/2026-08-14.json'))).kept, 2);
 });
 
 test('DMDATA：鍵がない・権限がない・日付がおかしいときは、理由を言って止まる', async () => {

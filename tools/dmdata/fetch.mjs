@@ -22,7 +22,7 @@ export function daysBetween(from, to) {
   if (![from, to].every(d => DAY.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d))) throw new Error('日付は 2026-08-13 の形で指定してください');
   const out = []; for (let t = Date.parse(from); t <= Date.parse(to); t += 864e5) out.push(new Date(t).toISOString().slice(0, 10));
   if (!out.length) throw new Error('開始日が終了日より後です');
-  if (out.length > 800) throw new Error('一度に指定できるのは800日までです');
+  if (out.length > 3000) throw new Error('一度に指定できるのは3000日までです');
   return out;
 }
 
@@ -82,17 +82,18 @@ export async function repack(buf, day, outDir) {
   } finally { await rm(tmp, { recursive: true, force: true }); }
 }
 
-/** まだ控えていない日を、最大 max 日ぶん取る。残りの日数を返す。 */
-export async function fetchDays({ days, have, key, outDir, max = 25, gapMs = 6500, io = { fetchFn: fetch, sleep: wait }, log = console.log }) {
+/** まだ控えていない日を、新しい日から順に、最大 max 日ぶん取る（途中で止まっても、新しい分から使える）。残りの日数を返す。 */
+export async function fetchDays({ days, have, key, outDir, max = 60, gapMs = 6500, io = { fetchFn: fetch, sleep: wait }, log = console.log }) {
   if (!key) throw new Error('鍵 DMDATA_API_KEY が登録されていません');
   const todo = days.filter(d => !have.has(d)); if (!todo.length) return { got: 0, left: 0, missing: [] };
-  const map = await listArchives(shift(todo[0], -1), shift(todo.at(-1), 1), key, io)   /* 端の日が含まれない場合に備えて、前後1日ずつ広く聞く */, missing = todo.filter(d => !map.has(d)), ready = todo.filter(d => map.has(d));
+  const map = await listArchives(shift(todo[0], -1), shift(todo.at(-1), 1), key, io)   /* 端の日が含まれない場合に備えて、前後1日ずつ広く聞く */, missing = todo.filter(d => !map.has(d)), ready = todo.filter(d => map.has(d)).reverse();
   let got = 0;
   for (const d of ready.slice(0, max)) {
+    const t0 = Date.now();
     const res = await request(DATA + '/v1/archive/' + map.get(d).id, key, io);
     const r = await repack(Buffer.from(await res.arrayBuffer()), d, outDir); got++;
     log(`${d}：全${r.files}件のうち${r.kept}件を控えた（${(r.packedBytes / 1e6).toFixed(2)} MB） ${Object.entries(r.types).map(([k, v]) => k + '=' + v).join(' ')}`);
-    await io.sleep(gapMs);
+    await io.sleep(Math.max(0, gapMs - (Date.now() - t0)));   // 取り始めから取り始めまでを6.5秒以上あける（5分に50件より少ない）
   }
   return { got, left: ready.length - got, missing };
 }

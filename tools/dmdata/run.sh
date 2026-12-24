@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DMDATA.JP の電文を25日分ずつ取り、そのつど archive-dmdata ブランチに足す。途中で止まっても、次は続きから始まる。
+# DMDATA.JP の電文を60日分ずつ取り、そのつど archive-dmdata ブランチに足す。途中で止まっても、次は続きから始まる。
 set -euo pipefail
 branch="archive-dmdata"
 export DM_HAVE="$(mktemp)" DM_LEFT="$(mktemp)"
