@@ -11,10 +11,6 @@
    "d": "followup",
    "k": "1kxvgvm|1797753506000"
   },
-  "jma:12a5npi": {
-   "t": 1797211300000,
-   "d": "followup"
-  },
   "jma:12ma7iy": {
    "t": 1797600946000,
    "d": "followup"
@@ -690,5 +686,5 @@
  },
  "eqStamp": 1798064744000,
  "quakeUntil": 1798066124627,
- "lastRunAt": 1798072433098
+ "lastRunAt": 1798075429995
 }
