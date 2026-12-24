@@ -15,6 +15,7 @@ const API = 'https://api.dmdata.jp', DATA = 'https://data.api.dmdata.jp', CLASS 
 export const KEEP = /^(VPWW54|VPWW5[5-9]|VPWW6[01]|VPNO50|VXWW\d\d|VXKO\d\d)_[A-Z]{4}_\d+_[0-9a-f]+\.xml$/;
 export const TRIAL = ['2026-06-15', '2026-08-13', '2026-12-18'];   // 試し：欠けていた6月、千葉の特別警報、手元の記録と比べられる日
 const DAY = /^\d{4}-\d\d-\d\d$/;
+const shift = (day, n) => new Date(Date.parse(day) + n * 864e5).toISOString().slice(0, 10);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 export function daysBetween(from, to) {
@@ -85,7 +86,7 @@ export async function repack(buf, day, outDir) {
 export async function fetchDays({ days, have, key, outDir, max = 25, gapMs = 6500, io = { fetchFn: fetch, sleep: wait }, log = console.log }) {
   if (!key) throw new Error('鍵 DMDATA_API_KEY が登録されていません');
   const todo = days.filter(d => !have.has(d)); if (!todo.length) return { got: 0, left: 0, missing: [] };
-  const map = await listArchives(todo[0], new Date(Date.parse(todo.at(-1)) + 864e5).toISOString().slice(0, 10), key, io)   /* 終了日が含まれない場合に備えて、1日先まで聞く */, missing = todo.filter(d => !map.has(d)), ready = todo.filter(d => map.has(d));
+  const map = await listArchives(shift(todo[0], -1), shift(todo.at(-1), 1), key, io)   /* 端の日が含まれない場合に備えて、前後1日ずつ広く聞く */, missing = todo.filter(d => !map.has(d)), ready = todo.filter(d => map.has(d));
   let got = 0;
   for (const d of ready.slice(0, max)) {
     const res = await request(DATA + '/v1/archive/' + map.get(d).id, key, io);

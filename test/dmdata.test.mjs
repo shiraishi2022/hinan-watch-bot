@@ -20,6 +20,7 @@ test('DMDATA：控えていない日だけを取り、要る XML だけを残し
   };
   const r = await fetchDays({ days: daysBetween('2026-08-12', '2026-08-15'), have: new Set(['2026-08-12']), key: 'SECRET', outDir: out, max: 1, io: { fetchFn, sleep: async ms => { sleeps.push(ms); } }, log: s => logs.push(s) });
   assert.deepEqual(r, { got: 1, left: 1, missing: ['2026-08-15'] });
+  assert.equal(new URL(calls[0][0]).searchParams.get('datetime'), '2026-08-12~2026-08-16');   // 端の日を落とさないよう、前後1日ずつ広く聞く
   assert.ok(calls.every(([u, auth]) => auth === /^https:\/\/(data\.)?api\.dmdata\.jp\//.test(u))); assert.ok(calls.some(([u]) => u.includes('example')));
   assert.ok(calls.every(([u]) => !u.includes('SECRET')) && !logs.join().includes('SECRET')); assert.ok(sleeps.includes(20000));
   assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'telegrams/2026-08/2026-08-13.tar.xz')]).toString().trim().split('\n'), ['VPWW54_JPTI_20260813080112514_0c1f04f.xml', 'VXWW50_JPTI_20260813080212514_1c1f04f.xml']);
