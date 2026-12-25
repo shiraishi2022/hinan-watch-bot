@@ -111,3 +111,7 @@
 {"at":"2026-12-25T16:38:43.163+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:h7jj1s","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T14:36:29.000+09:00"}
 {"at":"2026-12-25T16:38:43.170+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ukugb4","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T15:43:12.000+09:00"}
 {"at":"2026-12-25T17:03:41.276+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1q66pyv","level":3,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T16:57:41.000+09:00"}
+{"at":"2026-12-25T17:24:06.878+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1ujb7hj","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2026-12-25T15:21:09.000+09:00"}
+{"at":"2026-12-25T17:24:06.879+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1rth9m","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2026-12-25T15:21:11.000+09:00"}
+{"at":"2026-12-25T17:24:06.880+09:00","mode":"live","event":"skip","why":"followup","item":"jma:10sbfpx","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2026-12-25T16:57:48.000+09:00"}
+{"at":"2026-12-25T17:24:06.880+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1tjj3rt","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2026-12-25T16:57:52.000+09:00"}
