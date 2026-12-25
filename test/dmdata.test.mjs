@@ -42,3 +42,15 @@ test('DMDATA：時系列予想（VPWP50）は別のフォルダに、それだ�
   assert.deepEqual(r.types, { VPWP50: 1 }); assert.ok(!KEEP.test('VPWP50_JPTI_20260813080212514_3c1f04f.xml'));
   assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'outlook/2026-08/2026-08-13.tar.xz')]).toString().trim().split('\n'), ['VPWP50_JPTI_20260813080212514_3c1f04f.xml']);
 });
+
+test('DMDATA：地震・津波は、地震の区分で一覧を聞き、緊急地震速報を除いて別のフォルダに控える', async () => {
+  const d = await mkdtemp(path.join(tmpdir(), 't-')), s = path.join(d, 's'), out = await mkdtemp(path.join(tmpdir(), 'o-')); await mkdir(s);
+  const keep = ['VTSE41_RJTD_20240101072212000_0a1f04f.xml', 'VXSE51_RJTD_20240101071212000_1a1f04f.xml', 'VXSE53_RJTD_20240101072012000_2a1f04f.xml'];
+  for (const n of [...keep, 'VXSE43_JPOS_20240101071012000_3a1f04f.xml', 'VXSE45_JPOS_20240101071012000_4a1f04f.xml', 'VXSE53_RJTD_20240101072012000_2a1f04f.json', 'VZSE40_RJTD_20240101072012000_5a1f04f.xml', 'IXAC41_RJTD_20240101072012000_6a1f04f.bin']) await writeFile(path.join(s, n), 'x');
+  execFileSync('tar', ['-czf', path.join(d, 'a.tgz'), '-C', s, '.']); const buf = await readFile(path.join(d, 'a.tgz')), asked = [];
+  const fetchFn = async url => { const u = new URL(url); if (u.host === 'data.api.dmdata.jp') return res(200, buf); asked.push(u.searchParams.get('classification'));
+    return res(200, JSON.stringify({ status: 'ok', items: [{ id: 'q1', classification: 'telegram.earthquake', date: '2024-01-01' }, { id: 'w1', classification: 'telegram.weather', date: '2024-01-02' }] })); };
+  const r = await fetchDays({ days: ['2024-01-01', '2024-01-02'], have: new Set(), key: 'K', outDir: out, set: SETS.quakes, io: { fetchFn, sleep: async () => {} }, log: () => {} });
+  assert.deepEqual(asked, ['telegram.earthquake']); assert.deepEqual(r, { got: 1, left: 0, missing: ['2024-01-02'] });
+  assert.deepEqual(execFileSync('tar', ['-tJf', path.join(out, 'quakes/2024-01/2024-01-01.tar.xz')]).toString().trim().split('\n'), keep);
+});

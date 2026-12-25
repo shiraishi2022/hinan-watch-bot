@@ -2,8 +2,12 @@
 # DMDATA.JP の電文を60日分ずつ取り、そのつど archive-dmdata ブランチに足す。途中で止まっても、次は続きから始まる。
 set -euo pipefail
 branch="archive-dmdata"
-# 「outlook」を選んだときは時系列予想（VPWP50）を outlook フォルダに、それ以外は警報などを telegrams フォルダに控える
-if [ "${DM_MODE:-}" = outlook ]; then export DM_SET=outlook; else export DM_SET=telegrams; fi
+# 「outlook」は時系列予想（VPWP50）を outlook に、「quake」「quake-trial」は地震・津波を quakes に、それ以外は警報などを telegrams に控える
+case "${DM_MODE:-}" in
+  outlook) export DM_SET=outlook ;;
+  quake|quake-trial) export DM_SET=quakes ;;
+  *) export DM_SET=telegrams ;;
+esac
 export DM_HAVE="$(mktemp)" DM_LEFT="$(mktemp)"
 while :; do
   : > "$DM_HAVE"
