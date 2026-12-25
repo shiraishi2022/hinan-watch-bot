@@ -139,3 +139,5 @@
 {"at":"2026-12-25T23:03:41.331+09:00","mode":"live","event":"skip","why":"followup","item":"jma:bkgipd","level":3,"kind":"気象警報・注意報","area":"岩手県","issued":"2026-12-25T22:57:40.000+09:00"}
 {"at":"2026-12-25T23:03:41.332+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ww7vx1","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2026-12-25T22:57:41.000+09:00"}
 {"at":"2026-12-25T23:03:41.332+09:00","mode":"live","event":"skip","why":"followup","item":"jma:o6cosd","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-25T22:57:47.000+09:00"}
+{"at":"2026-12-25T23:14:02.125+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1kk2gln","level":3,"kind":"気象特別警報・警報・注意報","area":"福井県","issued":"2026-12-25T21:11:48.000+09:00"}
+{"at":"2026-12-25T23:14:02.126+09:00","mode":"live","event":"skip","why":"followup","item":"jma:oew461","level":3,"kind":"気象特別警報・警報・注意報","area":"福井県","issued":"2026-12-25T22:57:52.000+09:00"}
