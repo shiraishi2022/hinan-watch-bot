@@ -122,3 +122,7 @@
 {"at":"2026-12-25T19:03:44.460+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1rko16h","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2026-12-25T16:59:22.000+09:00"}
 {"at":"2026-12-25T19:03:44.461+09:00","mode":"live","event":"skip","why":"followup","item":"jma:y2ykm1","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2026-12-25T18:07:45.000+09:00"}
 {"at":"2026-12-25T20:13:44.704+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:d0d0vp","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-25T18:11:35.000+09:00"}
+{"at":"2026-12-25T20:18:53.459+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:13pju8p","level":3,"kind":"気象警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-25T18:18:24.000+09:00"}
+{"at":"2026-12-25T20:18:53.460+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:xqtlll","level":3,"kind":"気象警報・注意報","area":"秋田県","issued":"2026-12-25T18:18:26.000+09:00"}
+{"at":"2026-12-25T20:18:53.460+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:140fxcs","level":3,"kind":"気象警報・注意報","area":"山形県","issued":"2026-12-25T18:18:28.000+09:00"}
+{"at":"2026-12-25T20:18:53.460+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ks9v0s","level":3,"kind":"気象警報・注意報","area":"山形県","issued":"2026-12-25T19:30:17.000+09:00"}
