@@ -117,3 +117,5 @@
 {"at":"2026-12-25T17:24:06.880+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1tjj3rt","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2026-12-25T16:57:52.000+09:00"}
 {"at":"2026-12-25T18:18:42.401+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1wpiv12","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2026-12-25T16:16:52.000+09:00"}
 {"at":"2026-12-25T18:18:42.403+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1kvviv2","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2026-12-25T16:57:44.000+09:00"}
+{"at":"2026-12-25T18:33:39.185+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:9gv19l","level":3,"kind":"気象特別警報・警報・注意報","area":"青森県","issued":"2026-12-25T16:31:20.000+09:00"}
+{"at":"2026-12-25T18:33:39.186+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ugtnh6","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2026-12-25T16:57:46.000+09:00"}
