@@ -187,3 +187,5 @@
 {"at":"2026-12-26T05:03:32.334+09:00","mode":"live","event":"skip","why":"followup","item":"jma:189hn4r","level":3,"kind":"気象警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-26T04:59:28.000+09:00"}
 {"at":"2026-12-26T05:33:42.810+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:8eoqhe","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T03:29:19.000+09:00"}
 {"at":"2026-12-26T05:33:42.811+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ikm1p7","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T04:57:53.000+09:00"}
+{"at":"2026-12-26T05:58:40.458+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:19jji2l","level":3,"kind":"気象警報・注意報","area":"十勝地方","issued":"2026-12-26T03:55:17.000+09:00"}
+{"at":"2026-12-26T05:58:40.459+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1bjiq84","level":3,"kind":"気象警報・注意報","area":"十勝地方","issued":"2026-12-26T04:57:56.000+09:00"}
