@@ -110,3 +110,4 @@
 {"at":"2026-12-20T23:03:41.211+09:00","mode":"live","event":"skip","why":"followup","item":"jma:17bmfjs","level":3,"kind":"気象警報・注意報","area":"沖縄本島地方","issued":"2026-12-20T22:58:15.000+09:00"}
 {"at":"2026-12-25T16:38:43.163+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:h7jj1s","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T14:36:29.000+09:00"}
 {"at":"2026-12-25T16:38:43.170+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ukugb4","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T15:43:12.000+09:00"}
+{"at":"2026-12-25T17:03:41.276+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1q66pyv","level":3,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T16:57:41.000+09:00"}
