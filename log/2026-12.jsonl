@@ -154,3 +154,5 @@
 {"at":"2026-12-26T03:28:43.181+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1wolajc","level":3,"kind":"気象特別警報・警報・注意報","area":"宮古島地方","issued":"2026-12-26T01:34:13.000+09:00"}
 {"at":"2026-12-26T03:28:43.181+09:00","mode":"live","event":"skip","why":"followup","item":"jma:u6fav1","level":3,"kind":"気象警報・注意報","area":"八重山地方","issued":"2026-12-26T01:34:43.000+09:00"}
 {"at":"2026-12-26T03:28:43.182+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11cvcfn","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2026-12-26T02:05:10.000+09:00"}
+{"at":"2026-12-26T03:33:41.770+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1qyh2ty","level":3,"kind":"気象特別警報・警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-26T01:29:48.000+09:00"}
+{"at":"2026-12-26T03:33:41.771+09:00","mode":"live","event":"skip","why":"followup","item":"jma:mitjui","level":3,"kind":"気象特別警報・警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-26T01:34:56.000+09:00"}
