@@ -194,3 +194,5 @@
 {"at":"2026-12-26T07:48:45.149+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1hbgq1a","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-26T07:16:06.000+09:00"}
 {"at":"2026-12-26T07:48:45.149+09:00","mode":"live","event":"skip","why":"followup","item":"jma:zi3w0d","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-26T07:47:01.000+09:00"}
 {"at":"2026-12-26T07:58:38.760+09:00","mode":"live","event":"skip","why":"followup","item":"jma:118c55j","level":3,"kind":"気象警報・注意報","area":"山形県","issued":"2026-12-26T07:56:44.000+09:00"}
+{"at":"2026-12-26T08:18:42.462+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:lphbnb","level":3,"kind":"気象警報・注意報","area":"奄美地方（鹿児島県）","issued":"2026-12-26T06:18:13.000+09:00"}
+{"at":"2026-12-26T08:18:42.464+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1e45cta","level":3,"kind":"気象警報・注意報","area":"奄美地方（鹿児島県）","issued":"2026-12-26T06:36:28.000+09:00"}
