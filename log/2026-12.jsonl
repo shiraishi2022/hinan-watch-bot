@@ -148,3 +148,9 @@
 {"at":"2026-12-26T00:38:44.462+09:00","mode":"live","event":"skip","why":"followup","item":"jma:m7l5w2","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2026-12-26T00:33:40.000+09:00"}
 {"at":"2026-12-26T03:23:42.469+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1qdezpz","level":3,"kind":"気象警報・注意報","area":"京都府","issued":"2026-12-26T01:22:28.000+09:00"}
 {"at":"2026-12-26T03:23:42.470+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1dtfkvt","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2026-12-26T01:27:08.000+09:00"}
+{"at":"2026-12-26T03:28:43.178+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1ls8hcj","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2026-12-26T01:24:11.000+09:00"}
+{"at":"2026-12-26T03:28:43.180+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1nulwai","level":3,"kind":"気象警報・注意報","area":"宮古島地方","issued":"2026-12-26T01:25:41.000+09:00"}
+{"at":"2026-12-26T03:28:43.180+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1okkhuq","level":3,"kind":"気象警報・注意報","area":"八重山地方","issued":"2026-12-26T01:28:08.000+09:00"}
+{"at":"2026-12-26T03:28:43.181+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1wolajc","level":3,"kind":"気象特別警報・警報・注意報","area":"宮古島地方","issued":"2026-12-26T01:34:13.000+09:00"}
+{"at":"2026-12-26T03:28:43.181+09:00","mode":"live","event":"skip","why":"followup","item":"jma:u6fav1","level":3,"kind":"気象警報・注意報","area":"八重山地方","issued":"2026-12-26T01:34:43.000+09:00"}
+{"at":"2026-12-26T03:28:43.182+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11cvcfn","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2026-12-26T02:05:10.000+09:00"}
