@@ -167,3 +167,5 @@
 {"at":"2026-12-26T04:28:38.837+09:00","mode":"live","event":"skip","why":"followup","item":"jma:z3a2oq","level":3,"kind":"気象警報・注意報","area":"京都府","issued":"2026-12-26T04:26:06.000+09:00"}
 {"at":"2026-12-26T04:53:46.852+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:6woeny","level":3,"kind":"気象警報・注意報","area":"沖縄本島地方","issued":"2026-12-26T02:49:39.000+09:00"}
 {"at":"2026-12-26T04:53:46.853+09:00","mode":"live","event":"skip","why":"followup","item":"jma:3vg3kn","level":3,"kind":"気象警報・注意報","area":"沖縄本島地方","issued":"2026-12-26T02:53:01.000+09:00"}
+{"at":"2026-12-26T04:58:44.770+09:00","mode":"live","event":"skip","why":"followup","item":"jma:w2ylud","level":3,"kind":"気象特別警報・警報・注意報","area":"島根県","issued":"2026-12-26T04:52:50.000+09:00"}
+{"at":"2026-12-26T04:58:44.771+09:00","mode":"live","event":"skip","why":"followup","item":"jma:rph0f1","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2026-12-26T04:54:06.000+09:00"}
