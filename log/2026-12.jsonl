@@ -132,3 +132,10 @@
 {"at":"2026-12-25T21:13:46.241+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1sfgyra","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-25T21:08:54.000+09:00"}
 {"at":"2026-12-25T22:18:41.353+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1yk2i3y","level":4,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T20:15:52.000+09:00"}
 {"at":"2026-12-25T22:58:45.437+09:00","mode":"live","event":"skip","why":"followup","item":"jma:apypdf","level":3,"kind":"気象特別警報・警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-25T22:57:29.000+09:00"}
+{"at":"2026-12-25T23:03:41.330+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ukb591","level":4,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-25T22:57:32.000+09:00"}
+{"at":"2026-12-25T23:03:41.331+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1o8kb0a","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2026-12-25T22:57:35.000+09:00"}
+{"at":"2026-12-25T23:03:41.331+09:00","mode":"live","event":"skip","why":"followup","item":"jma:k8k2t1","level":3,"kind":"気象特別警報・警報・注意報","area":"青森県","issued":"2026-12-25T22:57:36.000+09:00"}
+{"at":"2026-12-25T23:03:41.331+09:00","mode":"live","event":"skip","why":"followup","item":"jma:14507v5","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2026-12-25T22:57:38.000+09:00"}
+{"at":"2026-12-25T23:03:41.331+09:00","mode":"live","event":"skip","why":"followup","item":"jma:bkgipd","level":3,"kind":"気象警報・注意報","area":"岩手県","issued":"2026-12-25T22:57:40.000+09:00"}
+{"at":"2026-12-25T23:03:41.332+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ww7vx1","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2026-12-25T22:57:41.000+09:00"}
+{"at":"2026-12-25T23:03:41.332+09:00","mode":"live","event":"skip","why":"followup","item":"jma:o6cosd","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-25T22:57:47.000+09:00"}
