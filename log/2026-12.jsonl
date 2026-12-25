@@ -129,3 +129,4 @@
 {"at":"2026-12-25T20:33:40.725+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:10n1xo1","level":3,"kind":"気象特別警報・警報・注意報","area":"岩手県","issued":"2026-12-25T18:31:25.000+09:00"}
 {"at":"2026-12-25T20:33:40.726+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:z7uvda","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2026-12-25T18:33:38.000+09:00"}
 {"at":"2026-12-25T20:33:40.726+09:00","mode":"live","event":"skip","why":"followup","item":"jma:z9p0v9","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2026-12-25T19:21:13.000+09:00"}
+{"at":"2026-12-25T21:13:46.241+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1sfgyra","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-25T21:08:54.000+09:00"}
