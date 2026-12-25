@@ -145,3 +145,4 @@
 {"at":"2026-12-25T23:23:46.004+09:00","mode":"live","event":"skip","why":"followup","item":"jma:66s0l3","level":3,"kind":"気象特別警報・警報・注意報","area":"島根県","issued":"2026-12-25T22:58:08.000+09:00"}
 {"at":"2026-12-25T23:33:47.471+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:u08k0k","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2026-12-25T21:32:48.000+09:00"}
 {"at":"2026-12-25T23:33:47.472+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1kmapvd","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2026-12-25T22:57:46.000+09:00"}
+{"at":"2026-12-26T00:38:44.462+09:00","mode":"live","event":"skip","why":"followup","item":"jma:m7l5w2","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2026-12-26T00:33:40.000+09:00"}
