@@ -189,3 +189,7 @@
 {"at":"2026-12-26T05:33:42.811+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ikm1p7","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T04:57:53.000+09:00"}
 {"at":"2026-12-26T05:58:40.458+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:19jji2l","level":3,"kind":"気象警報・注意報","area":"十勝地方","issued":"2026-12-26T03:55:17.000+09:00"}
 {"at":"2026-12-26T05:58:40.459+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1bjiq84","level":3,"kind":"気象警報・注意報","area":"十勝地方","issued":"2026-12-26T04:57:56.000+09:00"}
+{"at":"2026-12-26T07:48:45.147+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1r9tnlb","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-26T05:45:42.000+09:00"}
+{"at":"2026-12-26T07:48:45.149+09:00","mode":"live","event":"skip","why":"followup","item":"jma:15sanu3","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-26T05:52:32.000+09:00"}
+{"at":"2026-12-26T07:48:45.149+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1hbgq1a","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2026-12-26T07:16:06.000+09:00"}
+{"at":"2026-12-26T07:48:45.149+09:00","mode":"live","event":"skip","why":"followup","item":"jma:zi3w0d","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-26T07:47:01.000+09:00"}
