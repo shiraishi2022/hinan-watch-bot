@@ -1,7 +1,7 @@
 // このファイルは tools/sync-site-core.mjs が、サイト本体（ひなんウォッチ）から取り出して作ったものです。
 // 手で書き換えないでください。サイトの判定を変えたときは、もう一度 sync-site-core.mjs を実行します。
 // 中身：その時刻に出ていたものの決め方（官署と種類ごとに最新の1件）と、電文本体から市区町村ごとの警報を読む部分。
-// 取り出した内容の指紋: 1389552a0a72f43f
+// 取り出した内容の指紋: a69a20b31cedca89
 import { DOMParser } from '@xmldom/xmldom';
 
 const ST = { minSev: 1 };   // サイトの「重要度の絞り込み」は使わない（すべて残す）
@@ -14,7 +14,7 @@ function stateKey(it) {
   if (it.region !== 'jp') return null;
   if (inPrefFill(it)) {
     const river = /洪水予報/.test(it.kind || '') ? String(it.title || '').replace(/[【】]/g, '').replace(/(氾濫|洪水).*$/, '') : '';   // 洪水予報は川ごと
-    return (it.pref == null ? '' : it.pref) + '|' + it.place + '|' + (it.cat === 'warn' || it.cat === 'wxinfo' ? it.cat : it.kind) + '|' + river;
+    return (it.pref == null ? '' : it.pref) + '|' + it.place + '|' + (it.cat === 'warn' || it.cat === 'wxinfo' ? it.cat + (it.hz || '') : it.kind) + '|' + river;
   }
   if (it.cat === 'tsunami') return (it.demo || it.kind === '津波警報・注意報・予報') ? 'tsunami' : null;
   if (it.cat === 'volcano' && /噴火警報/.test(it.kind || '')) return 'volc|' + (it.lat == null ? it.title : it.lat + ',' + it.lon);
@@ -64,14 +64,14 @@ function snapshot(items, at) {   // items：期間内で、表示する種類に
     return out;
   }
 
-  const isTelegram = it => it.type === 'atom' && it.region === 'jp' && it.pref != null && (it.cat === 'warn' || it.kind === '土砂災害警戒情報') && /^https:\/\/www\.data\.jma\.go\.jp\/developer\/xml\/data\/[\w.-]+\.xml$/.test(it.raw || '');
+  const isTelegram = it => it.past || it.type === 'atom' && it.region === 'jp' && it.pref != null && (it.cat === 'warn' || it.kind === '土砂災害警戒情報') && /^https:\/\/www\.data\.jma\.go\.jp\/developer\/xml\/data\/[\w.-]+\.xml$/.test(it.raw || '');
 
   function latestTelegrams(list) {   // 官署と種類ごとに、いちばん新しい電文
     const m = new Map();
-    for (const it of list) { if (!isTelegram(it)) continue; const k = it.place + '|' + (it.cat === 'warn' ? 'warn' : it.kind), o = m.get(k); if (!o || it.time > o.time) m.set(k, it); }
+    for (const it of list) { if (!isTelegram(it)) continue; const k = (it.past ? it.pref : it.place) + '|' + (it.cat === 'warn' ? 'warn' + (it.hz || '') : it.kind), o = m.get(k); if (!o || it.time > o.time) m.set(k, it); }
     return [...m.values()];
   }
 
-const SITE_RULES_DIGEST = '1389552a0a72f43f';
+const SITE_RULES_DIGEST = 'a69a20b31cedca89';
 
 export { stateKey, snapshot, parseWarnXml, latestTelegrams, isTelegram, inPrefFill, cityOf, SITE_RULES_DIGEST };

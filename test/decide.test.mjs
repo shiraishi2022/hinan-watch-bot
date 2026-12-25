@@ -182,3 +182,16 @@ test('古い記録は片づけられる', () => {
   r = step([], r.state, ms('2026-12-20T07:05'));
   assert.equal(Object.keys(r.state.seen).length, 0); assert.equal(Object.keys(r.state.ep).length, 0); assert.equal(r.state.posts.length, 0);
 });
+
+test('土砂災害警戒情報の「全警戒解除」はレベル4と数えず、そのあとの新たな発表を続報として落とさない', () => {
+  const H = '熊本県レベル４土砂災害危険警報', off = '熊本地方気象台';
+  const on = (t, x) => Core.parseAtom(atom([entry('土砂災害警戒情報', off, H, x, t)]));
+  const lift = '＜全警戒解除＞ レベル４土砂災害危険警報を発表している地域はありません。';
+  assert.equal(on(D + '09:00', '＜概況＞非常に危険な状況です。')[0].sev, 4);
+  assert.equal(on(D + '12:00', lift)[0].sev, 1);
+  let st = emptyState(ms(D + '08:00'));
+  const step = (t, x, now) => { const r = decide(on(t, x), st, { now: ms(now) }); st = r.state; for (const c of r.cands) commit(st, c, ms(now)); return r.cands.length; };
+  assert.equal(step(D + '09:00', '＜概況＞非常に危険な状況です。', D + '09:02'), 1);
+  assert.equal(step(D + '12:00', lift, D + '12:02'), 0);
+  assert.equal(step(D + '15:00', '＜概況＞再び非常に危険な状況です。', D + '15:02'), 1);
+});
