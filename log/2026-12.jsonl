@@ -255,3 +255,7 @@
 {"at":"2026-12-26T15:58:42.013+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1dd1c8m","level":3,"kind":"気象警報・注意報","area":"石川県","issued":"2026-12-26T15:57:19.000+09:00"}
 {"at":"2026-12-26T16:18:56.224+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1doicnj","level":3,"kind":"気象特別警報・警報・注意報","area":"島根県","issued":"2026-12-26T16:17:18.000+09:00"}
 {"at":"2026-12-26T16:23:41.866+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1njv8tx","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2026-12-26T16:20:24.000+09:00"}
+{"at":"2026-12-26T16:58:46.756+09:00","mode":"live","event":"skip","why":"followup","item":"jma:z321ff","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-26T16:54:36.000+09:00"}
+{"at":"2026-12-26T16:58:46.756+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1gdrt5m","level":3,"kind":"気象警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T16:57:34.000+09:00"}
+{"at":"2026-12-26T16:58:46.757+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1mo242g","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-26T16:57:40.000+09:00"}
+{"at":"2026-12-26T16:58:46.757+09:00","mode":"live","event":"skip","why":"followup","item":"jma:tsibb3","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-26T16:57:55.000+09:00"}
