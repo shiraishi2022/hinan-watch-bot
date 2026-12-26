@@ -243,3 +243,4 @@
 {"at":"2026-12-26T14:34:04.735+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:qqyijr","level":3,"kind":"気象特別警報・警報・注意報","area":"上川・留萌地方","issued":"2026-12-26T12:32:19.000+09:00"}
 {"at":"2026-12-26T14:48:44.907+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ns9kac","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2026-12-26T14:46:05.000+09:00"}
 {"at":"2026-12-26T14:53:41.467+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1393ck3","level":3,"kind":"気象特別警報・警報・注意報","area":"鳥取県","issued":"2026-12-26T14:51:46.000+09:00"}
+{"at":"2026-12-26T15:08:40.842+09:00","mode":"live","event":"skip","why":"followup","item":"jma:t5rlg","level":3,"kind":"気象警報・注意報","area":"福井県","issued":"2026-12-26T15:03:34.000+09:00"}
