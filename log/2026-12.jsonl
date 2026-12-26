@@ -227,3 +227,6 @@
 {"at":"2026-12-26T11:13:40.560+09:00","mode":"live","event":"skip","why":"followup","item":"jma:s60tcb","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2026-12-26T11:10:11.000+09:00"}
 {"at":"2026-12-26T11:33:42.241+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:qj8iwc","level":3,"kind":"気象警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T09:32:26.000+09:00"}
 {"at":"2026-12-26T11:33:42.242+09:00","mode":"live","event":"skip","why":"followup","item":"jma:rvea9","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T10:57:42.000+09:00"}
+{"at":"2026-12-26T11:38:41.804+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1daj4gh","level":3,"kind":"気象警報・注意報","area":"鳥取県","issued":"2026-12-26T09:37:35.000+09:00"}
+{"at":"2026-12-26T11:38:41.805+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1kdos4w","level":3,"kind":"気象特別警報・警報・注意報","area":"鳥取県","issued":"2026-12-26T10:32:56.000+09:00"}
+{"at":"2026-12-26T11:38:41.805+09:00","mode":"live","event":"skip","why":"followup","item":"jma:18zrlx1","level":3,"kind":"気象警報・注意報","area":"鳥取県","issued":"2026-12-26T10:58:26.000+09:00"}
