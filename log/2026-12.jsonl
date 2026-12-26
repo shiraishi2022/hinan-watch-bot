@@ -472,3 +472,4 @@
 {"at":"2026-12-26T21:48:41.395+09:00","mode":"live","event":"skip","why":"followup","item":"jma:17gqagj","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2026-12-26T21:41:14.000+09:00"}
 {"at":"2026-12-26T21:48:42.403+09:00","mode":"live","event":"profile","what":"bot-label"}
 {"at":"2026-12-26T21:48:51.327+09:00","mode":"live","event":"posted","post":"hw-674fc97338","title":"【気象警報】福井県　高波","level":3,"type":"single","items":["jma:1azm50z"],"areas":["warn|福井県"],"issued":"2026-12-26T21:06:34.000+09:00","why":"onset","media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5l5igejzc2x","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5l5igejzc2x","delayMin":42}
+{"at":"2026-12-26T22:38:46.174+09:00","mode":"live","event":"skip","why":"followup","item":"jma:186zga9","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2026-12-26T22:33:14.000+09:00"}
