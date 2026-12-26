@@ -210,3 +210,17 @@
 {"at":"2026-12-26T10:28:39.218+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1pi038r","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T10:25:30.000+09:00"}
 {"at":"2026-12-26T10:38:42.650+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1g7po18","level":3,"kind":"気象特別警報・警報・注意報","area":"岡山県","issued":"2026-12-26T10:34:49.000+09:00"}
 {"at":"2026-12-26T10:53:44.266+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1jty0z6","level":3,"kind":"気象特別警報・警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-26T10:47:49.000+09:00"}
+{"at":"2026-12-26T11:03:49.621+09:00","mode":"live","event":"skip","why":"followup","item":"jma:16we7mf","level":3,"kind":"気象警報・注意報","area":"石狩・空知・後志地方","issued":"2026-12-26T10:57:44.000+09:00"}
+{"at":"2026-12-26T11:03:49.622+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1m2fa60","level":3,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-26T10:57:47.000+09:00"}
+{"at":"2026-12-26T11:03:49.622+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ifz5f5","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2026-12-26T10:58:02.000+09:00"}
+{"at":"2026-12-26T11:03:49.622+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1l156b9","level":3,"kind":"気象警報・注意報","area":"石川県","issued":"2026-12-26T10:58:03.000+09:00"}
+{"at":"2026-12-26T11:03:49.622+09:00","mode":"live","event":"skip","why":"followup","item":"jma:5d4xyo","level":3,"kind":"気象特別警報・警報・注意報","area":"長野県","issued":"2026-12-26T10:58:06.000+09:00"}
+{"at":"2026-12-26T11:03:49.623+09:00","mode":"live","event":"skip","why":"followup","item":"jma:8q5w0i","level":3,"kind":"気象警報・注意報","area":"福井県","issued":"2026-12-26T10:58:08.000+09:00"}
+{"at":"2026-12-26T11:03:49.623+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1itpyr9","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T10:58:25.000+09:00"}
+{"at":"2026-12-26T11:03:49.623+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11czee3","level":3,"kind":"気象警報・注意報","area":"京都府","issued":"2026-12-26T10:58:27.000+09:00"}
+{"at":"2026-12-26T11:03:49.623+09:00","mode":"live","event":"skip","why":"followup","item":"jma:2yendh","level":3,"kind":"気象警報・注意報","area":"岡山県","issued":"2026-12-26T10:58:33.000+09:00"}
+{"at":"2026-12-26T11:03:49.623+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ucqhtn","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2026-12-26T10:58:34.000+09:00"}
+{"at":"2026-12-26T11:03:49.624+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ujkhgi","level":3,"kind":"気象特別警報・警報・注意報","area":"奄美地方（鹿児島県）","issued":"2026-12-26T10:58:57.000+09:00"}
+{"at":"2026-12-26T11:03:49.624+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ouonvo","level":3,"kind":"気象特別警報・警報・注意報","area":"八重山地方","issued":"2026-12-26T10:58:58.000+09:00"}
+{"at":"2026-12-26T11:03:49.624+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ubw2kj","level":3,"kind":"気象特別警報・警報・注意報","area":"宮古島地方","issued":"2026-12-26T10:58:59.000+09:00"}
+{"at":"2026-12-26T11:03:49.624+09:00","mode":"live","event":"skip","why":"followup","item":"jma:6xjt91","level":3,"kind":"気象特別警報・警報・注意報","area":"沖縄本島地方","issued":"2026-12-26T10:58:59.000+09:00"}
