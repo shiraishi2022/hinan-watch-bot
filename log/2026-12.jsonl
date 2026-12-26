@@ -251,3 +251,4 @@
 {"at":"2026-12-26T15:38:48.305+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:ys5gom","level":3,"kind":"気象警報・注意報","area":"京都府","issued":"2026-12-26T13:36:51.000+09:00"}
 {"at":"2026-12-26T15:38:48.309+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ec27zh","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2026-12-26T13:40:30.000+09:00"}
 {"at":"2026-12-26T15:38:48.309+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1qrgc0g","level":3,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-26T15:32:49.000+09:00"}
+{"at":"2026-12-26T15:43:45.616+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1j61787","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2026-12-26T15:39:30.000+09:00"}
