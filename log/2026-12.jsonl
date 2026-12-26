@@ -486,3 +486,4 @@
 {"at":"2026-12-27T03:59:02.825+09:00","mode":"live","event":"skip","why":"followup","item":"jma:16e7ba4","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2026-12-27T03:57:05.000+09:00"}
 {"at":"2026-12-27T04:13:45.542+09:00","mode":"live","event":"skip","why":"followup","item":"jma:19lnzha","level":3,"kind":"気象警報・注意報","area":"福井県","issued":"2026-12-27T04:09:16.000+09:00"}
 {"at":"2026-12-27T04:13:45.543+09:00","mode":"live","event":"skip","why":"followup","item":"jma:4v2k50","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2026-12-27T04:11:12.000+09:00"}
+{"at":"2026-12-27T04:18:42.797+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1vcenkt","level":3,"kind":"気象警報・注意報","area":"石川県","issued":"2026-12-27T04:15:28.000+09:00"}
