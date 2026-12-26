@@ -38,7 +38,7 @@ GitHub の定期実行（Actions）で動き、サーバーや有料の契約は
    - はじめて本番にした時点で出ている警報などは投稿しません。以前に本番で動かしたことがあれば、発表から2時間以内のまだ投稿していないものから始まります。
    - 最初の投稿のときに、プロフィールに「自動投稿のアカウント（bot）」の印を付けます。
 
-Instagram に戻すときは、Variables の `POST_TO` を `instagram` にします（`IG_ACCESS_TOKEN` が必要です）。
+投稿先は Bluesky だけです。Instagram への投稿は2026年12月27日にやめました（`src/instagram.mjs` は残していますが、GitHub の実行からは使いません）。
 
 ### 設定の一覧
 
@@ -48,12 +48,7 @@ Settings → Secrets and variables → Actions で設定します。
 |---|---|---|
 | `BSKY_APP_PASSWORD` | Secret | Bluesky のアプリパスワード。なければ試運転 |
 | `BSKY_HANDLE` | Variable | Bluesky のアカウント名。なければ試運転 |
-| `POST_TO` | Variable（任意） | 投稿先。`bluesky`（既定）か `instagram` |
-| `IG_ACCESS_TOKEN` | Secret（任意） | Instagram の鍵。`POST_TO` が `instagram` のときだけ使う |
-| `SECRETS_PAT` | Secret（任意） | 以前の方式の鍵（`IG` で始まる）の入れ直しを自動にするための GitHub の鍵。Fine-grained token で、このリポジトリだけ・権限は「Secrets: Read and write」 |
-| `IG_API` | Variable（任意） | 鍵の種類。`facebook`（新しい方式）か `instagram`（以前の方式）。省略すると鍵の先頭の文字で見分ける |
 | `POST_ENABLED` | Variable | `true` のときだけ投稿する。消すか別の値にすると試運転に戻る |
-| `IG_EXPECTED_USERNAME` | Variable（任意） | 投稿先のアカウント名。既定は `hinan.watch`。鍵が別のアカウントのものなら投稿しない |
 | `MIN_LEVEL` | Variable（任意） | 投稿する危険度の下限。3〜5（既定3。2以下にはできません） |
 | `EXCLUDE_CATS` | Variable（任意） | 投稿しない種別。既定は `marine`（海上警報）。外さないなら `none` |
 | `MAX_PER_DAY` / `MAX_PER_RUN` | Variable（任意） | 24時間・1回あたりの投稿数の上限（既定 40・4） |
@@ -72,7 +67,7 @@ Settings → Secrets and variables → Actions で設定します。
 - **危険度は独自の目安です。** 公式の「警戒レベル」そのものではありません（画像と説明文にも書いています）。
 - **GitHub の規約。** GitHub は Actions を、リポジトリのソフトウェアの開発と関係のない処理や、サーバーの代わりに使うことを勧めていません（負担が小さければ許容されることがある、という書き方です）。この使い方が止められた場合は、同じプログラムを別の場所（自分のパソコン、有料のサーバーなど）で `node src/main.mjs` として動かせます。
 - **60日間リポジトリに動きがないと、定期実行は自動で止まります。** このプログラムは1時間に1回 `data` ブランチに記録を書くので、動いている間は止まらない見込みです。
-- **画像の置き場。** Bluesky には画像を直接渡します。`cards` ブランチは、試運転の見本と Instagram に投稿するときだけ使います。
+- **画像の置き場。** Bluesky には画像を直接渡します。`cards` ブランチは、試運転の見本だけに使います。
 
 ## しくみ
 
