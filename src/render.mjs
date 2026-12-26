@@ -57,7 +57,11 @@ export async function renderCards(jobs, outDir) {
     await page.goto('http://127.0.0.1:' + port + '/card.html', { waitUntil: 'load' });
     for (const job of jobs) {
       const check = await page.evaluate(m => window.render(m), job.card);
-      const buf = await page.screenshot({ type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
+      let buf;
+      for (const quality of [92, 82, 70]) {   // Bluesky の上限（100万バイト）を超えるときだけ、画質を少し下げる
+        buf = await page.screenshot({ type: 'jpeg', quality, clip: { x: 0, y: 0, width: 1080, height: 1350 } });
+        if (buf.length <= 950000) break;
+      }
       const file = path.join(outDir, job.id + '.jpg');
       await writeFile(file, buf);
       out.push({ id: job.id, file, bytes: buf.length, check });

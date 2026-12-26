@@ -1,5 +1,5 @@
 # ひなんウォッチ 自動投稿
-# 5分ごとに気象庁の発表を確かめ、国内の危険度3以上の新しい情報を Instagram に投稿する。
+# 5分ごとに気象庁の発表を確かめ、国内の危険度3以上の新しい情報を Bluesky に投稿する。
 # （GitHub の定期実行は、混み合うと数分〜数十分遅れたり、とばされたりすることがある）
 name: 自動投稿
 
@@ -48,7 +48,10 @@ jobs:
       - name: 確かめて、投稿する
         if: ${{ !inputs.selftest }}
         env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}          # Instagram の鍵（秘密）
+          POST_TO: ${{ vars.POST_TO }}                              # 投稿先（空なら bluesky。instagram にすると元の投稿先に戻る）
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}                      # Bluesky のアカウント名
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}      # Bluesky のアプリパスワード（秘密）
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}          # Instagram の鍵（秘密。POST_TO が instagram のときだけ使う）
           POST_ENABLED: ${{ vars.POST_ENABLED }}                    # true のときだけ実際に投稿する
           IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}    # 投稿先のアカウント名（空なら hinan.watch）
           IG_API: ${{ vars.IG_API }}                                # 鍵の種類（空なら自動で見分ける）

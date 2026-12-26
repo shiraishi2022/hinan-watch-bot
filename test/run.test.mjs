@@ -14,7 +14,7 @@ async function world(feeds, more) {
   const w = { now: ms(D + '09:00'), feeds: { eqvol: atom([]), extra: atom([]), other: atom([]), ...feeds }, quakes: [], details: {}, ...(more || {}) };
   w.ig = { token: TOKEN, ...(w.ig || {}) };
   const io = fakeIo(w);
-  const env = { DATA_DIR: path.join(dir, 'data'), OUT_DIR: path.join(dir, 'out'), GITHUB_REPOSITORY: 'test/repo' };
+  const env = { DATA_DIR: path.join(dir, 'data'), OUT_DIR: path.join(dir, 'out'), GITHUB_REPOSITORY: 'test/repo', POST_TO: 'instagram' };
   const live = { ...env, IG_ACCESS_TOKEN: TOKEN, POST_ENABLED: 'true' };
   const logs = async () => { try { const d = path.join(env.DATA_DIR, 'log'); return (await Promise.all((await readdir(d)).map(f => readFile(path.join(d, f), 'utf8')))).join('').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } };
   const state = async mode => JSON.parse(await readFile(path.join(env.DATA_DIR, mode === 'dry' ? 'state.dry.json' : 'state.json'), 'utf8'));

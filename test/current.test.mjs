@@ -18,7 +18,7 @@ async function world(feeds) {
   const w = { now: ms(D + '12:55'), feeds: { eqvol: atom([]), extra: atom([]), other: atom([]), ...feeds }, quakes: [], details: {} };
   w.ig = { token: TOKEN };
   const io = fakeIo(w);
-  const env = { DATA_DIR: path.join(dir, 'data'), OUT_DIR: path.join(dir, 'out'), GITHUB_REPOSITORY: 'test/repo', IG_ACCESS_TOKEN: TOKEN, POST_ENABLED: 'true' };
+  const env = { DATA_DIR: path.join(dir, 'data'), OUT_DIR: path.join(dir, 'out'), GITHUB_REPOSITORY: 'test/repo', POST_TO: 'instagram', IG_ACCESS_TOKEN: TOKEN, POST_ENABLED: 'true' };
   return { w, io, env };
 }
 const exists = f => access(f).then(() => true, () => false);

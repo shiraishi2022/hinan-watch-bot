@@ -1,6 +1,6 @@
 # ひなんウォッチ 自動投稿
 
-[ひなんウォッチ](https://saigai.hinan.org)が集めている災害情報のうち、国内の重要なものを Instagram に自動で投稿するプログラムです。
+[ひなんウォッチ](https://saigai.hinan.org)が集めている災害情報のうち、国内の重要なものを Bluesky に自動で投稿するプログラムです。
 GitHub の定期実行（Actions）で動き、サーバーや有料の契約は使いません。
 
 - 見るもの：気象庁が公開している防災情報（警報、土砂災害警戒情報、洪水予報、津波、噴火、地震など）
@@ -28,27 +28,17 @@ GitHub の定期実行（Actions）で動き、サーバーや有料の契約は
 ## 動かすまでの手順
 
 1. **このリポジトリを GitHub に置く**（公開リポジトリ。非公開だと Actions の無料枠が足りません）
-2. **試運転を見る**：置いた時点から5分ごとに動きます。鍵を入れるまでは試運転で、Instagram には何も送りません。
+2. **試運転を見る**：置いた時点から5分ごとに動きます。鍵を入れるまでは試運転で、Bluesky には何も送りません。
    - Actions の画面で、それぞれの実行の「Summary」に、投稿する内容が出ます。
    - 画像は `cards` ブランチに、記録は `data` ブランチの `log/` に入ります。
-3. **Instagram の準備**：投稿先のアカウントをプロアカウント（クリエイターまたはビジネス）に切り替えます。
-4. **鍵を作る**（Meta の開発者サイト developers.facebook.com）
-   1. アプリを作ります。使い道（Use case）は「Manage messaging & content on Instagram」。アプリはビジネスポートフォリオの持ち物にします（そうしないと次の画面が出ません）。
-   2. Use cases →「Manage messaging & content on Instagram」→ Customize →「API setup with Unified login」を開きます。
-   3. Step 1：「Create new configuration」→「Use this configuration」。Redirect URL には https で始まる自分のページ（例：`https://saigai.hinan.org/`）を入れて Save。
-   4. Step 2「Generate access tokens」：「Add account」で投稿先のアカウントを Instagram Tester として招待します。
-   5. 招待を、Instagram（ウェブ）の Settings → Website permissions → Apps and websites → Tester Invites で承認します。
-   6. 「Generate token」を押してログインし、出てきた鍵をコピーします（鍵は1回しか表示されません）。
-5. **鍵を入れる**：このリポジトリの Settings → Secrets and variables → Actions → 「New repository secret」で、名前を `IG_ACCESS_TOKEN`、値を発行した鍵にして保存します。
-6. **本番にする**：同じ画面の「Variables」タブで、名前 `POST_ENABLED`、値 `true` を作ります。次の実行から投稿が始まります。
-   - 本番にした時点で出ている警報などは投稿しません。そのあとに新しく出たものから投稿します。
-   - 鍵が投稿先（既定は `hinan.watch`）とは別のアカウントのものだった場合は、投稿しません。
+3. **Bluesky のアカウントを用意する**（無料）。自動投稿専用のアカウントにします。
+4. **アプリパスワードを作る**：Bluesky の Settings → Privacy and security → App passwords で作ります。`xxxx-xxxx-xxxx-xxxx` の形で、1回しか表示されません。本来のパスワードは使いません（入れても、投稿せずに止まります）。
+5. **GitHub に入れる**：Settings → Secrets and variables → Actions で、Secrets に `BSKY_APP_PASSWORD`、Variables に `BSKY_HANDLE`（例：`xxxx.bsky.social`。@ は付けない）を作ります。
+6. **本番にする**：Variables の `POST_ENABLED` を `true` にします。次の実行から投稿が始まります。
+   - はじめて本番にした時点で出ている警報などは投稿しません。以前に本番で動かしたことがあれば、発表から2時間以内のまだ投稿していないものから始まります。
+   - 最初の投稿のときに、プロフィールに「自動投稿のアカウント（bot）」の印を付けます。
 
-**鍵の期限。** 鍵がいつまで使えるかは、上の Step 1 の設定で決まります（設定の画面に表示されます）。週に1回の「鍵の点検」が期限を調べ、
-残り2週間を切ると失敗のメールで知らせます。そのときは 4-6 をもう一度行って、`IG_ACCESS_TOKEN` を入れ直してください。
-
-以前からあるアプリで「API setup with Instagram login」を使っている場合の鍵（`IG` で始まる、60日で切れる鍵）も使えます。
-その場合は「鍵の点検」が期限を延ばします。下の `SECRETS_PAT` を入れておくと、延ばしたあとの鍵の入れ直しまで自動になります。
+Instagram に戻すときは、Variables の `POST_TO` を `instagram` にします（`IG_ACCESS_TOKEN` が必要です）。
 
 ### 設定の一覧
 
@@ -56,7 +46,10 @@ Settings → Secrets and variables → Actions で設定します。
 
 | 名前 | 種類 | 内容 |
 |---|---|---|
-| `IG_ACCESS_TOKEN` | Secret | Instagram の鍵。なければ試運転 |
+| `BSKY_APP_PASSWORD` | Secret | Bluesky のアプリパスワード。なければ試運転 |
+| `BSKY_HANDLE` | Variable | Bluesky のアカウント名。なければ試運転 |
+| `POST_TO` | Variable（任意） | 投稿先。`bluesky`（既定）か `instagram` |
+| `IG_ACCESS_TOKEN` | Secret（任意） | Instagram の鍵。`POST_TO` が `instagram` のときだけ使う |
 | `SECRETS_PAT` | Secret（任意） | 以前の方式の鍵（`IG` で始まる）の入れ直しを自動にするための GitHub の鍵。Fine-grained token で、このリポジトリだけ・権限は「Secrets: Read and write」 |
 | `IG_API` | Variable（任意） | 鍵の種類。`facebook`（新しい方式）か `instagram`（以前の方式）。省略すると鍵の先頭の文字で見分ける |
 | `POST_ENABLED` | Variable | `true` のときだけ投稿する。消すか別の値にすると試運転に戻る |
@@ -79,13 +72,13 @@ Settings → Secrets and variables → Actions で設定します。
 - **危険度は独自の目安です。** 公式の「警戒レベル」そのものではありません（画像と説明文にも書いています）。
 - **GitHub の規約。** GitHub は Actions を、リポジトリのソフトウェアの開発と関係のない処理や、サーバーの代わりに使うことを勧めていません（負担が小さければ許容されることがある、という書き方です）。この使い方が止められた場合は、同じプログラムを別の場所（自分のパソコン、有料のサーバーなど）で `node src/main.mjs` として動かせます。
 - **60日間リポジトリに動きがないと、定期実行は自動で止まります。** このプログラムは1時間に1回 `data` ブランチに記録を書くので、動いている間は止まらない見込みです。
-- **画像の置き場。** Instagram は画像を「公開されているアドレス」から取りに来る方式です。画像は `cards` ブランチに置き、毎回その回の分だけに置き換えます。
+- **画像の置き場。** Bluesky には画像を直接渡します。`cards` ブランチは、試運転の見本と Instagram に投稿するときだけ使います。
 
 ## しくみ
 
 ```
 気象庁のフィード ─→ 読む（サイト本体と同じ判定）─→ 決める（新しいか・続報か）─→ 電文本体で確かめる（訓練・取消でないか）
-      ─→ 画像を作る（Chrome で 1080×1350 の JPEG）─→ cards ブランチに置く ─→ Instagram に投稿 ─→ data ブランチに状態と記録
+      ─→ 画像を作る（Chrome で 1080×1350 の JPEG）─→ Bluesky に投稿 ─→ data ブランチに状態と記録
 ```
 
 | ファイル | 役割 |
@@ -94,7 +87,7 @@ Settings → Secrets and variables → Actions で設定します。
 | `src/site-core.mjs` | サイト本体から取り出した読み取りと判定（手で書き換えない） |
 | `src/decide.mjs` | 何を投稿するかの規則 |
 | `src/compose.mjs` / `src/card.html` / `src/render.mjs` | 説明文と画像 |
-| `src/jma.mjs` / `src/instagram.mjs` / `src/host.mjs` | 気象庁・Instagram・画像の置き場とのやりとり |
+| `src/jma.mjs` / `src/bluesky.mjs` / `src/instagram.mjs` / `src/host.mjs` | 気象庁・Bluesky・Instagram・画像の置き場とのやりとり |
 | `src/token.mjs` | 鍵の点検と期限の延長 |
 | `src/record.mjs` / `src/site-rules.mjs` | 検証用の記録（下の「検証用の記録」）と、そこで使うサイトの状態の決め方（サイト本体から取り出したもの） |
 | `.github/workflows/` | 定期実行の設定（5分ごとの投稿、週1回の鍵の点検） |
@@ -103,7 +96,7 @@ Settings → Secrets and variables → Actions で設定します。
 
 ```
 npm ci
-npm test                 # 架空の発表と、にせの Instagram で全体を確かめる（実際には何も投稿しない）
+npm test                 # 架空の発表と、にせの Bluesky・Instagram で全体を確かめる（実際には何も投稿しない）
 npm run samples          # 画像の見本を out/samples に作る
 node test/real-samples.mjs   # 実際の発表（2026年12月）からの見本を out/real に作る
 ```

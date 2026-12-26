@@ -2,7 +2,10 @@
 //   読む（気象庁）→ 決める → 電文本体で確かめる → 画像を作る → 投稿する（または試運転として記録だけする）→ 状態を保存
 //
 // 動かし方（設定はすべて環境変数。GitHub では Secrets と Variables から渡す）
-//   IG_ACCESS_TOKEN       Instagram の鍵（秘密）。なければ試運転になる
+//   POST_TO               投稿先。bluesky（既定）か instagram
+//   BSKY_HANDLE           Bluesky のアカウント名（例：xxxx.bsky.social）
+//   BSKY_APP_PASSWORD     Bluesky のアプリパスワード（秘密）。どちらかがなければ試運転になる
+//   IG_ACCESS_TOKEN       Instagram の鍵（秘密。POST_TO=instagram のときだけ使う）。なければ試運転になる
 //   POST_ENABLED          'true' のときだけ実際に投稿する。それ以外は試運転（画像と説明文を作るだけ）
 //   IG_EXPECTED_USERNAME  投稿先のアカウント名（既定 hinan.watch）。鍵が別のアカウントのものなら投稿しない
 //   IG_API                鍵の種類（facebook / instagram）。省略すると鍵の先頭の文字で見分ける
@@ -19,6 +22,7 @@ import { decide, current, plan, commit, reject, DEFAULTS } from './decide.mjs';
 import { compose, when } from './compose.mjs';
 import { loadFeeds, loadQuakes, verify, parseTsunami } from './jma.mjs';
 import { client, postImage, IgError } from './instagram.mjs';
+import { client as bsky } from './bluesky.mjs';
 import { loadState, saveState, appendLog, readJson } from './state.mjs';
 import { record, writeRun, jst } from './record.mjs';
 
@@ -35,6 +39,7 @@ function readCfg(env) {
     maxAgeMin: Math.min(720, Math.max(15, num('MAX_AGE_MIN', DEFAULTS.maxAgeMin)))
   };
 }
+const targetOf = env => { const t = String(env.POST_TO || 'bluesky').toLowerCase(); if (t !== 'bluesky' && t !== 'instagram') throw new Error('POST_TO は bluesky か instagram にしてください'); return t; };
 const core = st => { const { lastRunAt, ...rest } = st; return JSON.stringify(rest); };
 const titleOf = j => j.caption.split('\n')[0];
 const areaOfKey = k => k === 'tsunami' ? '津波' : k.split('|').pop();
@@ -70,10 +75,11 @@ export async function run(io, env) {
 
 async function runOnce(io, env, ctx) {
   const now = io.now(), cfg = readCfg(env);
-  const live = env.POST_ENABLED === 'true' && !!env.IG_ACCESS_TOKEN, mode = live ? 'live' : 'dry';
+  const target = targetOf(env), bs = target === 'bluesky', site = bs ? 'Bluesky' : 'Instagram';
+  const hasKey = bs ? !!(env.BSKY_HANDLE && env.BSKY_APP_PASSWORD) : !!env.IG_ACCESS_TOKEN, live = env.POST_ENABLED === 'true' && hasKey, mode = live ? 'live' : 'dry';
   const dataDir = env.DATA_DIR || 'data', outDir = env.OUT_DIR || 'out';
-  const rep = { mode, first: false, read: [], posted: [], would: [], skipped: [], held: [], errors: [], warnings: [], fatal: '' };
-  if (env.POST_ENABLED === 'true' && !env.IG_ACCESS_TOKEN) rep.warnings.push('POST_ENABLED は true ですが、Instagram の鍵（IG_ACCESS_TOKEN）がありません。試運転として動かしました。');
+  const rep = { mode, site, first: false, read: [], posted: [], would: [], skipped: [], held: [], errors: [], warnings: [], fatal: '' };
+  if (env.POST_ENABLED === 'true' && !hasKey) rep.warnings.push('POST_ENABLED は true ですが、' + (bs ? 'Bluesky のアカウント名（BSKY_HANDLE）かアプリパスワード（BSKY_APP_PASSWORD）' : 'Instagram の鍵（IG_ACCESS_TOKEN）') + 'がありません。試運転として動かしました。');
 
   let { state, first } = await loadState(dataDir, mode, now);
   rep.first = first;
@@ -132,7 +138,11 @@ async function runOnce(io, env, ctx) {
   // 4. 投稿の単位にまとめ、Instagram 側の状況を確かめる
   let ig = null, me = null, quotaLeft = null;
   try {
-    if (live && ok.length) {
+    if (live && ok.length && bs) {
+      ig = bsky(io, env.BSKY_HANDLE, env.BSKY_APP_PASSWORD, { service: env.BSKY_SERVICE });
+      me = await ig.login();
+      try { if (await ig.markBot(me.id)) await log({ event: 'profile', what: 'bot-label' }); } catch (e) { rep.warnings.push('プロフィールに自動投稿の印を付けられませんでした（' + e.message + '）。'); }
+    } else if (live && ok.length) {
       ig = client(io, env.IG_ACCESS_TOKEN, { version: env.IG_API_VERSION, api: env.IG_API });
       const want = String(env.IG_EXPECTED_USERNAME || 'hinan.watch').toLowerCase();
       me = await ig.account(want);
@@ -165,13 +175,13 @@ async function runOnce(io, env, ctx) {
           rep.warnings.push('画像に使う文字の形（フォント）を読み込めませんでした。文字が正しく出ていないかもしれません（' + j.id + '）');
         }
         if (j.bytes > 8 * 1024 * 1024) throw new Error('画像が大きすぎます（' + j.id + '）');
-        await writeFile(path.join(outDir, 'cards', j.id + '.txt'), j.caption + '\n\n--- 画像の代替テキスト ---\n' + j.alt + '\n');
+        await writeFile(path.join(outDir, 'cards', j.id + '.txt'), (bs ? j.short : j.caption) + '\n\n--- 画像の代替テキスト ---\n' + (bs ? j.shortAlt : j.alt) + '\n');
       }
     }
 
     // 6. 投稿する（試運転では、画像と説明文を作ったことを記録するだけ）
     let urls = {};
-    if (jobs.length && (live || (env.GITHUB_REPOSITORY && env.PREVIEW_PUSH !== 'false'))) {
+    if (jobs.length && ((live && !bs) || (!live && env.GITHUB_REPOSITORY && env.PREVIEW_PUSH !== 'false'))) {
       try { urls = (await io.push(io, jobs.map(j => ({ id: j.id, file: j.file })), env)).urls; }
       catch (e) { if (live) throw e; rep.warnings.push('見本の画像を置けませんでした（' + e.message + '）'); }
     }
@@ -186,7 +196,7 @@ async function runOnce(io, env, ctx) {
         continue;
       }
       try {
-        const r = await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
+        const r = bs ? await ig.post(me.id, { text: j.short, file: j.file, alt: j.shortAlt }) : await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
         for (const c of j.post.cands) commit(state, c, now, { media: r.media });
         state.posts.push(io.now());
         await saveState(dataDir, mode, state);   // 1件ごとに保存（途中で止まっても二重に投稿しないように）
@@ -199,8 +209,8 @@ async function runOnce(io, env, ctx) {
       }
     }
   } catch (e) {
-    if (e instanceof IgError && e.auth) rep.fatal = 'Instagram の鍵が無効か、期限が切れています。鍵を作り直して IG_ACCESS_TOKEN に入れ直してください。（' + e.message + '）';
-    else if (e instanceof IgError && e.limited) rep.errors.push('Instagram 側の回数の上限に達しました。次の実行でもう一度試します。（' + e.message + '）');
+    if (e instanceof IgError && e.auth) rep.fatal = (bs ? 'Bluesky にログインできませんでした。アカウント名（BSKY_HANDLE）を確かめ、アプリパスワードを作り直して BSKY_APP_PASSWORD に入れ直してください。（' : 'Instagram の鍵が無効か、期限が切れています。鍵を作り直して IG_ACCESS_TOKEN に入れ直してください。（') + e.message + '）';
+    else if (e instanceof IgError && e.limited) rep.errors.push(site + ' 側の回数の上限に達しました。次の実行でもう一度試します。（' + e.message + '）');
     else if (e instanceof IgError && e.network) rep.errors.push(e.message + '　次の実行でもう一度試します。');
     else rep.fatal = e.message || String(e);
   }
@@ -217,7 +227,7 @@ async function runOnce(io, env, ctx) {
 export function summary(rep, now) {
   const L = [];
   L.push('## ひなんウォッチ 自動投稿　' + when(now));
-  L.push(rep.mode === 'live' ? '**本番**（Instagram に投稿します）' : '**試運転**（投稿はしません。画像と説明文を作るだけです）');
+  L.push(rep.mode === 'live' ? '**本番**（' + (rep.site || '') + ' に投稿します）' : '**試運転**（投稿はしません。画像と説明文を作るだけです）');
   if (rep.first) L.push('', 'はじめての実行です。いま出ている情報は「すでに出ているもの」として記録し、このあと新しく出たものから対象にします。');
   if (rep.current) L.push('', '頼まれたとおり、いま出ている警報なども投稿の対象にしました（' + (rep.current.found ? rep.current.found + '件：' + rep.current.areas.join('・') : '対象はありませんでした') + '）。');
   if (rep.fatal) L.push('', '### 止まりました', rep.fatal);

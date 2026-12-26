@@ -1,4 +1,4 @@
-# Instagram の鍵の点検と、期限の延長（週に1回）。あわせて、サイト本体と判定がそろっているかも確かめる。
+# 投稿先（Bluesky）にログインできるかの点検（週に1回。POST_TO が instagram なら、Instagram の鍵の点検と期限の延長）。あわせて、サイト本体と判定がそろっているかも確かめる。
 name: 鍵の点検
 
 on:
@@ -33,6 +33,9 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 鍵を確かめ、期限を延ばす
         env:
+          POST_TO: ${{ vars.POST_TO }}
+          BSKY_HANDLE: ${{ vars.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_EXPECTED_USERNAME: ${{ vars.IG_EXPECTED_USERNAME }}
           IG_API: ${{ vars.IG_API }}

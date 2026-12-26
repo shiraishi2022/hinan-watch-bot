@@ -10,10 +10,20 @@ import { execFile } from 'node:child_process';
 import { appendFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { client, IgError } from './instagram.mjs';
+import { client as bsky } from './bluesky.mjs';
 import { readJson, writeJson } from './state.mjs';
 import { when } from './compose.mjs';
 
 const DAY = 86400000;
+
+/** Bluesky：ログインできるかだけを確かめる（アプリパスワードに期限はなく、延ばす処理は要らない） */
+export async function checkBluesky(io, env) {
+  const out = { fail: false, lines: [] };
+  if (!env.BSKY_HANDLE || !env.BSKY_APP_PASSWORD) { out.lines.push('Bluesky のアカウント名（BSKY_HANDLE）かアプリパスワード（BSKY_APP_PASSWORD）がまだ入っていません。'); return out; }
+  try { const me = await bsky(io, env.BSKY_HANDLE, env.BSKY_APP_PASSWORD, { service: env.BSKY_SERVICE }).login(); out.lines.push('Bluesky にログインできました（アカウント：' + me.username + '）。'); }
+  catch (e) { out.fail = true; out.lines.push('Bluesky にログインできませんでした：' + e.message); }
+  return out;
+}
 
 export async function refreshToken(io, env) {
   const now = io.now(), file = path.join(env.DATA_DIR || 'data', 'token.json'), token = env.IG_ACCESS_TOKEN;
@@ -69,8 +79,8 @@ function setSecret(name, value, env) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const io = { fetch: (u, o) => fetch(u, o), now: () => Date.now(), sleep: ms => new Promise(r => setTimeout(r, ms)), setSecret };
   let out;
-  try { out = await refreshToken(io, process.env); } catch (e) { out = { fail: true, lines: ['思いがけないエラー: ' + (e.message || e)] }; }
-  const text = '## Instagram の鍵の点検　' + when(Date.now()) + '\n\n' + out.lines.map(l => '- ' + l).join('\n') + '\n';
+  try { out = (process.env.POST_TO || 'bluesky').toLowerCase() === 'instagram' ? await refreshToken(io, process.env) : await checkBluesky(io, process.env); } catch (e) { out = { fail: true, lines: ['思いがけないエラー: ' + (e.message || e)] }; }
+  const text = '## 投稿先の鍵の点検　' + when(Date.now()) + '\n\n' + out.lines.map(l => '- ' + l).join('\n') + '\n';
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, text).catch(() => {});
   process.exit(out.fail ? 1 : 0);

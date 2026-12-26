@@ -2,7 +2,7 @@
   "name": "hinan-watch-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "ひなんウォッチ（saigai.hinan.org）の国内の重要な災害情報を Instagram に自動投稿するプログラム",
+  "description": "ひなんウォッチ（saigai.hinan.org）の国内の重要な災害情報を Bluesky に自動投稿するプログラム",
   "type": "module",
   "engines": {
     "node": ">=20"

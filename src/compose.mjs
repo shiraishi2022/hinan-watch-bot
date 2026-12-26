@@ -6,6 +6,7 @@ import { areaOf, phenomena } from './decide.mjs';
 export const SITE_NAME = TXT.appName[0], SITE_URL = 'saigai.hinan.org';
 const Z = n => String(n).replace(/[0-9]/g, c => String.fromCharCode(c.charCodeAt(0) + 0xFEE0));   // 半角数字 → 全角数字
 const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/[ \u3000]+/g, ' ').replace(/ ?([。、）】]) ?/g, '$1').trim();
+const SHORT = 300, SEG = new Intl.Segmenter('ja', { granularity: 'grapheme' }), graphemes = s => [...SEG.segment(s)].length;
 const cut = (s, n) => { const a = [...s]; return a.length <= n ? s : a.slice(0, n - 1).join('') + '…'; };
 
 // 日本時間での日時（動かす場所の時計が UTC でも、必ず日本時間で書く）
@@ -73,7 +74,7 @@ export function compose(post, extra) {
   const id = 'hw-' + createHash('sha256').update(ids.join('|')).digest('hex').slice(0, 10);
   const glyph = cat => SPRITE['k-' + cat] || SPRITE['k-sai'];
   const common = { id, level, levelName: levelName(level), levelNameEn: levelNameEn(level), color: SEVCOL[level], site: SITE_NAME, url: SITE_URL, bell: SPRITE['m-bell'], note: NOTE };
-  let card, lines, tags, title, alt, en = '';
+  let card, lines, tags, title, alt, en = '', brief;
 
   if (post.type === 'digest') {
     const ds = post.cands.map(c => describe(c.item, c.level)), first = ds[0];
@@ -85,6 +86,7 @@ export function compose(post, extra) {
     card = { ...common, layout: 'digest', glyph: glyph(first.cat), kind, kindEn: GROUP_EN[post.group](level), hero: ds.length + unit, heroSub: inEffect ? 'に発表中' : 'に新しく発表', rows, when: span + ' 発表', issuer: first.source };
     title = '【' + kind + '】' + ds.length + unit + (inEffect ? 'に発表中' : 'に新しく発表');
     lines = ds.map(d => '・' + d.area + (d.chips ? '（' + d.chips + '）' : post.group === 'river' ? '（' + d.kind + '）' : '') + ' ' + jst(d.time).time + '\n　' + cut(d.text, 90));
+    brief = ds.map(d => d.area + (d.chips ? '（' + d.chips + '）' : post.group === 'river' ? '（' + d.kind + '）' : ''));
     tags = [kind, ...ds.slice(0, 4).map(d => d.tags[1]).filter(Boolean)];
     en = GROUP_EN[post.group](level) + (inEffect ? ' in effect for ' : ' newly issued for ') + ds.length + (ds.length === 1 ? ' area' : ' areas');
     alt = kind + '。' + ds.map(d => d.area + (d.chips ? '（' + d.chips + '）' : '')).join('、') + (inEffect ? 'に発表中' : 'に新しく発表') + '。危険度' + level + '（' + levelName(level) + '）。' + span + ' 発表、' + first.source + '。';
@@ -116,5 +118,17 @@ export function compose(post, extra) {
   const room = 2150 - [...head].length - [...foot].length - 4;
   if ([...body].length > room) body = cut(body, Math.max(0, room));
   const caption = [head, body, foot].filter(Boolean).join('\n\n');
-  return { id, card, caption, alt: cut(alt, 990) };
+  // Bluesky 用の短い文（300文字まで）。くわしい内容は画像と代替テキストに入れる
+  const sHead = title.trim() + '\n危険度' + level + '／5（' + levelName(level) + '・独自の目安）\n' + card.when + (card.issuer ? '　' + card.issuer : '');
+  const sFoot = '最新の情報は気象庁や自治体の発表で確かめてください（自動投稿）\nhttps://' + SITE_URL + '\n' + [...new Set([tag(tags[0]), '#防災'])].filter(t => t.length > 1).join(' ');
+  const sRoom = SHORT - graphemes(sHead) - graphemes(sFoot) - 4;
+  let sBody = '';
+  if (brief) {   // 地域は途中で切らず、入りきらない分は数で示す
+    for (let n = brief.length; n > 0; n--) { sBody = brief.slice(0, n).join('、') + (n < brief.length ? '、ほか' + (brief.length - n) : ''); if (graphemes(sBody) <= sRoom) break; sBody = ''; }
+  } else {
+    const facts = card.facts ? card.facts.map(f => f[0] + '：' + f[1]).join('\n') : '', text = lines.length > (card.facts ? 1 : 0) ? lines.at(-1).replace(/\n/g, ' ') : '';
+    sBody = cut([facts, text].filter(Boolean).join('\n'), Math.max(1, sRoom));
+  }
+  const short = [sHead, sBody, sFoot].filter(Boolean).join('\n\n');
+  return { id, card, caption, alt: cut(alt, 990), short, shortAlt: cut(alt, 960) + ' 投稿番号：' + id };
 }
