@@ -237,3 +237,4 @@
 {"at":"2026-12-26T12:18:43.165+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:l9iez0","level":3,"kind":"気象警報・注意報","area":"広島県","issued":"2026-12-26T10:13:49.000+09:00"}
 {"at":"2026-12-26T12:18:43.166+09:00","mode":"live","event":"skip","why":"followup","item":"jma:csd07p","level":3,"kind":"気象警報・注意報","area":"広島県","issued":"2026-12-26T10:58:31.000+09:00"}
 {"at":"2026-12-26T12:28:43.212+09:00","mode":"live","event":"skip","why":"followup","item":"jma:m7ol0z","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T12:26:17.000+09:00"}
+{"at":"2026-12-26T12:33:42.603+09:00","mode":"live","event":"skip","why":"followup","item":"jma:hkneeu","level":3,"kind":"気象特別警報・警報・注意報","area":"島根県","issued":"2026-12-26T12:27:46.000+09:00"}
