@@ -196,3 +196,8 @@
 {"at":"2026-12-26T07:58:38.760+09:00","mode":"live","event":"skip","why":"followup","item":"jma:118c55j","level":3,"kind":"気象警報・注意報","area":"山形県","issued":"2026-12-26T07:56:44.000+09:00"}
 {"at":"2026-12-26T08:18:42.462+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:lphbnb","level":3,"kind":"気象警報・注意報","area":"奄美地方（鹿児島県）","issued":"2026-12-26T06:18:13.000+09:00"}
 {"at":"2026-12-26T08:18:42.464+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1e45cta","level":3,"kind":"気象警報・注意報","area":"奄美地方（鹿児島県）","issued":"2026-12-26T06:36:28.000+09:00"}
+{"at":"2026-12-26T09:38:43.756+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:1ndcc7m","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T07:37:32.000+09:00"}
+{"at":"2026-12-26T09:38:43.756+09:00","mode":"live","event":"skip","why":"too-old","item":"jma:bhemk5","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2026-12-26T07:38:15.000+09:00"}
+{"at":"2026-12-26T09:38:43.757+09:00","mode":"live","event":"skip","why":"followup","item":"jma:112oqmq","level":3,"kind":"気象特別警報・警報・注意報","area":"島根県","issued":"2026-12-26T07:45:34.000+09:00"}
+{"at":"2026-12-26T09:38:43.757+09:00","mode":"live","event":"skip","why":"followup","item":"jma:17vz4ds","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T08:06:33.000+09:00"}
+{"at":"2026-12-26T09:38:43.757+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1pqntyi","level":3,"kind":"気象特別警報・警報・注意報","area":"釧路・根室地方","issued":"2026-12-26T09:15:21.000+09:00"}
