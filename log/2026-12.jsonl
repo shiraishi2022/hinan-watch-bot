@@ -467,3 +467,4 @@
 {"at":"2026-12-26T21:33:43.462+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:199ao33","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2026-12-26T21:08:22.000+09:00"}
 {"at":"2026-12-26T21:33:43.462+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:y74u4w","level":3,"kind":"気象警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T21:32:45.000+09:00"}
 {"at":"2026-12-26T21:33:53.416+09:00","mode":"dry","event":"would-post","post":"hw-42ca687b0c","title":"【気象警報】福井県　高波","level":3,"type":"single","items":["jma:1okkhuc"],"areas":["warn|福井県"],"issued":"2026-12-26T21:06:34.000+09:00","why":"onset","delayMin":27}
+{"at":"2026-12-26T21:43:44.886+09:00","mode":"dry","event":"skip","why":"followup","item":"jma:tvrxn6","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2026-12-26T21:41:14.000+09:00"}
