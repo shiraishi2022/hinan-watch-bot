@@ -269,3 +269,4 @@
 {"at":"2026-12-26T17:04:03.842+09:00","mode":"live","event":"skip","why":"followup","item":"jma:10w23qg","level":3,"kind":"気象特別警報・警報・注意報","area":"宮古島地方","issued":"2026-12-26T16:58:49.000+09:00"}
 {"at":"2026-12-26T17:04:03.843+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1jecdk0","level":3,"kind":"気象警報・注意報","area":"沖縄本島地方","issued":"2026-12-26T16:58:49.000+09:00"}
 {"at":"2026-12-26T17:28:57.210+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1gkg5h1","level":3,"kind":"気象特別警報・警報・注意報","area":"石川県","issued":"2026-12-26T17:27:20.000+09:00"}
+{"at":"2026-12-26T18:08:40.217+09:00","mode":"live","event":"skip","why":"followup","item":"jma:fs9ifo","level":3,"kind":"気象警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T18:07:41.000+09:00"}
