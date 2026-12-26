@@ -247,3 +247,4 @@
 {"at":"2026-12-26T15:14:04.461+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1t6beyj","level":3,"kind":"気象警報・注意報","area":"沖縄本島地方","issued":"2026-12-26T15:07:52.000+09:00"}
 {"at":"2026-12-26T15:14:04.462+09:00","mode":"live","event":"skip","why":"followup","item":"jma:3p5i6s","level":3,"kind":"気象警報・注意報","area":"広島県","issued":"2026-12-26T15:08:22.000+09:00"}
 {"at":"2026-12-26T15:18:45.871+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1j8vr4g","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T15:16:23.000+09:00"}
+{"at":"2026-12-26T15:33:51.003+09:00","mode":"live","event":"skip","why":"followup","item":"jma:6u3j1u","level":3,"kind":"気象特別警報・警報・注意報","area":"網走・北見・紋別地方","issued":"2026-12-26T15:28:39.000+09:00"}
