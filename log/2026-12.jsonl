@@ -501,3 +501,4 @@
 {"at":"2026-12-27T11:28:42.120+09:00","mode":"live","event":"skip","why":"followup","item":"jma:hyics0","level":3,"kind":"気象特別警報・警報・注意報","area":"福井県","issued":"2026-12-27T11:25:39.000+09:00"}
 {"at":"2026-12-27T12:34:00.469+09:00","mode":"live","event":"profile","what":"text","version":"en-1"}
 {"at":"2026-12-27T13:18:42.796+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1d83goj","level":3,"kind":"気象警報・注意報","area":"岐阜県","issued":"2026-12-27T13:14:56.000+09:00"}
+{"at":"2026-12-27T13:28:57.138+09:00","mode":"live","event":"posted","post":"hw-3abecc22c3","title":"Australia: Update – Heat","level":4,"type":"overseas-country","areas":["AU|heat"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5mrzh3f5j2f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5mrzh3f5j2f"}
