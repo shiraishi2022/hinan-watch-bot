@@ -9,6 +9,7 @@
 //   POST_ENABLED          'true' のときだけ実際に投稿する。それ以外は試運転（画像と説明文を作るだけ）
 //   IG_EXPECTED_USERNAME  投稿先のアカウント名（既定 hinan.watch）。鍵が別のアカウントのものなら投稿しない
 //   IG_API                鍵の種類（facebook / instagram）。省略すると鍵の先頭の文字で見分ける
+//   OVERSEAS              'false' なら海外の分は投稿しない（既定は投稿する。Bluesky のときだけ）。OVERSEAS_MAX_PER_DAY で24時間の上限（既定60）
 //   MIN_LEVEL / EXCLUDE_CATS / MAX_PER_DAY / MAX_PER_RUN / MAX_AGE_MIN   投稿の絞り方（省略すると既定値）
 //   DATA_DIR / OUT_DIR    状態・記録の置き場所（既定 data）、画像の書き出し先（既定 out）
 //   RECORD                'true' なら、検証用の記録（発表の控え・実行ごとの記録・1時間ごとの状態）も残す（src/record.mjs）
@@ -20,6 +21,9 @@ import { writeFile, appendFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { decide, current, plan, commit, reject, DEFAULTS } from './decide.mjs';
 import { compose, when } from './compose.mjs';
+import { composeEn, composeOverseas } from './compose-en.mjs';
+import { loadOverseas, decideOverseas, commitOverseas, emptyOv, OV } from './overseas.mjs';
+import { PROFILE, PROFILE_VERSION } from './profile.mjs';
 import { loadFeeds, loadQuakes, verify, parseTsunami } from './jma.mjs';
 import { client, postImage, IgError } from './instagram.mjs';
 import { client as bsky } from './bluesky.mjs';
@@ -41,7 +45,7 @@ function readCfg(env) {
 }
 const targetOf = env => { const t = String(env.POST_TO || 'bluesky').toLowerCase(); if (t !== 'bluesky' && t !== 'instagram') throw new Error('POST_TO は bluesky か instagram にしてください'); return t; };
 const core = st => { const { lastRunAt, ...rest } = st; return JSON.stringify(rest); };
-const titleOf = j => j.caption.split('\n')[0];
+const titleOf = j => j.title || j.caption.split('\n')[0];
 const areaOfKey = k => k === 'tsunami' ? '津波' : k.split('|').pop();
 
 /**
@@ -152,11 +156,11 @@ async function runOnce(io, env, ctx) {
     }
     const p = plan(ok, state, { now, cfg, quotaLeft });
     for (const h of p.held) rep.held.push({ id: h.cands.map(c => c.item.id).join(','), why: '投稿数の上限のため、次の実行に回します' });
-    let jobs = p.posts.map(post => ({ post, ...compose(post, extra.get(post.cands[0].key)) }));
+    let jobs = p.posts.map(post => ({ post, ...(bs ? composeEn : compose)(post, extra.get(post.cands[0].key)) }));   // Bluesky は英語
 
     if (live && jobs.length) {   // 二重投稿の防止：最近の投稿の説明文に同じ番号があれば、投稿済みとして扱う
       let caps = []; const keep = [];
-      try { caps = await ig.recent(me.id, 30); } catch (e) { if (e.auth) throw e; rep.warnings.push('最近の投稿を確かめられませんでした（' + e.message + '）。'); }
+      try { caps = await ig.recent(me.id, 60); } catch (e) { if (e.auth) throw e; rep.warnings.push('最近の投稿を確かめられませんでした（' + e.message + '）。'); }
       for (const j of jobs) {
         if (caps.some(c => c.includes(j.id))) { for (const c of j.post.cands) commit(state, c, now, { dup: true }); rep.skipped.push({ id: j.id, why: 'already' }); await log({ event: 'skip', why: 'already', post: j.id }); }
         else keep.push(j);
@@ -196,7 +200,7 @@ async function runOnce(io, env, ctx) {
         continue;
       }
       try {
-        const r = bs ? await ig.post(me.id, { text: j.short, file: j.file, alt: j.shortAlt }) : await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
+        const r = bs ? await ig.post(me.id, { text: j.short, file: j.file, alt: j.shortAlt, lang: 'en' }) : await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
         for (const c of j.post.cands) commit(state, c, now, { media: r.media });
         state.posts.push(io.now());
         await saveState(dataDir, mode, state);   // 1件ごとに保存（途中で止まっても二重に投稿しないように）
@@ -213,6 +217,43 @@ async function runOnce(io, env, ctx) {
     else if (e instanceof IgError && e.limited) rep.errors.push(site + ' 側の回数の上限に達しました。次の実行でもう一度試します。（' + e.message + '）');
     else if (e instanceof IgError && e.network) rep.errors.push(e.message + '　次の実行でもう一度試します。');
     else rep.fatal = e.message || String(e);
+  }
+
+  // 6b. Bluesky だけ：プロフィールを英語にする（内容を変えたときに1回だけ。あとから手で直したものは上書きしない）
+  if (bs && live && !rep.fatal && state.profileV !== PROFILE_VERSION) {
+    try {
+      if (!ig) { ig = bsky(io, env.BSKY_HANDLE, env.BSKY_APP_PASSWORD, { service: env.BSKY_SERVICE }); me = await ig.login(); }
+      if (await ig.setProfile(me.id, PROFILE)) await log({ event: 'profile', what: 'text', version: PROFILE_VERSION });
+      state.profileV = PROFILE_VERSION;
+    } catch (e) { rep.warnings.push('プロフィールを書き換えられませんでした（' + e.message + '）。次の実行でもう一度試します。'); if (!me) ig = null; }
+  }
+
+  // 6c. Bluesky だけ：海外の警報級以上。国内の投稿が済んでから行い、失敗しても国内の投稿には影響させない
+  if (bs && env.OVERSEAS !== 'false' && !rep.fatal) {
+    try {
+      const read = await loadOverseas(io, dataDir), t = io.now(), perDay = Math.min(150, Math.max(1, +env.OVERSEAS_MAX_PER_DAY || OV.maxPerDay)), d = decideOverseas(read, state.ov || emptyOv(), { now: t, minLevel: cfg.minLevel, perDay });
+      state.ov = d.ov; rep.overseas = { read: read.ok, items: read.items.filter(i => i.sev >= cfg.minLevel).length, waiting: d.waiting };
+      for (const e of read.errors) rep.warnings.push('海外の配信が読めませんでした（' + e + '）');
+      for (const p of d.held) rep.held.push({ id: p.items[0].key, why: '海外：投稿数の上限のため、次の実行に回します' });
+      let jobs = d.posts.map(post => ({ post, ...composeOverseas(post, t) }));
+      if (jobs.length && live) {
+        if (!ig) { ig = bsky(io, env.BSKY_HANDLE, env.BSKY_APP_PASSWORD, { service: env.BSKY_SERVICE }); me = await ig.login(); }
+        const caps = await ig.recent(me.id, 60); jobs = jobs.filter(j => { if (!caps.some(c => c.includes(j.id))) return true; commitOverseas(state.ov, j.post, t); return false; });
+      }
+      if (jobs.length) {
+        const imgs = await io.render(jobs.map(j => ({ id: j.id, card: j.card })), path.join(outDir, 'cards'));
+        for (const j of jobs) {
+          const im = imgs.find(x => x.id === j.id), base = { post: j.id, title: j.title, level: j.post.level, type: 'overseas-' + j.post.type, areas: j.post.items.map(i => i.key) };
+          if (im.check && im.check.fontOk === false) { if (live) throw new Error('画像に使う文字の形を読み込めませんでした'); rep.warnings.push('画像に使う文字の形を読み込めませんでした（' + j.id + '）'); }
+          if (im.check && im.check.over && im.check.over.length) rep.warnings.push('画像の文字が枠からはみ出しています（' + j.id + '：' + im.check.over.join('・') + '）');
+          await writeFile(path.join(outDir, 'cards', j.id + '.txt'), j.short + '\n\n--- 画像の代替テキスト ---\n' + j.shortAlt + '\n');
+          if (live) {
+            const r = await ig.post(me.id, { text: j.short, file: im.file, alt: j.shortAlt, lang: 'en' });
+            commitOverseas(state.ov, j.post, t); await saveState(dataDir, mode, state); rep.posted.push({ ...base, media: r.media, permalink: r.permalink }); await log({ event: 'posted', ...base, media: r.media, permalink: r.permalink });
+          } else { commitOverseas(state.ov, j.post, t); rep.would.push({ ...base, image: im.file }); await log({ event: 'would-post', ...base }); }
+        }
+      }
+    } catch (e) { rep.errors.push('海外の分を投稿できませんでした：' + ((e && e.message) || e) + '　次の実行でもう一度試します。'); }
   }
 
   // 7. 保存（内容が変わったとき、または1時間に1回）
@@ -240,6 +281,7 @@ export function summary(rep, now) {
   sec('注意', rep.warnings, w => '- ' + w);
   sec('うまくいかなかったこと', rep.errors, w => '- ' + w);
   if (!rep.posted.length && !rep.would.length && !rep.fatal) L.push('', '新しく投稿するものはありませんでした。');
+  if (rep.overseas) L.push('', '海外：警報級以上 ' + rep.overseas.items + '件が発表中（読めた配信：' + rep.overseas.read.join('、') + '）' + (rep.overseas.waiting ? '。新しい ' + rep.overseas.waiting + '件は、次のまとめで投稿します' : ''));
   L.push('', '読んだもの：' + (rep.read.join('、') || 'なし'));
   if (rep.record) { const r = rep.record, b = r.bodies || {}; L.push('', '検証用の記録：発表の控え ' + r.archived + '件、電文本体 ' + (b.saved || 0) + '件（次に回したもの ' + (b.pending || 0) + '件）' + (r.snapshots.length ? '、状態 ' + r.snapshots.map(a => a.slice(5, 13).replace('T', ' ') + '時').join('・') : '') + (r.problems.length ? '（' + r.problems.join('、') + '）' : '')); }
   return L.join('\n') + '\n';

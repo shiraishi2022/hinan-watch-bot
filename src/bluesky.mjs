@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import { IgError as PostError } from './instagram.mjs';
 
-const POST = 'app.bsky.feed.post', PROFILE = 'app.bsky.actor.profile';
+const POST = 'app.bsky.feed.post', PROFILE = 'app.bsky.actor.profile', LINK = 'app.bsky.actor.link';
 export const MAX_TEXT = 300, MAX_IMAGE = 1000000;
 const seg = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 export const graphemes = s => [...seg.segment(String(s))].length;   // Bluesky の字数の数え方（見た目の1文字を1と数える）
@@ -64,12 +64,26 @@ export function client(io, handle, password, opts) {
       await xrpc('POST', 'com.atproto.repo.putRecord', { body: { repo: did, collection: PROFILE, rkey: 'self', record, swapRecord: cur ? cur.cid : null } });
       return true;
     },
+    // 表示名・紹介文・リンクの題名を書き換える（写真などほかの項目は変えない）。変えたら true
+    async setProfile(did, want) {
+      const rec = async (collection, rkey) => { try { return await xrpc('GET', 'com.atproto.repo.getRecord', { query: { repo: did, collection, rkey } }); } catch (e) { if (e.kind !== 'RecordNotFound') throw e; return null; } };
+      const put = (collection, rkey, record, cid) => xrpc('POST', 'com.atproto.repo.putRecord', { body: { repo: did, collection, rkey, record, swapRecord: cid } });
+      const cur = await rec(PROFILE, 'self'), v = (cur && cur.value) || {}, links = [];
+      for (const l of v.links || []) {
+        const rkey = String(l.uri).split('/').pop(), r = await rec(LINK, rkey); if (!r) continue; let cid = r.cid;
+        if (want.linkUrl.test(r.value.url || '') && r.value.title !== want.linkTitle) cid = (await put(LINK, rkey, { ...r.value, title: want.linkTitle }, r.cid)).cid;
+        links.push({ ...l, cid });
+      }
+      const record = { ...v, $type: PROFILE, displayName: want.displayName, description: want.description, ...(v.links ? { links } : {}) };
+      if (JSON.stringify(record) === JSON.stringify(v)) return false;
+      await put(PROFILE, 'self', record, cur ? cur.cid : null); return true;
+    },
     async post(did, job) {
       if (graphemes(job.text) > MAX_TEXT) throw new PostError('本文が' + MAX_TEXT + '文字を超えています');
       const bytes = job.bytes || await readFile(job.file);
       if (bytes.length > MAX_IMAGE) throw new PostError('画像が大きすぎます（' + bytes.length + 'バイト）');
       const up = await xrpc('POST', 'com.atproto.repo.uploadBlob', { bytes, type: 'image/jpeg' });
-      const record = { $type: POST, text: job.text, facets: facets(job.text), langs: ['ja'], createdAt: new Date(io.now()).toISOString(),
+      const record = { $type: POST, text: job.text, facets: facets(job.text), langs: [job.lang || 'ja'], createdAt: new Date(io.now()).toISOString(),
         embed: { $type: 'app.bsky.embed.images', images: [{ alt: job.alt, image: up.blob, aspectRatio: { width: 1080, height: 1350 } }] } };
       const r = await xrpc('POST', 'com.atproto.repo.createRecord', { body: { repo: did, collection: POST, record } });
       return { media: r.uri, permalink: 'https://bsky.app/profile/' + did + '/post/' + String(r.uri).split('/').pop() };

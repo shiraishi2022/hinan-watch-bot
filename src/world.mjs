@@ -1,4 +1,4 @@
-// 世界各国の公式の警報（WMO 荒天情報センター SWIC がまとめたもの）を、国×現象に整理して data/world.json に書く。サイト用で、投稿には使わない。
+// 世界各国の公式の警報（WMO 荒天情報センター SWIC がまとめたもの）を、国×現象に整理して data/world.json に書く。サイトと、Bluesky の海外の投稿（src/overseas.mjs）が使う。
 //
 // 使ってよい根拠（2026-12-27 に確認。https://severeweather.wmo.int/note.html）
 //   「The information is free for re-use by media or other websites.」条件：各国の気象機関などが発表したものだと示すこと。

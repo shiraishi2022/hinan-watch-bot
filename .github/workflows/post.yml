@@ -1,5 +1,5 @@
 # ひなんウォッチ 自動投稿
-# 5分ごとに気象庁の発表を確かめ、国内の危険度3以上の新しい情報を Bluesky に投稿する。
+# 5分ごとに気象庁の発表を確かめ、危険度3以上の新しい情報を Bluesky に英語で投稿する。海外（各国の公式の警報）の危険度3以上も投稿する。
 # （GitHub の定期実行は、混み合うと数分〜数十分遅れたり、とばされたりすることがある）
 name: 自動投稿
 
@@ -57,10 +57,12 @@ jobs:
           MAX_PER_DAY: ${{ vars.MAX_PER_DAY }}
           MAX_PER_RUN: ${{ vars.MAX_PER_RUN }}
           MAX_AGE_MIN: ${{ vars.MAX_AGE_MIN }}
+          OVERSEAS: ${{ vars.OVERSEAS }}                            # false にすると、海外の分は投稿しない
+          OVERSEAS_MAX_PER_DAY: ${{ vars.OVERSEAS_MAX_PER_DAY }}
           RECORD: ${{ vars.RECORD != 'false' }}                     # 検証用の記録（発表の控え・実行ごとの記録・1時間ごとの状態）。止めるときは Variables で RECORD を false に
         run: node src/main.mjs
 
-      - name: 海外の警報を中継する（サイト用。失敗しても投稿には影響しない）
+      - name: 海外の警報を中継する（サイトと、次の回の投稿に使う。失敗しても国内の投稿には影響しない）
         if: ${{ always() && !inputs.selftest }}
         continue-on-error: true
         timeout-minutes: 3

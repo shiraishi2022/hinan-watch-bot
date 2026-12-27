@@ -64,6 +64,10 @@ body{font-family:"Noto Sans JP Variable","Noto Sans JP","Noto Sans CJK JP",sans-
 .when{font-size:41px;font-weight:900;font-feature-settings:"palt";white-space:nowrap;flex:none}
 .issuer{font-size:27px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
+/* 英語：発表機関の名前が長いので、時刻の下に置いて省略しない */
+html[lang=en] .whenrow{flex-direction:column;gap:4px}
+html[lang=en] .issuer{white-space:normal;line-height:1.25;max-height:2.5em}
+
 /* 見本の印：架空の発表で作った画像には必ず重ねる（本物の発表と取り違えられないように） */
 .sample{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-24deg);font-size:150px;font-weight:900;white-space:nowrap;color:#fff;-webkit-text-stroke:14px #172033;paint-order:stroke fill;letter-spacing:.04em;z-index:5;pointer-events:none}
 .foot{position:absolute;left:0;top:1216px;width:1080px;height:134px;background:var(--ai);color:#fff;padding:19px 64px 0}
@@ -75,14 +79,14 @@ body{font-family:"Noto Sans JP Variable","Noto Sans JP","Noto Sans CJK JP",sans-
 <body>
 <div id="card">
   <div class="cloth">
-    <div class="strip"><span id="bell" style="display:contents"></span><b id="site"></b><span>気象庁の発表をもとに自動投稿</span></div>
+    <div class="strip"><span id="bell" style="display:contents"></span><b id="site"></b><span id="by">気象庁の発表をもとに自動投稿</span></div>
     <div class="headrow">
       <div class="crest" id="crest"></div>
       <div class="kindbox"><div class="kind" id="kind"></div><div class="kinden" id="kinden"></div></div>
       <div class="flag" id="flag" hidden>更新</div>
     </div>
     <div class="herobox"><div class="hero" id="hero"></div><div class="heroen" id="heroen"></div></div>
-    <div class="gauge"><span class="lab">危険度</span><span class="bars" id="bars"></span><span class="num" id="num"></span><span class="name" id="lvname"></span></div>
+    <div class="gauge"><span class="lab" id="scale">危険度</span><span class="bars" id="bars"></span><span class="num" id="num"></span><span class="name" id="lvname"></span></div>
   </div>
   <div class="paper" id="paper">
     <div class="chips" id="chips" hidden></div>
@@ -93,7 +97,7 @@ body{font-family:"Noto Sans JP Variable","Noto Sans JP","Noto Sans CJK JP",sans-
   </div>
   <div class="sample" id="sample" hidden>見本（架空）</div>
   <div class="foot">
-    <div class="where"><span>地図と一覧は</span><b id="url"></b></div>
+    <div class="where"><span id="maplab">地図と一覧は</span><b id="url"></b></div>
     <div class="note" id="note"></div>
   </div>
 </div>
@@ -109,6 +113,8 @@ const frame = () => new Promise(r => requestAnimationFrame(() => requestAnimatio
 
 async function render(m) {
   document.documentElement.style.setProperty('--c', m.color);
+  const L = m.label || { by: '気象庁の発表をもとに自動投稿', scale: '危険度', update: '更新', map: '地図と一覧は', more: 'ほか {n} 件（説明文に全部あります）', tail: '最新の情報は、気象庁や自治体の発表で確かめてください。', sample: '見本（架空）' }, en = m.lang === 'en';
+  document.documentElement.lang = en ? 'en' : 'ja'; $('by').textContent = L.by; $('scale').textContent = L.scale; $('flag').textContent = L.update; $('maplab').textContent = L.map;
   $('crest').replaceChildren(svg(m.glyph));
   $('bell').replaceChildren(svg(m.bell));
   const kind = put('kind', m.kind); kind.style.fontSize = '';
@@ -120,18 +126,18 @@ async function render(m) {
   $('bars').replaceChildren(...[1, 2, 3, 4, 5].map(n => { const i = document.createElement('i'); if (n <= m.level) i.className = 'on'; return i; }));
   const num = $('num'), of = document.createElement('small'); num.textContent = String(m.level); of.textContent = '/5'; num.appendChild(of);
   $('lvname').textContent = m.levelName;
-  put('chips', m.chips).classList.toggle('long', len(m.chips) > 17);
+  put('chips', m.chips).classList.toggle('long', len(m.chips) > (en ? 34 : 17));
   const facts = $('facts'); facts.replaceChildren(); facts.hidden = !(m.facts && m.facts.length);
   for (const f of m.facts || []) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = f[0]; dd.textContent = f[1]; facts.append(dt, dd); }
-  facts.classList.toggle('small', (m.facts || []).some(f => len(f[1]) > 20));
+  facts.classList.toggle('small', (m.facts || []).some(f => len(f[1]) > (en ? 40 : 20)));
   const rows = $('rows'); rows.replaceChildren(); rows.hidden = !(m.rows && m.rows.length);
   const total = (m.rows || []).length;
   rows.classList.toggle('two', total > 4);
   for (const r of m.rows || []) { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = r.k; s.textContent = r.v || ''; d.append(b, s); rows.appendChild(d); }
-  const text = put('text', m.text); text.className = 'text' + (m.facts || m.chips ? '' : len(m.text) <= 44 ? ' big' : len(m.text) <= 84 ? ' mid' : ''); text.style.webkitLineClamp = '';
+  const text = put('text', m.text); text.className = 'text' + (m.facts || m.chips ? '' : len(m.text) <= (en ? 80 : 44) ? ' big' : len(m.text) <= (en ? 160 : 84) ? ' mid' : ''); text.style.webkitLineClamp = '';
   put('when', m.when); put('issuer', m.issuer);
-  const smp = $('sample'); smp.hidden = !m.sample; smp.textContent = typeof m.sample === 'string' ? m.sample : '見本（架空）'; smp.style.fontSize = Math.min(150, Math.floor(900 / Math.max(1, len(smp.textContent)))) + 'px';
-  put('site', m.site); put('url', m.url); put('note', m.note + '最新の情報は、気象庁や自治体の発表で確かめてください。');
+  const smp = $('sample'); smp.hidden = !m.sample; smp.textContent = typeof m.sample === 'string' ? m.sample : L.sample; smp.style.fontSize = Math.min(150, Math.floor(900 / Math.max(1, len(smp.textContent)))) + 'px';
+  put('site', m.site); put('url', m.url); put('note', m.note + L.tail);
 
   await document.fonts.ready; await frame();
   // 種類の名前が長いときは、1行に収まるまで小さくする
@@ -148,7 +154,7 @@ async function render(m) {
     const more = document.createElement('div'); more.className = 'more';
     while (shown > 1 && rows.getBoundingClientRect().bottom > limit) {
       shown -= 1; while (rows.children.length > shown) rows.lastElementChild.remove();
-      more.textContent = 'ほか ' + (total - shown) + ' 件（説明文に全部あります）'; rows.appendChild(more);
+      more.textContent = L.more.replace('{n}', total - shown); rows.appendChild(more);
     }
   }
   if (!facts.hidden) {   // 項目の一覧：入りきらなければ文字を小さくし、それでもだめなら本文をやめて行数を切る
@@ -167,6 +173,7 @@ async function render(m) {
   const over = ['chips', 'facts', 'rows', 'text'].map($).filter(el => !el.hidden && el.getBoundingClientRect().bottom > limit + 21).map(el => el.id);
   if (hero.getBoundingClientRect().bottom > $('bars').getBoundingClientRect().top - 20 || hero.scrollWidth > maxW + 1) over.push('hero');
   // 文字の形（同梱のフォント）が、画像に出ている文字のぶん全部読み込めているか
+  try { await document.fonts.load('500 30px "Noto Sans JP Variable"', $('card').innerText); } catch (e) {}   // 同じ文字を持つ部品が複数あるので、確かめる前に全部読み込む（英語だけの画像で必要）
   const fontOk = document.fonts.check('500 30px "Noto Sans JP Variable"', $('card').innerText) && [...document.fonts].some(f => f.status === 'loaded') && ![...document.fonts].some(f => f.status === 'error');
   return { over, fontOk, heroSize: size, rowsShown: shown, rowsTotal: total, textClipped: !text.hidden && text.scrollHeight > text.clientHeight + 2, factsClipped: facts.dataset.clipped === '1' };
 }
