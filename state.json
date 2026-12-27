@@ -1239,6 +1239,12 @@
    "t": 1797515848000,
    "d": "followup"
   },
+  "jma:1yjrqx8": {
+   "t": 1798338089000,
+   "d": "posted",
+   "media": "at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5mkzkc4gl27",
+   "k": "1sxm6bf|1798338089000"
+  },
   "jma:1yk2i3y": {
    "t": 1798197352000,
    "d": "too-old",
@@ -2625,16 +2631,18 @@
    "level": 3,
    "max": 3,
    "sig": [
+    "snow",
     "wave"
    ],
-   "postedAt": 1798293465000,
-   "lastAt": 1798336681000
+   "postedAt": 1798338089000,
+   "lastAt": 1798338089000
   }
  },
  "posts": [
   1798289331326,
   1798302226921,
-  1798321732133
+  1798321732133,
+  1798338224436
  ],
  "longAt": {
   "eqvol": 1798302221451,
@@ -2643,5 +2651,5 @@
  },
  "eqStamp": 1798319474000,
  "quakeUntil": 1798320823713,
- "lastRunAt": 1798337020474
+ "lastRunAt": 1798338220194
 }
