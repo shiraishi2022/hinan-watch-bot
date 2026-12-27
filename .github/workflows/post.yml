@@ -60,11 +60,11 @@ jobs:
           RECORD: ${{ vars.RECORD != 'false' }}                     # 検証用の記録（発表の控え・実行ごとの記録・1時間ごとの状態）。止めるときは Variables で RECORD を false に
         run: node src/main.mjs
 
-      - name: 台湾・韓国の警報を中継する（サイト用。失敗しても投稿には影響しない）
+      - name: 海外の警報を中継する（サイト用。失敗しても投稿には影響しない）
         if: ${{ always() && !inputs.selftest }}
         continue-on-error: true
         timeout-minutes: 3
-        run: node src/asia.mjs
+        run: node src/asia.mjs; node src/world.mjs
 
       - name: 検証用の記録を archive ブランチに足す（月ごと。足せなかったら次の実行で控え直す）
         if: always()
