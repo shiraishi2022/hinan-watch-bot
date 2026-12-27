@@ -2,10 +2,10 @@
 import { createHash } from 'node:crypto';
 import { KIND, PREFN, SPRITE, SEVCOL } from './site-core.mjs';
 import { areaOf, phenomena } from './decide.mjs';
-import { country } from './overseas.mjs';
+import { country, flag, placeCountry } from './overseas.mjs';
 import { HAZARD } from './overseas-names.mjs';
 
-const SITE = 'Hinan Watch', URL_ = 'saigai.hinan.org', LEVEL = ['', 'Info', 'Advisory', 'Warning', 'Danger', 'Extreme'], SHORT = 300;
+const SITE = 'Hinan Watch', URL_ = 'saigai.hinan.org', LEVEL = ['', 'Info', 'Advisory', 'Warning', 'Danger', 'Extreme'], SHORT = 298;   // 先頭の国旗と空白の2文字ぶんを空けておく
 const SEG = new Intl.Segmenter('en', { granularity: 'grapheme' }), glen = s => [...SEG.segment(s)].length;
 const cut = (s, n) => { const a = [...s]; return a.length <= n ? s : a.slice(0, n - 1).join('') + '…'; };
 const fmt = (ms, tz) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return p.day + ' ' + p.month + ' ' + p.year + ', ' + p.hour + ':' + p.minute; };
@@ -73,22 +73,23 @@ export function composeEn(post, extra) {
     short = assemble(title + '\n' + scaleLine(level) + '\n' + when, room => { const s = [...fx, d.say].filter(Boolean).join('\n'); if (glen(s) <= room) return s; const g = fx.filter(x => !x.startsWith('Depth')).join('\n'); return cut(g || s, room); }, foot, ['Japan', d.tag, 'DisasterAlert']);
     alt = [title, ...fx, d.say.replace(/\.$/, ''), scaleLine(level), when + ', ' + src].filter(Boolean).join('. ') + '.';
   }
-  return { id, card, title, short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
+  return { id, card: { ...card, nation: flag('JP') }, title, short: flag('JP') + ' ' + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
 }
 
 /** 海外の投稿。post は decideOverseas() が返したもの */
 export function composeOverseas(post, now) {
   const level = post.level, id = hid('ov|' + post.items.map(i => i.key + ':' + i.sev).sort().join('|') + '|' + Math.floor(now / 108e5)), as = 'As of ' + whenUtc(now), i0 = post.items[0], glyph = h => HAZARD[h][1];
   const orgs = uniq(post.items.map(i => i.org)), via = post.items.some(i => i.via), srcOf = room => 'Source: ' + (orgs.length === 1 && glen(orgs[0]) <= room ? orgs[0] : orgs.length === 1 ? 'national authority' : 'national authorities') + (via ? ' via WMO' : '') + '. Automated; follow local authorities.';
-  let card, title, short, alt;
+  let card, title, short, alt, nation = '';
   if (post.type === 'quake') {
+    nation = flag(placeCountry(i0.place));
     const when = 'Occurred ' + whenUtc(i0.time), facts = [['Location', i0.place], i0.depth != null && ['Depth', 'About ' + i0.depth + ' km']].filter(Boolean), say = i0.tsunami ? 'If you are near the coast, check official tsunami information now.' : '';
     title = (i0.up ? 'Update – ' : '') + i0.label + ' – ' + i0.place;
     card = { ...common(id, level, 'eq'), kind: 'Earthquake', hero: i0.label.replace(' earthquake', ''), facts, text: say, when, issuer: i0.org, update: i0.up };
     short = assemble(title + '\n' + scaleLine(level) + '\n' + when, room => glen(say) <= room ? say : '', srcOf(40), ['Earthquake', 'DisasterAlert']);
     alt = [title, facts[1] && facts[1].join(': '), say.replace(/\.$/, ''), scaleLine(level), when + ', ' + i0.org].filter(Boolean).join('. ') + '.';
   } else if (post.type === 'country') {
-    const nm = country(i0.c), by = new Map(); for (const i of post.items) by.set(i.label, uniq([...(by.get(i.label) || []), ...i.areas])); const labels = [...by.keys()], up = post.items.every(i => i.up);
+    nation = flag(i0.c); const nm = country(i0.c), by = new Map(); for (const i of post.items) by.set(i.label, uniq([...(by.get(i.label) || []), ...i.areas])); const labels = [...by.keys()], up = post.items.every(i => i.up);
     title = nm + ': ' + (up ? 'Update – ' : '') + (listFit(labels, 90) || cut(labels[0], 110));
     const facts = [...by].map(([l, a]) => [l, a]), full = facts.map(([l, a]) => (facts.length > 1 ? l + ': ' : 'Areas: ') + a.join('; ')).filter((s, k) => facts[k][1].length);
     card = { ...common(id, level, glyph(i0.h)), kind: labels.length === 1 && [...labels[0]].length < 40 ? labels[0] : labels.length === 1 ? 'Official warning' : labels.length + ' hazards', hero: nm, when: as, issuer: orgs.join(', ') + (via ? ' (via WMO)' : ''), update: up,
@@ -99,10 +100,10 @@ export function composeOverseas(post, now) {
     const by = new Map(); for (const i of post.items) { const o = by.get(i.c) || { l: new Map(), org: i.org }; by.set(i.c, o); o.l.set(i.label, uniq([...(o.l.get(i.label) || []), ...(i.c === 'US' ? i.areas : [])])); }
     const cs = [...by].sort((a, b) => b[1].l.size - a[1].l.size || country(a[0]).localeCompare(country(b[0]))), ln = ([c, o]) => [country(c), [...o.l].map(([l, a]) => l + (a.length ? ' (' + a.join(', ') + ')' : ''))], n = cs.length;
     title = 'New warnings in ' + n + ' countries/regions';
-    card = { ...common(id, level, 'warn'), kind: 'New warnings', hero: String(n), heroSub: 'countries and regions', rows: cs.map(ln).map(([k, v]) => ({ k, v: cap(v.map(x => k === 'Canada' ? x : x.replace(/ warning\b/i, '').split(' / ')[0].toLowerCase().replace(/\([^)]*\)/g, '').trim()).join(', ')) })), when: as, issuer: 'National authorities' + (via ? ' (via WMO)' : '') };
-    const brief = cs.map(([c, o]) => country(c) + ': ' + [...o.l.keys()].map(l => c === 'CA' ? l : l.replace(/ warning$/i, '').split(' / ')[0].toLowerCase()).join(', '));
-    short = assemble(title + '\n' + scaleLine(level) + '\n' + as, room => (glen(brief.join('\n')) <= room ? brief.join('\n') : listFit(cs.map(([c, o]) => country(c) + ' (' + (c === 'CA' ? 'alert' : [...o.l.keys()][0].replace(/ warning$/i, '').split(' / ')[0].toLowerCase()) + ([...o.l.keys()].length > 1 ? ' etc.' : '') + ')'), room)), srcOf(0), ['DisasterAlert']);
+    card = { ...common(id, level, 'warn'), kind: 'New warnings', hero: String(n), heroSub: 'countries and regions', rows: cs.map(x => [...ln(x), flag(x[0])]).map(([k, v, f]) => ({ k, f, v: cap(v.map(x => k === 'Canada' ? x : x.replace(/ warning\b/i, '').split(' / ')[0].toLowerCase().replace(/\([^)]*\)/g, '').trim()).join(', ')) })), when: as, issuer: 'National authorities' + (via ? ' (via WMO)' : '') };
+    const brief = cs.map(([c, o]) => flag(c) + ' ' + country(c) + ': ' + [...o.l.keys()].map(l => c === 'CA' ? l : l.replace(/ warning$/i, '').split(' / ')[0].toLowerCase()).join(', '));
+    short = assemble(title + '\n' + scaleLine(level) + '\n' + as, room => (glen(brief.join('\n')) <= room ? brief.join('\n') : listFit(cs.map(([c, o]) => flag(c) + ' ' + country(c) + ' (' + (c === 'CA' ? 'alert' : [...o.l.keys()][0].replace(/ warning$/i, '').split(' / ')[0].toLowerCase()) + ([...o.l.keys()].length > 1 ? ' etc.' : '') + ')'), room)), srcOf(0), ['DisasterAlert']);
     alt = title + '. ' + cs.map(x => { const [k, v] = ln(x); return k + ': ' + v.join(', ') + ' [' + x[1].org + ']'; }).join('; ') + '. ' + scaleLine(level) + '. ' + as + (via ? '. Collected via the WMO Severe Weather Information Centre' : '') + '.';
   }
-  return { id, card, title, short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
+  return { id, card: { ...card, nation }, title, short: (nation ? nation + ' ' : '') + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
 }

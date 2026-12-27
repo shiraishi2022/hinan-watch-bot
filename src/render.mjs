@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const FONT_DIR = path.dirname(require.resolve('@fontsource-variable/noto-sans-jp/package.json'));
+const EMOJI_DIR = path.dirname(require.resolve('@fontsource/noto-color-emoji/package.json'));   // 国旗
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2' };
 
 // card.html と文字の形（フォント）だけを配る、この実行の間だけの小さなサーバー（外からはつながらない 127.0.0.1）
@@ -20,6 +21,7 @@ function serve() {
       let file;
       if (u === '/' || u === '/card.html') file = path.join(HERE, 'card.html');
       else if (u.startsWith('/font/')) { file = path.normalize(path.join(FONT_DIR, u.slice(6))); if (!file.startsWith(FONT_DIR + path.sep)) throw new Error('bad path'); }
+      else if (u.startsWith('/emoji/')) { file = path.normalize(path.join(EMOJI_DIR, u.slice(7))); if (!file.startsWith(EMOJI_DIR + path.sep)) throw new Error('bad path'); }
       else throw new Error('not found');
       const body = await readFile(file);
       res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);

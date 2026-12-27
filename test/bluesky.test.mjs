@@ -39,7 +39,7 @@ async function world() {
 test('Bluesky：1件投稿し、同じものは二度投稿しない。鍵は記録に残さない', async () => {
   const t = await world(); await run(t.io, t.env); assert.equal(t.b.posts.length, 0, 'はじめはプロフィールだけ');
   let r = await t.next(); assert.equal(r.mode, 'live'); assert.equal(r.posted.length, 1, JSON.stringify(r)); assert.equal(r.warnings.length, 0);
-  const p = t.b.posts[0]; assert.match(p.text, /^Japan: Weather warning – Ishikawa\n/); assert.match(p.text, /high waves/); assert.match(p.text, /20 Dec 2026, 09:10 JST/); assert.match(p.text, /our own scale/); assert.match(p.text, /Automated/); assert.deepEqual(p.langs, ['en']); assert.ok(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(p.text + p.embed.images[0].alt), '日本語が残っていない'); assert.ok(graphemes(p.text) <= 300);
+  const p = t.b.posts[0]; assert.match(p.text, /^🇯🇵 Japan: Weather warning – Ishikawa\n/); assert.match(p.text, /high waves/); assert.match(p.text, /20 Dec 2026, 09:10 JST/); assert.match(p.text, /our own scale/); assert.match(p.text, /Automated/); assert.deepEqual(p.langs, ['en']); assert.ok(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(p.text + p.embed.images[0].alt), '日本語が残っていない'); assert.ok(graphemes(p.text) <= 300);
   assert.ok(p.embed.images[0].alt.endsWith(r.posted[0].post)); assert.equal(t.w.pushed.length, 0, '画像の置き場は使わない');
   assert.equal(r.posted[0].permalink, 'https://bsky.app/profile/' + DID + '/post/3kabc');
   assert.deepEqual(t.b.profile.labels.values, [{ val: 'bot' }]); assert.equal(t.b.profile.description, PROFILE.description); assert.equal(t.b.profile.displayName, 'Hinan Watch'); assert.ok(graphemes(PROFILE.description) <= 256); assert.equal(t.b.swap, 'c1');
@@ -99,6 +99,6 @@ test('海外：通しで動かす。はじめは覚えるだけ、新しい警�
   const put = items => fs.writeFile(path.join(t.env.DATA_DIR, 'world.json'), JSON.stringify({ at: t.w.now, upd: t.w.now, cover: { NO: ['Norwegian Meteorological Institute'] }, items }));
   const wind = { c: 'NO', h: 'wind', s: 4, ev: ['x'], a: 'Voss', t: 1, e: 0 }, snow = { ...wind, h: 'snow' };
   await put([wind]); let r = await run(t.io, t.env); assert.equal(t.b.posts.length, 0); assert.deepEqual(r.overseas.read, ['swic']);
-  t.w.now = ms(D + '09:15'); await put([wind, snow]); r = await t.next('09:15'); assert.equal(r.errors.length, 0, JSON.stringify(r.errors)); assert.equal(t.b.posts.length, 2); assert.match(t.b.posts[1].text, /^Japan/); assert.match(t.b.posts[0].text, /^Norway: Snow \/ winter storm\nLevel 4\/5/);
+  t.w.now = ms(D + '09:15'); await put([wind, snow]); r = await t.next('09:15'); assert.equal(r.errors.length, 0, JSON.stringify(r.errors)); assert.equal(t.b.posts.length, 2); assert.match(t.b.posts[1].text, /^🇯🇵 Japan/); assert.match(t.b.posts[0].text, /^🇳🇴 Norway: Snow \/ winter storm\nLevel 4\/5/);
   t.w.now = ms(D + '09:20'); await put([wind, snow]); r = await t.next('09:20'); assert.equal(t.b.posts.length, 2); assert.equal(r.posted.length, 0);
 });

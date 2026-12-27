@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>ひなんウォッチ 投稿用の画像</title>
 <link rel="stylesheet" href="/font/index.css">
+<link rel="stylesheet" href="/emoji/400.css">
 <style>
 /* 投稿用の画像（1080×1350、縦長 4:5）。
    上が「布」（危険度の色）で、火消しの半纏の背紋のように種別の一字を白く抜く。中が紙（本文と発表時刻）、下が藍。
@@ -64,6 +65,11 @@ body{font-family:"Noto Sans JP Variable","Noto Sans JP","Noto Sans CJK JP",sans-
 .when{font-size:41px;font-weight:900;font-feature-settings:"palt";white-space:nowrap;flex:none}
 .issuer{font-size:27px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
+/* 国旗（Noto Color Emoji） */
+.nation,.rows b i{font-family:"Noto Color Emoji";font-style:normal;font-weight:400}
+.nation{flex:none;font-size:112px;line-height:1}
+.rows b i{margin-right:.35em}
+
 /* 英語：発表機関の名前が長いので、時刻の下に置いて省略しない */
 html[lang=en] .whenrow{flex-direction:column;gap:4px}
 html[lang=en] .issuer{white-space:normal;line-height:1.25;max-height:2.5em}
@@ -84,6 +90,7 @@ html[lang=en] .issuer{white-space:normal;line-height:1.25;max-height:2.5em}
       <div class="crest" id="crest"></div>
       <div class="kindbox"><div class="kind" id="kind"></div><div class="kinden" id="kinden"></div></div>
       <div class="flag" id="flag" hidden>更新</div>
+      <div class="nation" id="nation" hidden></div>
     </div>
     <div class="herobox"><div class="hero" id="hero"></div><div class="heroen" id="heroen"></div></div>
     <div class="gauge"><span class="lab" id="scale">危険度</span><span class="bars" id="bars"></span><span class="num" id="num"></span><span class="name" id="lvname"></span></div>
@@ -118,7 +125,7 @@ async function render(m) {
   $('crest').replaceChildren(svg(m.glyph));
   $('bell').replaceChildren(svg(m.bell));
   const kind = put('kind', m.kind); kind.style.fontSize = '';
-  put('kinden', m.kindEn);
+  put('kinden', m.kindEn); put('nation', m.nation);
   $('flag').hidden = !m.update;
   const hero = $('hero'); hero.textContent = m.hero || ''; hero.className = 'hero'; hero.style.fontSize = '';
   if (m.heroSub) { const s = document.createElement('small'); s.textContent = m.heroSub; hero.appendChild(s); }
@@ -133,13 +140,15 @@ async function render(m) {
   const rows = $('rows'); rows.replaceChildren(); rows.hidden = !(m.rows && m.rows.length);
   const total = (m.rows || []).length;
   rows.classList.toggle('two', total > 4);
-  for (const r of m.rows || []) { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = r.k; s.textContent = r.v || ''; d.append(b, s); rows.appendChild(d); }
+  for (const r of m.rows || []) { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = r.k; if (r.f) { const i = document.createElement('i'); i.textContent = r.f; b.prepend(i); } s.textContent = r.v || ''; d.append(b, s); rows.appendChild(d); }
   const text = put('text', m.text); text.className = 'text' + (m.facts || m.chips ? '' : len(m.text) <= (en ? 80 : 44) ? ' big' : len(m.text) <= (en ? 160 : 84) ? ' mid' : ''); text.style.webkitLineClamp = '';
   put('when', m.when); put('issuer', m.issuer);
   const smp = $('sample'); smp.hidden = !m.sample; smp.textContent = typeof m.sample === 'string' ? m.sample : L.sample; smp.style.fontSize = Math.min(150, Math.floor(900 / Math.max(1, len(smp.textContent)))) + 'px';
   put('site', m.site); put('url', m.url); put('note', m.note + L.tail);
 
   await document.fonts.ready; await frame();
+  const flags = [m.nation, ...(m.rows || []).map(r => r.f)].filter(Boolean).join('');
+  if (flags) { try { await document.fonts.load('100px "Noto Color Emoji"', flags); } catch (e) {} await frame(); }
   // 種類の名前が長いときは、1行に収まるまで小さくする
   let ks = 60; while (ks > 34 && kind.scrollWidth > kind.parentElement.clientWidth) { ks -= 2; kind.style.fontSize = ks + 'px'; }
   // 見出しの大きな文字：1行に収まる最大の大きさにし、それでも入らなければ折り返す

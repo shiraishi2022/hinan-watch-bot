@@ -19,6 +19,11 @@ export const NWS = 'https://api.weather.gov/alerts/active?status=actual', HANS =
 export const OV = { staleMin: 45, digestMin: 30, endHours: 3, quakeHours: 6, maxPerRun: 3, maxPerDay: 60 };
 const DN = new Intl.DisplayNames(['en'], { type: 'region' }), NAME = { HK: 'Hong Kong', MO: 'Macao', PS: 'Palestine', CD: 'DR Congo', CG: 'Republic of the Congo', CI: 'Ivory Coast', CZ: 'Czech Republic', TR: 'Turkey', MM: 'Myanmar' };
 export const country = c => NAME[c] || DN.of(c) || c;
+/** 国旗の絵文字（国・地域のコード2文字から作る） */
+export const flag = c => (/^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map(x => 0x1F1E6 + x.charCodeAt(0) - 65)) : '');
+const BY = new Map(); for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b); try { const n = country(c); if (n && n !== c && !/^Unknown/.test(n) && !BY.has(n)) BY.set(n, c); } catch (e) {} }
+/** 地震の場所の最後の地名から国を決める（「…, Fiji」）。はっきりしないときは空にして、国旗を付けない */
+export const placeCountry = p => { const n = String(p).split(',').pop().trim(); return p.includes(',') ? Object.entries(REGION).some(([k, v]) => k.startsWith('US-') && v === n && n !== 'Georgia') || n === 'CA' ? 'US' : n === 'Georgia' ? '' : BY.get(n) || '' : ''; };
 const pick = (s, rows) => { for (const [re, k] of rows) if (re.test(s)) return k; return 'other'; };
 // 画像のフォントで確実に出せる文字（ラテン文字）だけの地名を使う。ほかの文字の地名は書かない
 const latin = s => /^[\p{Script=Latin}\p{M}\p{N}\p{P}\s°+]+$/u.test(s) && /\p{L}/u.test(s);

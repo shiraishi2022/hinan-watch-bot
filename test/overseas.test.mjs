@@ -1,7 +1,7 @@
 // 海外の投稿：判断・英文・通しの動きを確かめる（にせの通信。実際には何も投稿しない）
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseUs, parseWorld, parseKr, parseTw, parseUsgs, decideOverseas, commitOverseas, emptyOv, OV } from '../src/overseas.mjs';
+import { parseUs, parseWorld, parseKr, parseTw, parseUsgs, decideOverseas, commitOverseas, emptyOv, OV, flag, placeCountry } from '../src/overseas.mjs';
 import { composeOverseas } from '../src/compose-en.mjs';
 import { graphemes, client } from '../src/bluesky.mjs';
 import { PROFILE } from '../src/profile.mjs';
@@ -58,4 +58,8 @@ test('プロフィール：文とリンクの題名だけを変え、写真な�
   const c = client(io, 'a', 'abcd-efgh-ijkl-mnop'); await c.login(); assert.equal(await c.setProfile('d', PROFILE), true); const v = db['app.bsky.actor.profile/self'].value;
   assert.equal(v.displayName, 'Hinan Watch'); assert.equal(v.avatar, 'A'); assert.equal(v.pronouns, 'itself'); assert.equal(v.links[0].cid, db['app.bsky.actor.link/k'].cid); assert.equal(db['app.bsky.actor.link/k'].value.title, 'Hinan Watch');
   assert.equal(await c.setProfile('d', PROFILE), false); assert.equal(puts, 2);
+});
+test('国旗：国のコードから作る。地震は国がはっきりしたときだけ付ける', () => {
+  assert.equal(flag('CO'), '🇨🇴'); assert.equal(flag(''), '');
+  assert.deepEqual(['5 km N of X, Fiji', '9 km W of Y, Alaska', '3 km S of Z, CA', 'south of the Fiji Islands', '2 km E of Q, Georgia', '1 km N of R, Philippines'].map(placeCountry), ['FJ', 'US', 'US', '', '', 'PH']);
 });
