@@ -2576,7 +2576,7 @@
  },
  "eqStamp": 1798389419000,
  "quakeUntil": 1798390734097,
- "lastRunAt": 1798400321461,
+ "lastRunAt": 1798400621502,
  "profileV": "en-1",
  "ov": {
   "base": {
@@ -2591,192 +2591,192 @@
    "CN|cold": {
     "src": "swic",
     "max": 4,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "AU|heat": {
     "src": "swic",
     "max": 4,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CN|fog": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "RU|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "RU|cold": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "RU|snow": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "RU|other": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "RU|snowslide": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "ES|surge": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "TH|rain": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "HK|cold": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CO|fire": {
     "src": "swic",
     "max": 4,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CO|slide": {
     "src": "swic",
     "max": 4,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "HR|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "MX|cold": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "NO|snowslide": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CO|surge": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CO|other": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "GR|rain": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "GR|storm": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "KZ|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "GB|flood": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "SC|rain": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "IT|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "PY|storm": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "PA|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CR|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "PA|wave": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|volcano|311120": {
     "src": "hans",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NJ|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-OH|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-SC|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-FL|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-GA|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NC|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-CT|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-HI|High Surf Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-AL|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-WA|High Surf Warning": {
     "src": "nws",
@@ -2786,7 +2786,7 @@
    "US|US-HI|Red Flag Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-OR|High Surf Warning": {
     "src": "nws",
@@ -2796,197 +2796,197 @@
    "US|US-WA|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-WY|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-IN|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-MT|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "EE|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-MA|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-RI|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "AU|fire": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-VA|Winter Storm Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NY|Winter Storm Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "SA|rain": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-CA|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "KZ|cold": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "DZ|rain": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "SY|heat": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "SA|fog": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "DE|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "SA|wind": {
     "src": "swic",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-CO|Red Flag Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "CO|flash": {
     "src": "swic",
     "max": 4,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-RI|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-MA|Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-AK|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-OR|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-MD|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-CT|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NJ|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NY|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-ME|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NH|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-WV|Winter Storm Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "KR|Heavy Snow Warning": {
     "src": "kma",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-MA|Coastal Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-PA|Winter Storm Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-AK|Winter Storm Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-VA|High Wind Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NY|Coastal Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-NJ|Coastal Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    },
    "US|US-CT|Coastal Flood Warning": {
     "src": "nws",
     "max": 3,
-    "seen": 1798400322397
+    "seen": 1798400622364
    }
   },
   "digestAt": 1798400322397,
