@@ -54,7 +54,7 @@ export function parseHans(a) {
 export function parseUsgs(j, now) {
   if (!j || !Array.isArray(j.features)) throw new Error('世界の地震：形が変わりました');
   const by = new Map(j.features.map(f => ['usgs:' + f.id, f.properties || {}]));
-  return Core.parseUsgs(j).filter(q => now - q.time < OV.quakeHours * HOUR).map(q => { const p = by.get(q.id), place = String(p.place || '').trim(); return { key: q.id, src: 'usgs', c: '', h: 'eq', now: true, label: 'Magnitude ' + (+p.mag).toFixed(1) + ' earthquake', place, sev: q.sev, time: q.time, areas: [place], tsunami: !!p.tsunami, depth: ((q.parts[0] || [])[1]), org: 'US Geological Survey' }; });
+  return Core.parseUsgs(j).filter(q => now - q.time < OV.quakeHours * HOUR).map(q => { const p = by.get(q.id), place = String(p.place || '').trim(); return { key: q.id, src: 'usgs', c: '', h: 'eq', now: true, label: 'Magnitude ' + (+p.mag).toFixed(1) + ' earthquake', place, sev: q.sev, time: q.time, areas: [place], tsunami: !!p.tsunami, depth: ((q.parts[0] || [])[1]), ...(q.lat != null ? { ll: [q.lat, q.lon] } : {}), org: 'US Geological Survey' }; });
 }
 /* 韓国・台湾（data/asia.json） */
 export const parseKr = b => b.items.map(i => ({ key: 'KR|' + i.ev, src: 'kma', c: 'KR', h: pick(i.ev, KRH), label: i.ev, sev: /Critical|Severe|Grave|Extreme/i.test(i.ev) ? 4 : /Warning/i.test(i.ev) ? 3 : 2, time: i.since || b.issued, areas: i.areas.map(a => REGION[a]).filter(Boolean), org: 'Korea Meteorological Administration' }));
@@ -81,7 +81,7 @@ export function parseWorld(b, now) {
   const g = new Map();
   for (const i of b.items) {
     if (i.e && i.e <= now) continue; const ca = i.c === 'CA', h = HAZARD[i.h] ? i.h : 'other', label = ca ? i.ev[0] : h === 'other' ? 'Severe weather' : HAZARD[h][0], k = i.c + '|' + (ca ? label : h);
-    const o = g.get(k) || { key: k, src: 'swic', c: i.c, h, label, sev: 0, time: 0, areas: [], org: (b.cover[i.c] || [])[0] || country(i.c) + ' authorities', via: true }; g.set(k, o);
+    const o = g.get(k) || { key: k, src: 'swic', c: i.c, h, label, sev: 0, time: 0, areas: [], org: (b.cover[i.c] || [])[0] || country(i.c) + ' authorities', via: true, ...((b.cover[i.c] || []).length > 2 ? { ll: b.cover[i.c].slice(1, 3) } : {}) }; g.set(k, o);
     if (i.s > o.sev) { o.sev = i.s; o.areas = []; } if (i.s === o.sev) o.areas = tidy([...o.areas, ...String(i.a || '').split(/ \/ |;/)]); o.time = Math.max(o.time, i.t || 0);
   }
   return [...g.values()];

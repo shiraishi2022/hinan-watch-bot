@@ -11,11 +11,11 @@ const seg = new Intl.Segmenter('ja', { granularity: 'grapheme' });
 export const graphemes = s => [...seg.segment(String(s))].length;   // Bluesky の字数の数え方（見た目の1文字を1と数える）
 export const isAppPassword = s => /^[a-z0-9]{4}(-[a-z0-9]{4}){3}$/i.test(String(s || '').trim());
 
-/** 本文の中のアドレスとハッシュタグを、押せるようにするための目印（位置は UTF-8 のバイト数で数える） */
-export function facets(text) {
+/** 本文の中のアドレスとハッシュタグを、押せるようにするための目印（位置は UTF-8 のバイト数で数える）。link：本文のアドレスと同じサイトの中で、実際に開くページ（引数つき） */
+export function facets(text, link) {
   const out = [], at = i => Buffer.byteLength(text.slice(0, i), 'utf8');
-  const add = (i, s, f) => out.push({ index: { byteStart: at(i), byteEnd: at(i) + Buffer.byteLength(s, 'utf8') }, features: [f] });
-  for (const m of text.matchAll(/https:\/\/[A-Za-z0-9.\-/_%?=&]+/g)) add(m.index, m[0], { $type: 'app.bsky.richtext.facet#link', uri: m[0] });
+  const add = (i, s, f) => out.push({ index: { byteStart: at(i), byteEnd: at(i) + Buffer.byteLength(s, 'utf8') }, features: [f] }), to = u => link && new URL(link).origin === new URL(u).origin ? link : u;   // 別のサイトへは変えない（見た目と行き先が違うリンクにしない）
+  for (const m of text.matchAll(/https:\/\/[A-Za-z0-9.\-/_%?=&]+/g)) add(m.index, m[0], { $type: 'app.bsky.richtext.facet#link', uri: to(m[0]) });
   for (const m of text.matchAll(/(?<=^|\s)#([\p{L}\p{N}_]+)/gu)) add(m.index, m[0], { $type: 'app.bsky.richtext.facet#tag', tag: m[1] });
   return out.sort((a, b) => a.index.byteStart - b.index.byteStart);
 }
@@ -71,7 +71,8 @@ export function client(io, handle, password, opts) {
       const cur = await rec(PROFILE, 'self'), v = (cur && cur.value) || {}, links = [];
       for (const l of v.links || []) {
         const rkey = String(l.uri).split('/').pop(), r = await rec(LINK, rkey); if (!r) continue; let cid = r.cid;
-        if (want.linkUrl.test(r.value.url || '') && r.value.title !== want.linkTitle) cid = (await put(LINK, rkey, { ...r.value, title: want.linkTitle }, r.cid)).cid;
+        const url = want.linkTo || r.value.url;
+        if (want.linkUrl.test(r.value.url || '') && (r.value.title !== want.linkTitle || r.value.url !== url)) cid = (await put(LINK, rkey, { ...r.value, title: want.linkTitle, url }, r.cid)).cid;
         links.push({ ...l, cid });
       }
       const record = { ...v, $type: PROFILE, displayName: want.displayName, description: want.description, ...(v.links ? { links } : {}) };
@@ -83,7 +84,7 @@ export function client(io, handle, password, opts) {
       const bytes = job.bytes || await readFile(job.file);
       if (bytes.length > MAX_IMAGE) throw new PostError('画像が大きすぎます（' + bytes.length + 'バイト）');
       const up = await xrpc('POST', 'com.atproto.repo.uploadBlob', { bytes, type: 'image/jpeg' });
-      const record = { $type: POST, text: job.text, facets: facets(job.text), langs: [job.lang || 'ja'], createdAt: new Date(io.now()).toISOString(),
+      const record = { $type: POST, text: job.text, facets: facets(job.text, job.link), langs: [job.lang || 'ja'], createdAt: new Date(io.now()).toISOString(),
         embed: { $type: 'app.bsky.embed.images', images: [{ alt: job.alt, image: up.blob, aspectRatio: { width: 1080, height: 1350 } }] } };
       const r = await xrpc('POST', 'com.atproto.repo.createRecord', { body: { repo: did, collection: POST, record } });
       return { media: r.uri, permalink: 'https://bsky.app/profile/' + did + '/post/' + String(r.uri).split('/').pop() };

@@ -6,6 +6,14 @@ import { country, flag, placeCountry } from './overseas.mjs';
 import { HAZARD } from './overseas-names.mjs';
 
 const SITE = 'Hinan Watch', URL_ = 'saigai.hinan.org', LEVEL = ['', 'Info', 'Advisory', 'Warning', 'Danger', 'Extreme'], SHORT = 298;   // 先頭の国旗と空白の2文字ぶんを空けておく
+/** 投稿のリンクの行き先。見た目は https://saigai.hinan.org のまま、押すと世界（地球儀）の表示で開く。場所が分かるときは、そこが正面に来るようにする（サイトの ?view=world&at=緯度,経度） */
+export function siteLink(pts) {
+  const ps = (pts || []).filter(p => p && Number.isFinite(p[0]) && Number.isFinite(p[1])); if (!ps.length) return 'https://' + URL_ + '/?view=world';
+  const lon0 = ps[0][1], mid = ps.reduce((a, p) => [a[0] + p[0] / ps.length, a[1] + (((p[1] - lon0 + 540) % 360) - 180) / ps.length], [0, 0]), r = v => String(Math.round(v * 10) / 10 + 0);   // 経度は、日付変更線をまたいでも近い側で平均する
+  return 'https://' + URL_ + '/?view=world&at=' + r(mid[0]) + ',' + r((((lon0 + mid[1]) + 540) % 360) - 180);
+}
+const HOME_LL = { US: [39, -98], KR: [36.3, 127.9], TW: [23.7, 121] }, STATE_LL = { Alaska: [64, -152], Hawaii: [20.5, -157], Guam: [13.4, 144.8], 'Puerto Rico': [18.2, -66.4], 'American Samoa': [-14.3, -170.7] };
+const placeOf = i => i.ll || (i.c === 'US' && i.areas.length === 1 && STATE_LL[i.areas[0]]) || HOME_LL[i.c] || null;
 const SEG = new Intl.Segmenter('en', { granularity: 'grapheme' }), glen = s => [...SEG.segment(s)].length;
 const cut = (s, n) => { const a = [...s]; return a.length <= n ? s : a.slice(0, n - 1).join('') + '…'; };
 const fmt = (ms, tz) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return p.day + ' ' + p.month + ' ' + p.year + ', ' + p.hour + ':' + p.minute; };
@@ -73,7 +81,7 @@ export function composeEn(post, extra) {
     short = assemble(title + '\n' + scaleLine(level) + '\n' + when, room => { const s = [...fx, d.say].filter(Boolean).join('\n'); if (glen(s) <= room) return s; const g = fx.filter(x => !x.startsWith('Depth')).join('\n'); return cut(g || s, room); }, foot, ['Japan', d.tag, 'DisasterAlert']);
     alt = [title, ...fx, d.say.replace(/\.$/, ''), scaleLine(level), when + ', ' + src].filter(Boolean).join('. ') + '.';
   }
-  return { id, card: { ...card, nation: flag('JP') }, title, short: flag('JP') + ' ' + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
+  return { id, link: siteLink(post.cands.map(c => c.item.lat != null ? [c.item.lat, c.item.lon] : [36.5, 138])), card: { ...card, nation: flag('JP') }, title, short: flag('JP') + ' ' + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
 }
 
 /** 海外の投稿。post は decideOverseas() が返したもの */
@@ -105,5 +113,5 @@ export function composeOverseas(post, now) {
     short = assemble(title + '\n' + scaleLine(level) + '\n' + as, room => (glen(brief.join('\n')) <= room ? brief.join('\n') : listFit(cs.map(([c, o]) => flag(c) + ' ' + country(c) + ' (' + (c === 'CA' ? 'alert' : [...o.l.keys()][0].replace(/ warning$/i, '').split(' / ')[0].toLowerCase()) + ([...o.l.keys()].length > 1 ? ' etc.' : '') + ')'), room)), srcOf(0), ['DisasterAlert']);
     alt = title + '. ' + cs.map(x => { const [k, v] = ln(x); return k + ': ' + v.join(', ') + ' [' + x[1].org + ']'; }).join('; ') + '. ' + scaleLine(level) + '. ' + as + (via ? '. Collected via the WMO Severe Weather Information Centre' : '') + '.';
   }
-  return { id, card: { ...card, nation }, title, short: (nation ? nation + ' ' : '') + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
+  return { id, link: siteLink(new Set(post.items.map(i => i.c)).size === 1 || post.type === 'quake' ? post.items.map(placeOf) : []), card: { ...card, nation }, title, short: (nation ? nation + ' ' : '') + short, shortAlt: cut(alt, 1900) + ' Post ID: ' + id };
 }

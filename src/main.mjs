@@ -200,7 +200,7 @@ async function runOnce(io, env, ctx) {
         continue;
       }
       try {
-        const r = bs ? await ig.post(me.id, { text: j.short, file: j.file, alt: j.shortAlt, lang: 'en' }) : await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
+        const r = bs ? await ig.post(me.id, { text: j.short, file: j.file, alt: j.shortAlt, lang: 'en', link: j.link }) : await postImage(io, ig, me.id, { url: urls[j.id], caption: j.caption, alt: j.alt });
         for (const c of j.post.cands) commit(state, c, now, { media: r.media });
         state.posts.push(io.now());
         await saveState(dataDir, mode, state);   // 1件ごとに保存（途中で止まっても二重に投稿しないように）
@@ -248,7 +248,7 @@ async function runOnce(io, env, ctx) {
           if (im.check && im.check.over && im.check.over.length) rep.warnings.push('画像の文字が枠からはみ出しています（' + j.id + '：' + im.check.over.join('・') + '）');
           await writeFile(path.join(outDir, 'cards', j.id + '.txt'), j.short + '\n\n--- 画像の代替テキスト ---\n' + j.shortAlt + '\n');
           if (live) {
-            const r = await ig.post(me.id, { text: j.short, file: im.file, alt: j.shortAlt, lang: 'en' });
+            const r = await ig.post(me.id, { text: j.short, file: im.file, alt: j.shortAlt, lang: 'en', link: j.link });
             commitOverseas(state.ov, j.post, t); await saveState(dataDir, mode, state); rep.posted.push({ ...base, media: r.media, permalink: r.permalink }); await log({ event: 'posted', ...base, media: r.media, permalink: r.permalink });
           } else { commitOverseas(state.ov, j.post, t); rep.would.push({ ...base, image: im.file }); await log({ event: 'would-post', ...base }); }
         }
