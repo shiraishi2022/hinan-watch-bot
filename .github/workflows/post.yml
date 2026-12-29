@@ -65,8 +65,8 @@ jobs:
       - name: 海外の警報を中継する（サイトと、次の回の投稿に使う。失敗しても国内の投稿には影響しない）
         if: ${{ always() && !inputs.selftest }}
         continue-on-error: true
-        timeout-minutes: 3
-        run: node src/asia.mjs; node src/world.mjs
+        timeout-minutes: 4
+        run: node src/asia.mjs; node src/world.mjs; node src/us.mjs
 
       - name: 検証用の記録を archive ブランチに足す（月ごと。足せなかったら次の実行で控え直す）
         if: always()
@@ -81,6 +81,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: node src/kako.mjs; bash tools/archive-branch.sh
+
+      - name: 海外の警報の記録を足す（kako-world ブランチ。1時間に1回。失敗しても投稿には影響しない）
+        if: ${{ always() && !inputs.selftest && vars.KAKO_WORLD != 'false' }}      # 止めるときは Variables で KAKO_WORLD を false に
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node src/kako-world.mjs
 
       - name: 作った画像を残す（3日間）
         if: always()

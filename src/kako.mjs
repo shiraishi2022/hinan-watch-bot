@@ -249,20 +249,21 @@ async function saveRaw(adir, now, raw) {
 }
 
 /* ---- kako ブランチの読み書き（取り出さずに、要るファイルだけを読み書きする） ---- */
-export async function gitStore({ cwd = '.', branch = 'kako', remote = 'origin' } = {}) {
+export async function gitStore({ cwd = '.', branch = 'kako', remote = 'origin', create = false } = {}) {   // create：ブランチがなければ、空から作る
   const git = async (args, env) => (await exec('git', args, { cwd, env: { ...process.env, ...env }, maxBuffer: 1 << 28 })).stdout;
   const feed = (args, input) => new Promise((ok, no) => { const p = spawn('git', args, { cwd }); let o = '', e = ''; p.stdout.on('data', x => o += x); p.stderr.on('data', x => e += x); p.on('error', no); p.on('close', c => c ? no(new Error(e.trim() || 'git ' + args[0])) : ok(o.trim())); p.stdin.end(input); });
-  await git(['fetch', '--quiet', '--depth=1', '--filter=blob:none', remote, branch]); const parent = (await git(['rev-parse', 'FETCH_HEAD'])).trim();
+  const none = create && !(await git(['ls-remote', '--heads', remote, 'refs/heads/' + branch])).trim();
+  if (!none) await git(['fetch', '--quiet', '--depth=1', '--filter=blob:none', remote, branch]); const parent = none ? null : (await git(['rev-parse', 'FETCH_HEAD'])).trim();
   return {
     parent,
-    async read(p) { return (await git(['ls-tree', parent, '--', p])).trim() ? git(['show', parent + ':' + p]) : null; },
+    async read(p) { return parent && (await git(['ls-tree', parent, '--', p])).trim() ? git(['show', parent + ':' + p]) : null; },
     async commit(files, msg) {
       const dir = await mkdtemp(path.join(tmpdir(), 'kako-ix-')), env = { GIT_INDEX_FILE: path.join(dir, 'index') };
       try {
-        await git(['read-tree', parent], env);
+        await git(['read-tree', parent || '--empty'], env);
         for (const [p, s] of files) await git(['update-index', '--add', '--cacheinfo', '100644,' + await feed(['hash-object', '-w', '--stdin'], s) + ',' + p], env);
         const tree = (await git(['write-tree', '--missing-ok'], env)).trim();
-        const c = (await git(['-c', 'user.name=hinan-watch-bot', '-c', 'user.email=hinan-watch-bot@users.noreply.github.com', 'commit-tree', tree, '-p', parent, '-m', msg])).trim();
+        const c = (await git(['-c', 'user.name=hinan-watch-bot', '-c', 'user.email=hinan-watch-bot@users.noreply.github.com', 'commit-tree', tree, ...(parent ? ['-p', parent] : []), '-m', msg])).trim();
         await git(['push', '--quiet', remote, c + ':refs/heads/' + branch]); return c;   // ほかから先に書かれていたら失敗し、次の実行でやり直す
       } finally { await rm(dir, { recursive: true, force: true }); }
     }

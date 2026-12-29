@@ -100,6 +100,8 @@ Settings → Secrets and variables → Actions で設定します。
 | `src/world.mjs` / `src/adm1.mjs` / `src/adm1.json` | 世界各国の警報の中継と、地域名を州・県に結び付ける処理・名前の表（元は Natural Earth、公有） |
 | `src/record.mjs` / `src/site-rules.mjs` | 検証用の記録（下の「検証用の記録」）と、そこで使うサイトの状態の決め方（サイト本体から取り出したもの） |
 | `src/kako.mjs` | サイトの「過去の日時」の記録を1時間ごとに足す（下の「サイトの『過去の日時』の記録」） |
+| `src/us.mjs` | 米国の公式の警報を約10分ごとに控える（過去の記録のため。サイトの「いま」は NWS から直接読む） |
+| `src/kako-world.mjs` | 海外の警報の記録を1時間ごとに足す（下の「海外の警報の記録」） |
 | `.github/workflows/` | 定期実行の設定（5分ごとの投稿、週1回の鍵の点検） |
 
 ### 手元で確かめる
@@ -160,6 +162,16 @@ node tools/sync-site-core.mjs <index.html のパス または https://saigai.hin
 - 読めなかった電文は `pend` に残して6回まで読み直し、読めた時点でその時刻に差し込みます。遅れて届いた電文も、その時刻まで戻して足し直します。
 - 読んだ電文の本体（危険度2以下も含む）は、`archive-年-月` ブランチの `warn/日付/時分秒.tar.xz` に控えます。
 - 止めるとき：Settings → Secrets and variables → Actions の Variables で `KAKO` を `false` にします。
+
+### 海外の警報の記録（kako-world ブランチ）
+
+サイトで過去の日時を選んだときに出す、海外の公式の警報の記録です。2026年12月27日12時（日本時間）からあります。`src/kako-world.mjs` が1時間に1回、中継の履歴（`data` ブランチ）から、変わった分だけを日ごとのファイルに足します。
+
+- 残すのは、再利用が認められていることを確かめた配信だけです（WMO 荒天情報センター、カナダ、韓国 KMA、台湾 NCDR、米国 NWS・USGS）。条件は `src/kako-world.mjs` の先頭と、`kako-world` ブランチの README にあります。GDACS・WHO などは残しません。
+- 大きさは、米国を除いて1日およそ330KB（Git の圧縮後は約80KB）です（2026年12月27〜30日の実測）。
+- 中継が止まっていた時間は「記録なし」になります。「警報なし」とは区別します。
+- 止めるとき：Variables で `KAKO_WORLD` を `false` にします。
+- ある国の分をやめるとき：`src/kako-world.mjs` の `observe` で、その国のコードを除きます。
 
 ### 過去の電文（DMDATA.JP）
 
