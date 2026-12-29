@@ -97,6 +97,7 @@ Settings → Secrets and variables → Actions で設定します。
 | `src/compose.mjs` / `src/card.html` / `src/render.mjs` | 説明文と画像 |
 | `src/jma.mjs` / `src/bluesky.mjs` / `src/instagram.mjs` / `src/host.mjs` | 気象庁・Bluesky・Instagram・画像の置き場とのやりとり |
 | `src/token.mjs` | 鍵の点検と期限の延長 |
+| `src/world.mjs` / `src/adm1.mjs` / `src/adm1.json` | 世界各国の警報の中継と、地域名を州・県に結び付ける処理・名前の表（元は Natural Earth、公有） |
 | `src/record.mjs` / `src/site-rules.mjs` | 検証用の記録（下の「検証用の記録」）と、そこで使うサイトの状態の決め方（サイト本体から取り出したもの） |
 | `src/kako.mjs` | サイトの「過去の日時」の記録を1時間ごとに足す（下の「サイトの『過去の日時』の記録」） |
 | `.github/workflows/` | 定期実行の設定（5分ごとの投稿、週1回の鍵の点検） |

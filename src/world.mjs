@@ -3,10 +3,12 @@
 // 使ってよい根拠（2026-12-27 に確認。https://severeweather.wmo.int/note.html）
 //   「The information is free for re-use by media or other websites.」条件：各国の気象機関などが発表したものだと示すこと。
 //   robots.txt は /json/ を禁じていない（/v2/ などは禁止なので使わない）。
+// r と u（州・県ごとの色分け用）：r は、地域名から分かった州・県と、そこで最大の深刻度。u は、州・県を特定できない地域を含む警報の、最大の深刻度（無ければ0）。サイトは u の分だけ国全体を塗る。
 //   カナダ：環境・気候変動省の利用許諾（v2.1）が、警報は内容と意図を変えずに載せるよう求めているため、まとめずに1件ずつ原文のまま載せる。
 import path from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { resolve } from './adm1.mjs';
 
 const BASE = 'https://severeweather.wmo.int/json/'; export const ALL = BASE + 'wmo_all.json', SOURCES = BASE + 'sources.json';
 const UA = 'hinan-watch-bot (+https://saigai.hinan.org/)', EVERY = 9 * 60000, DAY = 864e5;
@@ -21,6 +23,8 @@ const HZ = [['tsunami', /tsunami|海啸/i], ['volcano', /volcan|ash ?fall/i], ['
 export const hazard = (ev, head) => { for (const s of [ev, head]) for (const [k, re] of HZ) if (re.test(s || '')) return k; return 'other'; };
 const utc = s => s ? Date.parse(String(s).replace(' ', 'T') + 'Z') || 0 : 0, clean = s => String(s || '').replace(/\s+/g, ' ').trim();
 
+/** 州・県への結び付けで思わぬ失敗があっても、中継は止めない（国全体の色のままになる） */
+const where = (c, a, id) => { try { return resolve(c, a, id); } catch (e) { return { c: [], rest: true }; } };
 export function build(all, now) {
   if (!all || !Array.isArray(all.items) || !utc(all.lastUpdated)) throw new Error('形が変わりました');
   const g = new Map(), out = []; let bad = 0;
@@ -29,9 +33,10 @@ export function build(all, now) {
     const c = cc(src); if (DIRECT.has(c)) continue;
     const sent = utc(i.sent), end = utc(i.expires), eff = utc(i.effective); if (end ? end <= now : now - sent > DAY) continue;   // 期限の記載がないものは、発表から24時間まで
     if (/\b(test|exercise|cancel(led|ation)?)\b/i.test(i.event + ' ' + i.headline)) continue;
-    const s = Math.max(1, Math.min(4, +i.s || 1)), ev = clean(i.event), head = clean(i.headline), area = clean(i.areaDesc), h = hazard(ev, head);
-    if (c === 'CA') { out.push({ id: 'CA:' + i.id, c, h, s, n: 1, ev: [head ? ev + ' — ' + head : ev], a: area, t: sent, e: end, src }); continue; }
-    const k = c + ':' + h, o = g.get(k) || { id: k, c, h, s: 0, n: 0, ev: [], a: [], t: 0, e: 0, src }; g.set(k, o);
+    const s = Math.max(1, Math.min(4, +i.s || 1)), ev = clean(i.event), head = clean(i.headline), area = clean(i.areaDesc), h = hazard(ev, head), q = where(c, area, i.id);
+    const mark = o => { for (const k of q.c) o.r[k] = Math.max(o.r[k] || 0, s); if (q.rest) o.u = Math.max(o.u, s); return o; };
+    if (c === 'CA') { out.push(mark({ id: 'CA:' + i.id, c, h, s, n: 1, ev: [head ? ev + ' — ' + head : ev], a: area, t: sent, e: end, src, r: {}, u: 0 })); continue; }
+    const k = c + ':' + h, o = g.get(k) || { id: k, c, h, s: 0, n: 0, ev: [], a: [], t: 0, e: 0, src, r: {}, u: 0 }; g.set(k, o); mark(o);
     o.n++; o.t = Math.max(o.t, Math.min(sent || eff, now)); o.e = Math.max(o.e, end); if (s > o.s) { o.s = s; o.a = []; o.ev = []; }   // 地域と原文は、いちばん重いものを優先
     if (s === o.s) { if (o.ev.length < 3 && !o.ev.includes(ev)) o.ev.push(ev.slice(0, 90)); if (o.a.length < 6 && area && !o.a.includes(area.slice(0, 70))) o.a.push(area.slice(0, 70)); }
   }
