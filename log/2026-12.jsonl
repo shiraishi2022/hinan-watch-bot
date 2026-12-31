@@ -634,3 +634,4 @@
 {"at":"2026-12-31T23:03:43.832+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1vc4587","level":3,"kind":"気象警報・注意報","area":"長崎県","issued":"2026-12-31T22:58:18.000+09:00"}
 {"at":"2026-12-31T23:03:43.832+09:00","mode":"live","event":"skip","why":"followup","item":"jma:mlgw0h","level":3,"kind":"気象警報・注意報","area":"熊本県","issued":"2026-12-31T22:58:20.000+09:00"}
 {"at":"2026-12-31T23:03:43.832+09:00","mode":"live","event":"skip","why":"followup","item":"jma:17tz74n","level":3,"kind":"気象警報・注意報","area":"鹿児島県（奄美地方を除く）","issued":"2026-12-31T22:58:21.000+09:00"}
+{"at":"2026-12-31T23:08:53.864+09:00","mode":"live","event":"posted","post":"hw-1c32244e97","title":"Saudi Arabia: Fog / dust","level":3,"type":"overseas-country","areas":["SA|fog"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5xuc5n4us2f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5xuc5n4us2f"}
