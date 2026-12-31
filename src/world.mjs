@@ -4,11 +4,13 @@
 //   「The information is free for re-use by media or other websites.」条件：各国の気象機関などが発表したものだと示すこと。
 //   robots.txt は /json/ を禁じていない（/v2/ などは禁止なので使わない）。
 // r と u（州・県ごとの色分け用）：r は、地域名から分かった州・県と、そこで最大の深刻度。u は、州・県を特定できない地域を含む警報の、最大の深刻度（無ければ0）。サイトは u の分だけ国全体を塗る。
+// ブラジルと南アフリカは、まとめに警報が入っていないため、各機関の配信から直接読んで足す（src/direct.mjs）。
 //   カナダ：環境・気候変動省の利用許諾（v2.1）が、警報は内容と意図を変えずに載せるよう求めているため、まとめずに1件ずつ原文のまま載せる。
 import path from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from './adm1.mjs';
+import { direct, COVER } from './direct.mjs';
 
 const BASE = 'https://severeweather.wmo.int/json/'; export const ALL = BASE + 'wmo_all.json', SOURCES = BASE + 'sources.json';
 const UA = 'hinan-watch-bot (+https://saigai.hinan.org/)', EVERY = 9 * 60000, DAY = 864e5;
@@ -48,13 +50,19 @@ export function cover(j) {   // この配信に入っている国・地域と、
   const m = {}; for (const x of j.sources) { const s = x.source, c = cc(s.sourceId); if (DIRECT.has(c)) continue; const nm = clean((s.byLanguage[0] || {}).name).replace(/^[^:]*:\s*/, ''), ll = String(s.latlng || '').split(',').map(Number); if (m[c]) { if (!m[c][0].includes(nm)) m[c][0] += ' / ' + nm; } else m[c] = [nm, +(+ll[0]).toFixed(1) || 0, +(+ll[1]).toFixed(1) || 0]; }
   if (Object.keys(m).length < 50) throw new Error('発表機関の一覧が少なすぎます'); return m;
 }
+/** 直接読んだ国を足す。読めたときは、まとめの分と入れ替える。長く読めないときは、まとめにも無ければ「対応なし」にする（「警報なし」と取り違えないため） */
+export function join(o, d) {
+  const cover = { ...o.cover }; let items = o.items;
+  for (const [c, v] of Object.entries(d)) { if (v.ok) { items = items.filter(i => i.c !== c).concat(v.items); cover[c] = COVER[c]; } else if (!items.some(i => i.c === c)) delete cover[c]; }
+  return { ...o, items, cover };
+}
 export async function run({ dir = 'data', fetch: f = fetch, now = Date.now(), log = console.log } = {}) {
   const file = path.join(dir, 'world.json'); let p = {}; try { p = JSON.parse(await readFile(file, 'utf8')); } catch (e) {}
   if (p.at && now - p.at < EVERY) { log('世界：前回から間がないので読みません'); return p; }   // 相手の負担を減らすため、約10分に1回
   const get = async u => { const r = await f(u, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(40000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
   let o = { v: 1, at: p.at || 0, upd: p.upd || 0, items: p.items || [], cover: p.cover || {}, cat: p.cat || 0 };
   try { if (now - o.cat > DAY || !Object.keys(o.cover).length) { o.cover = cover(await get(SOURCES)); o.cat = now; } } catch (e) { log('発表機関の一覧：' + e.message); }
-  try { o = { ...o, ...build(await get(ALL), now), at: now }; log('世界：' + new Set(o.items.map(i => i.c)).size + 'か国・地域 ' + o.items.length + '件'); } catch (e) { o.err = String(e.message).slice(0, 160); log('世界：読めませんでした（' + o.err + '）'); }
+  try { o = { ...o, ...build(await get(ALL), now), at: now }; o = join(o, await direct({ dir, fetch: f, now, log, hazard })); log('世界：' + new Set(o.items.map(i => i.c)).size + 'か国・地域 ' + o.items.length + '件'); } catch (e) { o.err = String(e.message).slice(0, 160); log('世界：読めませんでした（' + o.err + '）'); }
   await writeFile(file, JSON.stringify(o)); return o;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run().catch(e => { console.error(e); process.exitCode = 1; });

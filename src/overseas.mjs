@@ -80,7 +80,8 @@ export function parseTw(b, now) {
 export function parseWorld(b, now) {
   const g = new Map();
   for (const i of b.items) {
-    if (i.e && i.e <= now) continue; const ca = i.c === 'CA', h = HAZARD[i.h] ? i.h : 'other', label = ca ? i.ev[0] : h === 'other' ? 'Severe weather' : HAZARD[h][0], k = i.c + '|' + (ca ? label : h);
+    if (i.e && i.e <= now) continue; if (/^direct-/.test(i.src || '')) continue;   // 直接読む国（ブラジル・南アフリカ。src/direct.mjs）は、サイトの表示だけに使い、投稿はしない
+    const ca = i.c === 'CA', h = HAZARD[i.h] ? i.h : 'other', label = ca ? i.ev[0] : h === 'other' ? 'Severe weather' : HAZARD[h][0], k = i.c + '|' + (ca ? label : h);
     const o = g.get(k) || { key: k, src: 'swic', c: i.c, h, label, sev: 0, time: 0, areas: [], org: (b.cover[i.c] || [])[0] || country(i.c) + ' authorities', via: true, ...((b.cover[i.c] || []).length > 2 ? { ll: b.cover[i.c].slice(1, 3) } : {}) }; g.set(k, o);
     if (i.s > o.sev) { o.sev = i.s; o.areas = []; } if (i.s === o.sev) o.areas = tidy([...o.areas, ...String(i.a || '').split(/ \/ |;/)]); o.time = Math.max(o.time, i.t || 0);
   }
