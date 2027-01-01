@@ -158,3 +158,4 @@
 {"at":"2027-01-01T20:34:02.663+09:00","mode":"live","event":"skip","why":"followup","item":"jma:g54hj5","level":3,"kind":"気象警報・注意報","area":"島根県","issued":"2027-01-01T20:30:31.000+09:00"}
 {"at":"2027-01-01T20:34:02.664+09:00","mode":"live","event":"skip","why":"followup","item":"jma:12g6ip3","level":3,"kind":"気象特別警報・警報・注意報","area":"富山県","issued":"2027-01-01T20:33:15.000+09:00"}
 {"at":"2027-01-01T20:38:59.846+09:00","mode":"live","event":"skip","why":"followup","item":"jma:tie6oe","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2027-01-01T20:36:55.000+09:00"}
+{"at":"2027-01-01T20:43:40.343+09:00","mode":"live","event":"skip","why":"followup","item":"jma:13t9sht","level":3,"kind":"気象特別警報・警報・注意報","area":"宮城県","issued":"2027-01-01T20:42:03.000+09:00"}
