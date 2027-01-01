@@ -141,3 +141,5 @@
 {"at":"2027-01-01T17:43:37.473+09:00","mode":"live","event":"skip","why":"followup","item":"jma:kopsuj","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2027-01-01T17:41:14.000+09:00"}
 {"at":"2027-01-01T18:03:36.961+09:00","mode":"live","event":"skip","why":"followup","item":"jma:12zpslp","level":3,"kind":"気象警報・注意報","area":"群馬県","issued":"2027-01-01T17:58:22.000+09:00"}
 {"at":"2027-01-01T18:03:50.099+09:00","mode":"live","event":"posted","post":"hw-0fc4e6c8e9","title":"Montenegro: Heavy rain","level":3,"type":"overseas-country","areas":["ME|rain"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5ztplc7n42r","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5ztplc7n42r"}
+{"at":"2027-01-01T18:13:45.003+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1gzvz77","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2027-01-01T18:09:55.000+09:00"}
+{"at":"2027-01-01T18:13:45.005+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1p6lnpd","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2027-01-01T18:10:10.000+09:00"}
