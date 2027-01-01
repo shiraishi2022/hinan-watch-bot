@@ -81,3 +81,5 @@
 {"at":"2027-01-01T12:28:40.502+09:00","mode":"live","event":"skip","why":"followup","item":"jma:wiv9dz","level":3,"kind":"気象警報・注意報","area":"宮城県","issued":"2027-01-01T12:22:27.000+09:00"}
 {"at":"2027-01-01T12:53:39.979+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1orf1qf","level":3,"kind":"気象特別警報・警報・注意報","area":"宮城県","issued":"2027-01-01T12:51:43.000+09:00"}
 {"at":"2027-01-01T13:03:39.763+09:00","mode":"live","event":"skip","why":"followup","item":"jma:wa49a3","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2027-01-01T13:01:57.000+09:00"}
+{"at":"2027-01-01T13:08:59.353+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ojovvt","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2027-01-01T13:07:16.000+09:00"}
+{"at":"2027-01-01T13:09:13.201+09:00","mode":"live","event":"posted","post":"hw-856114bc75","title":"Russia: Cold","level":3,"type":"overseas-country","areas":["RU|cold"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5zdarbxjp27","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5zdarbxjp27"}
