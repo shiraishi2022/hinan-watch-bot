@@ -111,3 +111,4 @@
 {"at":"2027-01-01T16:13:40.337+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1fehxbi","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2027-01-01T16:08:35.000+09:00"}
 {"at":"2027-01-01T16:13:40.338+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1agwj8m","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2027-01-01T16:12:06.000+09:00"}
 {"at":"2027-01-01T16:13:44.805+09:00","mode":"live","event":"posted","post":"hw-2cae436004","title":"United States: Winter Storm Warning","level":3,"type":"overseas-country","areas":["US|US-NM|Winter Storm Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5znkq33ay2c","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5znkq33ay2c"}
+{"at":"2027-01-01T16:28:40.751+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11p5hdb","level":3,"kind":"気象警報・注意報","area":"岩手県","issued":"2027-01-01T16:26:54.000+09:00"}
