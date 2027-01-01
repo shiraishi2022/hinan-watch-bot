@@ -76,3 +76,5 @@
 {"at":"2027-01-01T11:38:37.059+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1j0g08","level":3,"kind":"気象特別警報・警報・注意報","area":"熊本県","issued":"2027-01-01T11:37:20.000+09:00"}
 {"at":"2027-01-01T11:43:38.987+09:00","mode":"live","event":"skip","why":"followup","item":"jma:9aaam9","level":3,"kind":"気象警報・注意報","area":"秋田県","issued":"2027-01-01T11:40:02.000+09:00"}
 {"at":"2027-01-01T11:48:42.329+09:00","mode":"live","event":"skip","why":"followup","item":"jma:wey5l4","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2027-01-01T11:45:50.000+09:00"}
+{"at":"2027-01-01T11:53:40.473+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1o1jx5t","level":3,"kind":"気象特別警報・警報・注意報","area":"山口県","issued":"2027-01-01T11:50:00.000+09:00"}
+{"at":"2027-01-01T11:53:40.474+09:00","mode":"live","event":"skip","why":"followup","item":"jma:xy2flz","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2027-01-01T11:50:16.000+09:00"}
