@@ -189,3 +189,5 @@
 {"at":"2027-01-01T23:03:40.344+09:00","mode":"live","event":"skip","why":"followup","item":"jma:12hirjf","level":3,"kind":"気象警報・注意報","area":"鳥取県","issued":"2027-01-01T22:58:21.000+09:00"}
 {"at":"2027-01-01T23:03:40.344+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ttawvj","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2027-01-01T22:58:22.000+09:00"}
 {"at":"2027-01-01T23:03:40.344+09:00","mode":"live","event":"skip","why":"followup","item":"jma:11cwb5c","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2027-01-01T22:58:28.000+09:00"}
+{"at":"2027-01-01T23:18:37.370+09:00","mode":"live","event":"skip","why":"followup","item":"jma:nvpacq","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2027-01-01T23:15:23.000+09:00"}
+{"at":"2027-01-01T23:18:37.371+09:00","mode":"live","event":"skip","why":"followup","item":"jma:sfxubw","level":3,"kind":"気象警報・注意報","area":"新潟県","issued":"2027-01-01T23:15:52.000+09:00"}
