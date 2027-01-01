@@ -232,3 +232,4 @@
 {"at":"2027-01-02T05:23:35.579+09:00","mode":"live","event":"skip","why":"followup","item":"jma:7jac6i","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2027-01-02T05:17:51.000+09:00"}
 {"at":"2027-01-02T05:33:40.921+09:00","mode":"live","event":"skip","why":"followup","item":"jma:3n2ebr","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2027-01-02T05:28:12.000+09:00"}
 {"at":"2027-01-02T05:48:49.964+09:00","mode":"live","event":"posted","post":"hw-b59efe77f7","title":"Solomon Islands: Heavy rain","level":3,"type":"overseas-country","areas":["SB|rain"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n63347mubp2x","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n63347mubp2x"}
+{"at":"2027-01-02T06:18:37.459+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1m3hd37","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2027-01-02T06:12:31.000+09:00"}
