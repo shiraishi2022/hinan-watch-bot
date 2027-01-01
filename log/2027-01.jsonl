@@ -108,3 +108,6 @@
 {"at":"2027-01-01T15:58:39.906+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ny50gf","level":3,"kind":"気象警報・注意報","area":"群馬県","issued":"2027-01-01T15:55:46.000+09:00"}
 {"at":"2027-01-01T16:04:03.783+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1p7yclh","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2027-01-01T16:03:13.000+09:00"}
 {"at":"2027-01-01T16:08:52.969+09:00","mode":"live","event":"skip","why":"followup","item":"jma:rtfnfv","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2027-01-01T16:05:15.000+09:00"}
+{"at":"2027-01-01T16:13:40.337+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1fehxbi","level":3,"kind":"気象特別警報・警報・注意報","area":"東京都","issued":"2027-01-01T16:08:35.000+09:00"}
+{"at":"2027-01-01T16:13:40.338+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1agwj8m","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2027-01-01T16:12:06.000+09:00"}
+{"at":"2027-01-01T16:13:44.805+09:00","mode":"live","event":"posted","post":"hw-2cae436004","title":"United States: Winter Storm Warning","level":3,"type":"overseas-country","areas":["US|US-NM|Winter Storm Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n5znkq33ay2c","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n5znkq33ay2c"}
