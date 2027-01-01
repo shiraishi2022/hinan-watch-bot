@@ -230,3 +230,4 @@
 {"at":"2027-01-02T05:03:38.797+09:00","mode":"live","event":"skip","why":"followup","item":"jma:bmn1i5","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2027-01-02T04:58:54.000+09:00"}
 {"at":"2027-01-02T05:03:49.719+09:00","mode":"live","event":"posted","post":"hw-566ceb39bc","title":"United States: Update – Flash Flood Warning","level":5,"type":"overseas-country","areas":["US|US-CA|Flash Flood Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n62ylqjvg72f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n62ylqjvg72f"}
 {"at":"2027-01-02T05:23:35.579+09:00","mode":"live","event":"skip","why":"followup","item":"jma:7jac6i","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2027-01-02T05:17:51.000+09:00"}
+{"at":"2027-01-02T05:33:40.921+09:00","mode":"live","event":"skip","why":"followup","item":"jma:3n2ebr","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2027-01-02T05:28:12.000+09:00"}
