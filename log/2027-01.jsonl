@@ -242,3 +242,4 @@
 {"at":"2027-01-02T07:38:43.472+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1sbrnyf","level":3,"kind":"気象特別警報・警報・注意報","area":"青森県","issued":"2027-01-02T07:33:44.000+09:00"}
 {"at":"2027-01-02T07:38:43.473+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1yfhay2","level":3,"kind":"気象特別警報・警報・注意報","area":"宗谷地方","issued":"2027-01-02T07:35:28.000+09:00"}
 {"at":"2027-01-02T07:53:57.572+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1gtwyvd","level":3,"kind":"気象特別警報・警報・注意報","area":"秋田県","issued":"2027-01-02T07:51:25.000+09:00"}
+{"at":"2027-01-02T08:08:43.865+09:00","mode":"live","event":"skip","why":"followup","item":"jma:pl9mda","level":3,"kind":"気象警報・注意報","area":"上川・留萌地方","issued":"2027-01-02T08:02:59.000+09:00"}
