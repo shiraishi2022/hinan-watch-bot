@@ -1,0 +1,1 @@
+{"at":"2027-01-02T09:18:37.918+09:00","run":"53221897786","trigger":"workflow_dispatch","mode":"live","sec":7,"read":["eqvol","extra","other","quake"],"entries":383,"feedErrors":0,"posted":2,"would":0,"skipped":0,"held":0,"errors":0,"fatal":false,"warnings":0,"archived":5,"quakes":1,"bodies":{"saved":2,"failed":0,"pending":0,"dropped":0},"snapshots":[],"long":[],"problems":[]}
