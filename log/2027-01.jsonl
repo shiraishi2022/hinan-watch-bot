@@ -350,3 +350,4 @@
 {"at":"2027-01-02T21:18:37.886+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1uiide0","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2027-01-02T21:15:44.000+09:00"}
 {"at":"2027-01-02T21:38:55.112+09:00","mode":"live","event":"skip","why":"followup","item":"jma:q6ysw6","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2027-01-02T21:34:29.000+09:00"}
 {"at":"2027-01-02T21:38:55.113+09:00","mode":"live","event":"skip","why":"followup","item":"jma:123ojon","level":3,"kind":"気象警報・注意報","area":"宗谷地方","issued":"2027-01-02T21:36:41.000+09:00"}
+{"at":"2027-01-02T21:43:37.394+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1n0gvhg","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2027-01-02T21:41:30.000+09:00"}
