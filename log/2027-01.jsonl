@@ -375,3 +375,4 @@
 {"at":"2027-01-02T23:13:40.770+09:00","mode":"live","event":"skip","why":"followup","item":"jma:axt98v","level":3,"kind":"気象特別警報・警報・注意報","area":"岐阜県","issued":"2027-01-02T23:08:47.000+09:00"}
 {"at":"2027-01-02T23:18:51.371+09:00","mode":"live","event":"posted","post":"hw-f8b792ecaa","title":"China: Fog / dust","level":3,"type":"overseas-country","areas":["CN|fog"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n64vrsi5sd2r","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n64vrsi5sd2r"}
 {"at":"2027-01-02T23:23:39.676+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1y704v8","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2027-01-02T23:21:20.000+09:00"}
+{"at":"2027-01-03T00:08:37.861+09:00","mode":"live","event":"skip","why":"followup","item":"jma:yejzs9","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2027-01-03T00:04:44.000+09:00"}
