@@ -331,3 +331,4 @@
 {"at":"2027-01-02T17:03:39.750+09:00","mode":"live","event":"skip","why":"followup","item":"jma:15bc834","level":3,"kind":"気象特別警報・警報・注意報","area":"神奈川県","issued":"2027-01-02T16:58:21.000+09:00"}
 {"at":"2027-01-02T17:03:39.751+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1iyy3h3","level":3,"kind":"気象特別警報・警報・注意報","area":"京都府","issued":"2027-01-02T16:58:26.000+09:00"}
 {"at":"2027-01-02T17:03:39.751+09:00","mode":"live","event":"skip","why":"followup","item":"jma:cxl4xj","level":3,"kind":"気象特別警報・警報・注意報","area":"兵庫県","issued":"2027-01-02T16:58:32.000+09:00"}
+{"at":"2027-01-02T17:13:38.202+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1fu3rai","level":3,"kind":"気象特別警報・警報・注意報","area":"胆振・日高地方","issued":"2027-01-02T17:11:25.000+09:00"}
