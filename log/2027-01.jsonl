@@ -303,3 +303,6 @@
 {"at":"2027-01-02T16:08:39.846+09:00","mode":"live","event":"skip","why":"followup","item":"jma:a1u367","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2027-01-02T16:02:25.000+09:00"}
 {"at":"2027-01-02T16:08:39.848+09:00","mode":"live","event":"skip","why":"followup","item":"jma:acd9xl","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2027-01-02T16:06:20.000+09:00"}
 {"at":"2027-01-02T16:13:38.193+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1m86l8o","level":3,"kind":"気象特別警報・警報・注意報","area":"宗谷地方","issued":"2027-01-02T16:08:04.000+09:00"}
+{"at":"2027-01-02T16:18:43.703+09:00","mode":"live","event":"skip","why":"followup","item":"jma:6xtr9h","level":3,"kind":"気象警報・注意報","area":"青森県","issued":"2027-01-02T16:13:48.000+09:00"}
+{"at":"2027-01-02T16:18:43.704+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ynls6f","level":3,"kind":"気象特別警報・警報・注意報","area":"岩手県","issued":"2027-01-02T16:13:51.000+09:00"}
+{"at":"2027-01-02T16:18:57.981+09:00","mode":"live","event":"posted","post":"hw-8ed5e7e4ad","title":"United States: High Wind Warning","level":3,"type":"overseas-country","areas":["US|US-CO|High Wind Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n646cy47ji2f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n646cy47ji2f"}
