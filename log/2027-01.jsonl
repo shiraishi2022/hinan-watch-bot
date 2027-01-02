@@ -307,3 +307,4 @@
 {"at":"2027-01-02T16:18:43.704+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ynls6f","level":3,"kind":"気象特別警報・警報・注意報","area":"岩手県","issued":"2027-01-02T16:13:51.000+09:00"}
 {"at":"2027-01-02T16:18:57.981+09:00","mode":"live","event":"posted","post":"hw-8ed5e7e4ad","title":"United States: High Wind Warning","level":3,"type":"overseas-country","areas":["US|US-CO|High Wind Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n646cy47ji2f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n646cy47ji2f"}
 {"at":"2027-01-02T16:23:39.824+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1r27h7r","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2027-01-02T16:21:15.000+09:00"}
+{"at":"2027-01-02T16:38:42.751+09:00","mode":"live","event":"skip","why":"followup","item":"jma:10ax2p9","level":3,"kind":"気象警報・注意報","area":"福島県","issued":"2027-01-02T16:37:01.000+09:00"}
