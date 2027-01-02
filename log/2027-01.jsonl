@@ -261,3 +261,4 @@
 {"at":"2027-01-02T10:23:54.125+09:00","mode":"live","event":"posted","post":"hw-e007f3a51d","title":"United States: Flash Flood Warning","level":3,"type":"overseas-country","areas":["US|US-PR|Flash Flood Warning"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n63ki3abn62v","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n63ki3abn62v"}
 {"at":"2027-01-02T10:28:38.763+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1frhdaf","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2027-01-02T10:22:51.000+09:00"}
 {"at":"2027-01-02T10:28:38.764+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ncdnqg","level":3,"kind":"気象警報・注意報","area":"石狩・空知・後志地方","issued":"2027-01-02T10:25:49.000+09:00"}
+{"at":"2027-01-02T10:48:40.971+09:00","mode":"live","event":"skip","why":"followup","item":"jma:ua539s","level":3,"kind":"気象特別警報・警報・注意報","area":"新潟県","issued":"2027-01-02T10:46:47.000+09:00"}
