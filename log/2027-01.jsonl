@@ -346,3 +346,4 @@
 {"at":"2027-01-02T20:08:40.320+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1ejkev7","level":3,"kind":"気象警報・注意報","area":"上川・留萌地方","issued":"2027-01-02T20:05:50.000+09:00"}
 {"at":"2027-01-02T20:48:38.268+09:00","mode":"live","event":"skip","why":"followup","item":"jma:foiii7","level":3,"kind":"気象特別警報・警報・注意報","area":"福島県","issued":"2027-01-02T20:45:54.000+09:00"}
 {"at":"2027-01-02T20:53:40.232+09:00","mode":"live","event":"skip","why":"followup","item":"jma:12lq4yq","level":3,"kind":"気象特別警報・警報・注意報","area":"福島県","issued":"2027-01-02T20:51:58.000+09:00"}
+{"at":"2027-01-02T21:08:53.982+09:00","mode":"live","event":"posted","post":"hw-3e9687a95e","title":"Egypt: Fog / dust","level":3,"type":"overseas-country","areas":["EG|fog"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n64ojgc7dp2j","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n64ojgc7dp2j"}
