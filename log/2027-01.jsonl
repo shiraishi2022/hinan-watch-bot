@@ -299,3 +299,4 @@
 {"at":"2027-01-02T15:48:45.802+09:00","mode":"live","event":"posted","post":"hw-8a7765fd31","title":"Slovenia: Snow / winter storm","level":3,"type":"overseas-country","areas":["SI|snow"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n644mxtzqy2x","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n644mxtzqy2x"}
 {"at":"2027-01-02T15:53:36.728+09:00","mode":"live","event":"skip","why":"followup","item":"jma:18c7kh8","level":3,"kind":"気象警報・注意報","area":"胆振・日高地方","issued":"2027-01-02T15:51:33.000+09:00"}
 {"at":"2027-01-02T15:53:36.729+09:00","mode":"live","event":"skip","why":"followup","item":"jma:80leeg","level":3,"kind":"気象特別警報・警報・注意報","area":"岐阜県","issued":"2027-01-02T15:51:51.000+09:00"}
+{"at":"2027-01-02T15:58:40.030+09:00","mode":"live","event":"skip","why":"followup","item":"jma:d9gu9f","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2027-01-02T15:54:17.000+09:00"}
