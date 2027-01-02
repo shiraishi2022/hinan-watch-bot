@@ -300,3 +300,5 @@
 {"at":"2027-01-02T15:53:36.728+09:00","mode":"live","event":"skip","why":"followup","item":"jma:18c7kh8","level":3,"kind":"気象警報・注意報","area":"胆振・日高地方","issued":"2027-01-02T15:51:33.000+09:00"}
 {"at":"2027-01-02T15:53:36.729+09:00","mode":"live","event":"skip","why":"followup","item":"jma:80leeg","level":3,"kind":"気象特別警報・警報・注意報","area":"岐阜県","issued":"2027-01-02T15:51:51.000+09:00"}
 {"at":"2027-01-02T15:58:40.030+09:00","mode":"live","event":"skip","why":"followup","item":"jma:d9gu9f","level":3,"kind":"気象警報・注意報","area":"渡島・檜山地方","issued":"2027-01-02T15:54:17.000+09:00"}
+{"at":"2027-01-02T16:08:39.846+09:00","mode":"live","event":"skip","why":"followup","item":"jma:a1u367","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2027-01-02T16:02:25.000+09:00"}
+{"at":"2027-01-02T16:08:39.848+09:00","mode":"live","event":"skip","why":"followup","item":"jma:acd9xl","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2027-01-02T16:06:20.000+09:00"}
