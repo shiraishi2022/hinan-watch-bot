@@ -389,3 +389,5 @@
 {"at":"2027-01-03T02:58:39.329+09:00","mode":"live","event":"skip","why":"followup","item":"jma:tlkx83","level":3,"kind":"気象警報・注意報","area":"長野県","issued":"2027-01-03T02:55:55.000+09:00"}
 {"at":"2027-01-03T03:08:41.714+09:00","mode":"live","event":"skip","why":"followup","item":"jma:19xy1bc","level":3,"kind":"気象特別警報・警報・注意報","area":"上川・留萌地方","issued":"2027-01-03T03:05:30.000+09:00"}
 {"at":"2027-01-03T03:18:39.960+09:00","mode":"live","event":"skip","why":"followup","item":"jma:agzxs8","level":3,"kind":"気象警報・注意報","area":"釧路・根室地方","issued":"2027-01-03T03:13:19.000+09:00"}
+{"at":"2027-01-03T03:38:40.535+09:00","mode":"live","event":"skip","why":"followup","item":"jma:whw87h","level":3,"kind":"気象警報・注意報","area":"網走・北見・紋別地方","issued":"2027-01-03T03:34:14.000+09:00"}
+{"at":"2027-01-03T03:38:44.961+09:00","mode":"live","event":"posted","post":"hw-40907cc9ce","title":"St. Lucia: Flash flood","level":3,"type":"overseas-country","areas":["LC|flash"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n65ecjlyrf2f","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n65ecjlyrf2f"}
