@@ -371,3 +371,4 @@
 {"at":"2027-01-02T23:03:39.817+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1h1vkxe","level":3,"kind":"気象警報・注意報","area":"岐阜県","issued":"2027-01-02T22:57:56.000+09:00"}
 {"at":"2027-01-02T23:03:39.817+09:00","mode":"live","event":"skip","why":"followup","item":"jma:8058mm","level":3,"kind":"気象警報・注意報","area":"京都府","issued":"2027-01-02T22:58:10.000+09:00"}
 {"at":"2027-01-02T23:03:39.818+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1tikkqe","level":3,"kind":"気象警報・注意報","area":"兵庫県","issued":"2027-01-02T22:58:15.000+09:00"}
+{"at":"2027-01-02T23:08:39.743+09:00","mode":"live","event":"skip","why":"followup","item":"jma:2jg55v","level":3,"kind":"気象警報・注意報","area":"岐阜県","issued":"2027-01-02T23:06:19.000+09:00"}
