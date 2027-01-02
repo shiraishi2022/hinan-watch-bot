@@ -351,3 +351,4 @@
 {"at":"2027-01-02T21:38:55.112+09:00","mode":"live","event":"skip","why":"followup","item":"jma:q6ysw6","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2027-01-02T21:34:29.000+09:00"}
 {"at":"2027-01-02T21:38:55.113+09:00","mode":"live","event":"skip","why":"followup","item":"jma:123ojon","level":3,"kind":"気象警報・注意報","area":"宗谷地方","issued":"2027-01-02T21:36:41.000+09:00"}
 {"at":"2027-01-02T21:43:37.394+09:00","mode":"live","event":"skip","why":"followup","item":"jma:1n0gvhg","level":3,"kind":"気象特別警報・警報・注意報","area":"山形県","issued":"2027-01-02T21:41:30.000+09:00"}
+{"at":"2027-01-02T21:48:48.326+09:00","mode":"live","event":"posted","post":"hw-67626c2a77","title":"New warnings in 2 countries/regions","level":3,"type":"overseas-digest","areas":["MK|rain","PL|snow"],"media":"at://did:plc:jq6p6ajkm3hdbelk7xqv7pit/app.bsky.feed.post/3n64qqrr5o22h","permalink":"https://bsky.app/profile/did:plc:jq6p6ajkm3hdbelk7xqv7pit/post/3n64qqrr5o22h"}
